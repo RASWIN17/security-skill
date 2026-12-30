@@ -12,13 +12,13 @@ Works with Antigravity, Claude Code, Codex, Cursor, Copilot, and Gemini CLI.
 Install into `.agents/skills/security-skill` (the folder name must be `security-skill`). Choose one:
 
 ```bash
-git submodule add <repo-url> .agents/skills/security-skill
+git submodule add https://github.com/RASWIN17/security-skill.git .agents/skills/security-skill
 ```
 
 or:
 
 ```bash
-npx degit <owner>/security-skill .agents/skills/security-skill
+npx degit RASWIN17/security-skill .agents/skills/security-skill
 ```
 
 Then initialize your repository from the project root:
