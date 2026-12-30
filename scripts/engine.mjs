@@ -135,6 +135,17 @@ const COMPANIONS_BEGIN = "<!-- companions:begin -->";
 const COMPANIONS_END = "<!-- companions:end -->";
 const SELECT_WHEN_SEP = " — Select when: ";
 
+const BOOTSTRAP_BEGIN_LINE =
+  "<!-- security-skill:begin (managed by security-skill init — do not edit) -->";
+const BOOTSTRAP_END_LINE = "<!-- security-skill:end -->";
+const CLAUDE_AGENTS_IMPORT_RE = IS_WIN
+  ? /^@(?:\.\/)?agents\.md$/i
+  : /^@(?:\.\/)?AGENTS\.md$/;
+
+const GIT_EXCLUDE_COMMENT = "# security-skill run files (local only)";
+const GIT_EXCLUDE_IGNORE = "/.security/*";
+const GIT_EXCLUDE_UNIGNORE = "!/.security/profile.json";
+
 const USAGE_LINES = [
   "node <SKILL_DIR>/scripts/engine.mjs <command> [flags]",
   "  init                 install bootstrap block + .security/ + git exclude",
@@ -419,6 +430,22 @@ function isRunOutputName(name) {
     return low === "batch_status.md" || low === "manual_rules.md" || low === "manifest.json";
   }
   return name === "BATCH_STATUS.md" || name === "MANUAL_RULES.md" || name === "manifest.json";
+}
+
+function isCleanableRunFileName(name, { keepManual = false } = {}) {
+  if (normalizeForCompare(name) === "profile.json") return false;
+  if (BATCH_FILE_RE.test(name)) return true;
+  if (IS_WIN) {
+    const low = name.toLowerCase();
+    if (low === "batch_status.md" || low === "selection.json" || low === "manifest.json") {
+      return true;
+    }
+    return !keepManual && low === "manual_rules.md";
+  }
+  if (name === "BATCH_STATUS.md" || name === "selection.json" || name === "manifest.json") {
+    return true;
+  }
+  return !keepManual && name === "MANUAL_RULES.md";
 }
 
 function assertWritableRunOutputs(outputNames) {
@@ -1474,11 +1501,562 @@ function printRunSummary(manifest) {
 }
 
 // ============================================================================
+// Init Helpers (§6.1, §6.11b)
+// ============================================================================
+
+function getSkillMdPath() {
+  return SKILL_REL ? `${SKILL_REL}/SKILL.md` : "SKILL.md";
+}
+
+function renderBootstrapBlock(eol = "\n") {
+  return [
+    BOOTSTRAP_BEGIN_LINE,
+    "## Security gate — mandatory",
+    `Before you write, modify, or delete any code, configuration, CI, infrastructure, or dependency file, read \`${getSkillMdPath()}\` and follow it from Phase 0. Do this for every task, including small ones.`,
+    `Engine: \`node ${getEngineCommandPath()}\``,
+    BOOTSTRAP_END_LINE,
+  ].join(eol);
+}
+
+function detectEol(body) {
+  return body.includes("\r\n") ? "\r\n" : "\n";
+}
+
+function isBootstrapBeginLine(text) {
+  const trimmed = text.trim();
+  if (!trimmed.startsWith("<!--") || !trimmed.endsWith("-->")) return false;
+  const inner = trimmed.slice(4, -3);
+  if (inner.includes("-->")) return false;
+  const innerTrimmed = inner.trim();
+  return (
+    innerTrimmed === "security-skill:begin" ||
+    /^security-skill:begin\s/.test(innerTrimmed)
+  );
+}
+
+function isBootstrapEndLine(text) {
+  const trimmed = text.trim();
+  if (!trimmed.startsWith("<!--") || !trimmed.endsWith("-->")) return false;
+  return trimmed.slice(4, -3).trim() === "security-skill:end";
+}
+
+function scanMarkdownLines(body) {
+  const lines = [];
+  let i = 0;
+  const n = body.length;
+  while (i < n) {
+    const start = i;
+    while (i < n && body[i] !== "\n" && body[i] !== "\r") {
+      i += 1;
+    }
+    const end = i;
+    const text = body.slice(start, end);
+
+    if (i < n) {
+      if (body[i] === "\r" && body[i + 1] === "\n") {
+        i += 2;
+      } else {
+        i += 1;
+      }
+    }
+
+    lines.push({ start, end, text, inFence: false });
+  }
+
+  // Mark only genuinely closed fenced code blocks so lone dividers (~~~) or
+  // unclosed fences in user docs never block init or break idempotency.
+  const failedFenceLen = { "`": Infinity, "~": Infinity };
+  let idx = 0;
+  while (idx < lines.length) {
+    const openMatch = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(lines[idx].text);
+    if (!openMatch) {
+      idx += 1;
+      continue;
+    }
+    const fenceChar = openMatch[1][0];
+    const fenceLen = openMatch[1].length;
+    const info = openMatch[2];
+    if (info.includes(fenceChar) || fenceLen >= failedFenceLen[fenceChar]) {
+      idx += 1;
+      continue;
+    }
+
+    let closeIdx = -1;
+    for (let k = idx + 1; k < lines.length; k += 1) {
+      const closeMatch = /^[ \t]*(`{3,}|~{3,})[ \t]*$/.exec(lines[k].text);
+      if (closeMatch && closeMatch[1][0] === fenceChar && closeMatch[1].length >= fenceLen) {
+        closeIdx = k;
+        break;
+      }
+    }
+
+    if (closeIdx !== -1) {
+      for (let j = idx; j <= closeIdx; j += 1) {
+        lines[j].inFence = true;
+      }
+      idx = closeIdx + 1;
+    } else {
+      failedFenceLen[fenceChar] = fenceLen;
+      idx += 1;
+    }
+  }
+
+  return lines;
+}
+
+function planManagedMarkdownUpdate(raw, fileName, { allowClaudeImportSkip = false } = {}) {
+  const hasBom = raw.length > 0 && raw.charCodeAt(0) === 0xfeff;
+  const bom = hasBom ? "\uFEFF" : "";
+  const body = hasBom ? raw.slice(1) : raw;
+  const eol = detectEol(body);
+  const block = renderBootstrapBlock(eol);
+
+  const lines = scanMarkdownLines(body);
+
+  const beginLines = [];
+  const endLines = [];
+  let hasClaudeAgentsImport = false;
+
+  for (const line of lines) {
+    if (line.inFence) continue;
+    if (isBootstrapBeginLine(line.text)) {
+      beginLines.push(line);
+    } else if (isBootstrapEndLine(line.text)) {
+      endLines.push(line);
+    } else if (allowClaudeImportSkip && CLAUDE_AGENTS_IMPORT_RE.test(line.text.trim())) {
+      hasClaudeAgentsImport = true;
+    }
+  }
+
+  if (beginLines.length > 1 || endLines.length > 1) {
+    return {
+      ok: false,
+      error: `${fileName}: found multiple security-skill managed blocks; remove duplicates and rerun init`,
+    };
+  }
+  if (beginLines.length === 1 && endLines.length === 0) {
+    return {
+      ok: false,
+      error: `${fileName}: found security-skill:begin marker without matching security-skill:end marker; fix the file and rerun init`,
+    };
+  }
+  if (beginLines.length === 0 && endLines.length === 1) {
+    return {
+      ok: false,
+      error: `${fileName}: found security-skill:end marker without matching security-skill:begin marker; fix the file and rerun init`,
+    };
+  }
+
+  if (beginLines.length === 1 && endLines.length === 1) {
+    const bLine = beginLines[0];
+    const eLine = endLines[0];
+    if (eLine.start < bLine.start) {
+      return {
+        ok: false,
+        error: `${fileName}: security-skill:end appears before security-skill:begin; fix the file and rerun init`,
+      };
+    }
+    const nextBody = `${body.slice(0, bLine.start)}${block}${body.slice(eLine.end)}`;
+    const nextRaw = `${bom}${nextBody}`;
+    return {
+      ok: true,
+      changed: nextRaw !== raw,
+      content: nextRaw,
+      hasBlock: true,
+      action: nextRaw !== raw ? "updated" : "unchanged",
+    };
+  }
+
+  if (allowClaudeImportSkip && hasClaudeAgentsImport) {
+    return {
+      ok: true,
+      changed: false,
+      content: raw,
+      hasBlock: false,
+      action: "unchanged (imports @AGENTS.md)",
+    };
+  }
+
+  let nextBody;
+  if (body.trim().length === 0) {
+    nextBody = `${block}${eol}`;
+  } else {
+    const trimmedEnd = body.replace(/(?:\r\n|\n|\r)+$/, "");
+    nextBody = `${trimmedEnd}${eol}${eol}${block}${eol}`;
+  }
+
+  const nextRaw = `${bom}${nextBody}`;
+  return {
+    ok: true,
+    changed: nextRaw !== raw,
+    content: nextRaw,
+    hasBlock: true,
+    action: "updated",
+  };
+}
+
+function planGitExcludeUpdate(raw) {
+  const hasBom = raw.length > 0 && raw.charCodeAt(0) === 0xfeff;
+  const bom = hasBom ? "\uFEFF" : "";
+  const body = hasBom ? raw.slice(1) : raw;
+  const eol = detectEol(body);
+
+  const normalizedLines =
+    body.length === 0 ? [] : body.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+  if (normalizedLines.length > 0 && normalizedLines[normalizedLines.length - 1] === "") {
+    normalizedLines.pop();
+  }
+
+  let lastIgnoreIdx = -1;
+  let lastUnignoreIdx = -1;
+  let hasComment = false;
+
+  for (let i = 0; i < normalizedLines.length; i += 1) {
+    const line = normalizedLines[i];
+    if (line === GIT_EXCLUDE_IGNORE) lastIgnoreIdx = i;
+    else if (line === GIT_EXCLUDE_UNIGNORE) lastUnignoreIdx = i;
+    else if (line === GIT_EXCLUDE_COMMENT) hasComment = true;
+  }
+
+  if (lastIgnoreIdx !== -1 && lastUnignoreIdx > lastIgnoreIdx) {
+    return {
+      changed: false,
+      content: raw,
+      action: "unchanged",
+    };
+  }
+
+  let linesToAppend;
+  if (lastIgnoreIdx !== -1 && lastUnignoreIdx === -1) {
+    linesToAppend = hasComment
+      ? [GIT_EXCLUDE_UNIGNORE]
+      : [GIT_EXCLUDE_COMMENT, GIT_EXCLUDE_UNIGNORE];
+  } else {
+    linesToAppend = [GIT_EXCLUDE_COMMENT, GIT_EXCLUDE_IGNORE, GIT_EXCLUDE_UNIGNORE];
+  }
+
+  const block = linesToAppend.join(eol);
+  let nextBody;
+  if (body.trim().length === 0) {
+    nextBody = `${block}${eol}`;
+  } else {
+    const trimmedEnd = body.replace(/(?:\r\n|\n|\r)+$/, "");
+    nextBody = `${trimmedEnd}${eol}${eol}${block}${eol}`;
+  }
+
+  const nextRaw = `${bom}${nextBody}`;
+  return {
+    changed: nextRaw !== raw,
+    content: nextRaw,
+    action: "updated",
+  };
+}
+
+function resolveInitTargetFile(relName) {
+  const absPath = path.join(PROJECT_ROOT, ...relName.split("/"));
+  let lstat;
+  try {
+    lstat = fs.lstatSync(absPath);
+  } catch (err) {
+    if (err.code === "ENOENT") {
+      return { ok: true, exists: false, absPath, writePath: absPath, realPath: null, isSymlink: false };
+    }
+    return { ok: false, error: `Cannot access ${relName}: ${err.message}` };
+  }
+
+  if (lstat.isDirectory()) {
+    return { ok: false, error: `${relName} is a directory; remove or rename it and rerun init` };
+  }
+
+  if (lstat.isSymbolicLink()) {
+    let realPath;
+    try {
+      realPath = fs.realpathSync(absPath);
+    } catch (err) {
+      return {
+        ok: false,
+        error: `${relName} is a broken symlink (${err.message}); fix or remove it and rerun init`,
+      };
+    }
+
+    const relReal = toPosix(path.relative(REAL_PROJECT_ROOT, realPath));
+    if (isEscapingRelPath(relReal) || relReal === "") {
+      return {
+        ok: false,
+        error: `${relName} is a symlink pointing outside the project; fix or remove it and rerun init`,
+      };
+    }
+    if (isInsideSecurityDirRel(relReal)) {
+      return {
+        ok: false,
+        error: `${relName} is a symlink pointing inside .security/; fix or remove it and rerun init`,
+      };
+    }
+    if (REAL_SKILL_REL !== "" && isInsideSkillDirRel(relReal)) {
+      return {
+        ok: false,
+        error: `${relName} is a symlink pointing inside skill directory; fix or remove it and rerun init`,
+      };
+    }
+
+    let stat;
+    try {
+      stat = fs.statSync(realPath);
+    } catch (err) {
+      return { ok: false, error: `Cannot stat symlink target for ${relName}: ${err.message}` };
+    }
+    if (!stat.isFile()) {
+      return {
+        ok: false,
+        error: `${relName} symlink does not point to a regular file; fix or remove it and rerun init`,
+      };
+    }
+
+    return { ok: true, exists: true, absPath, writePath: realPath, realPath, isSymlink: true };
+  }
+
+  if (!lstat.isFile()) {
+    return { ok: false, error: `${relName} is not a regular file` };
+  }
+
+  let realPath;
+  try {
+    realPath = fs.realpathSync(absPath);
+  } catch (err) {
+    return { ok: false, error: `Cannot resolve ${relName}: ${err.message}` };
+  }
+
+  return { ok: true, exists: true, absPath, writePath: absPath, realPath, isSymlink: false };
+}
+
+// ============================================================================
 // Commands
 // ============================================================================
 
-function cmdInit(_args, _ctx) {
-  fail(1, ["init is not yet implemented"]);
+function cmdInit(args, _ctx) {
+  if (args.length > 0) {
+    fail(1, [`Unknown argument for init: ${args[0]}`, ...USAGE_LINES]);
+  }
+
+  const errors = [];
+  const writes = [];
+  const summary = [];
+  const handledBlockRealPaths = new Set();
+
+  // 1. .security/ directory
+  let needSecurityDir = false;
+  try {
+    const secLstat = fs.lstatSync(SECURITY_DIR);
+    if (secLstat.isSymbolicLink()) {
+      errors.push(".security is a symlink; remove it and rerun init");
+    } else if (!secLstat.isDirectory()) {
+      errors.push(".security exists and is not a directory; remove it and rerun init");
+    } else {
+      summary.push(".security/: exists");
+    }
+  } catch (err) {
+    if (err.code === "ENOENT") {
+      needSecurityDir = true;
+      summary.push(".security/: created");
+    } else {
+      errors.push(`Cannot access .security/: ${err.message}`);
+    }
+  }
+
+  // 2. AGENTS.md (create if missing; insert or update managed block)
+  const agentsTarget = resolveInitTargetFile("AGENTS.md");
+  if (!agentsTarget.ok) {
+    errors.push(agentsTarget.error);
+  } else if (!agentsTarget.exists) {
+    writes.push({
+      writePath: agentsTarget.writePath,
+      content: `${renderBootstrapBlock("\n")}\n`,
+    });
+    handledBlockRealPaths.add(normalizeForCompare(path.join(REAL_PROJECT_ROOT, "AGENTS.md")));
+    summary.push("AGENTS.md: created");
+  } else {
+    let raw;
+    try {
+      raw = fs.readFileSync(agentsTarget.writePath, "utf8");
+    } catch (err) {
+      errors.push(`Cannot read AGENTS.md: ${err.message}`);
+    }
+    if (raw !== undefined) {
+      const plan = planManagedMarkdownUpdate(raw, "AGENTS.md");
+      if (!plan.ok) {
+        errors.push(plan.error);
+      } else {
+        handledBlockRealPaths.add(normalizeForCompare(agentsTarget.realPath));
+        if (plan.changed) {
+          writes.push({ writePath: agentsTarget.writePath, content: plan.content });
+        }
+        summary.push(`AGENTS.md: ${plan.action}`);
+      }
+    }
+  }
+
+  // 3. CLAUDE.md (insert if exists without @AGENTS.md; otherwise create containing @AGENTS.md)
+  const claudeTarget = resolveInitTargetFile("CLAUDE.md");
+  if (!claudeTarget.ok) {
+    errors.push(claudeTarget.error);
+  } else if (!claudeTarget.exists) {
+    writes.push({
+      writePath: claudeTarget.writePath,
+      content: "@AGENTS.md\n",
+    });
+    summary.push("CLAUDE.md: created (@AGENTS.md)");
+  } else if (handledBlockRealPaths.has(normalizeForCompare(claudeTarget.realPath))) {
+    summary.push("CLAUDE.md: unchanged (shared with AGENTS.md)");
+  } else {
+    let raw;
+    try {
+      raw = fs.readFileSync(claudeTarget.writePath, "utf8");
+    } catch (err) {
+      errors.push(`Cannot read CLAUDE.md: ${err.message}`);
+    }
+    if (raw !== undefined) {
+      const plan = planManagedMarkdownUpdate(raw, "CLAUDE.md", { allowClaudeImportSkip: true });
+      if (!plan.ok) {
+        errors.push(plan.error);
+      } else {
+        if (plan.hasBlock) {
+          handledBlockRealPaths.add(normalizeForCompare(claudeTarget.realPath));
+        }
+        if (plan.changed) {
+          writes.push({ writePath: claudeTarget.writePath, content: plan.content });
+        }
+        summary.push(`CLAUDE.md: ${plan.action}`);
+      }
+    }
+  }
+
+  // 4. GEMINI.md (only if it exists)
+  const geminiTarget = resolveInitTargetFile("GEMINI.md");
+  if (!geminiTarget.ok) {
+    errors.push(geminiTarget.error);
+  } else if (!geminiTarget.exists) {
+    summary.push("GEMINI.md: skipped (not present)");
+  } else if (handledBlockRealPaths.has(normalizeForCompare(geminiTarget.realPath))) {
+    summary.push("GEMINI.md: unchanged (shared target)");
+  } else {
+    let raw;
+    try {
+      raw = fs.readFileSync(geminiTarget.writePath, "utf8");
+    } catch (err) {
+      errors.push(`Cannot read GEMINI.md: ${err.message}`);
+    }
+    if (raw !== undefined) {
+      const plan = planManagedMarkdownUpdate(raw, "GEMINI.md");
+      if (!plan.ok) {
+        errors.push(plan.error);
+      } else {
+        if (plan.changed) {
+          writes.push({ writePath: geminiTarget.writePath, content: plan.content });
+        }
+        summary.push(`GEMINI.md: ${plan.action}`);
+      }
+    }
+  }
+
+  // 5. .git/info/exclude (only if .git/ directory exists)
+  const dotGitPath = path.join(PROJECT_ROOT, ".git");
+  let needGitInfoDir = false;
+  let gitLstat = null;
+  try {
+    gitLstat = fs.lstatSync(dotGitPath);
+  } catch (err) {
+    if (err.code !== "ENOENT") {
+      errors.push(`Cannot access .git: ${err.message}`);
+    }
+  }
+
+  if (!gitLstat) {
+    summary.push(".git/info/exclude: skipped (no .git/)");
+  } else if (gitLstat.isSymbolicLink()) {
+    errors.push(".git is a symlink; refusing to modify .git/info/exclude through a symlink");
+  } else if (!gitLstat.isDirectory()) {
+    summary.push(".git/info/exclude: skipped (.git is not a directory)");
+  } else {
+    const gitInfoPath = path.join(dotGitPath, "info");
+    let gitInfoOk = true;
+    try {
+      const infoLstat = fs.lstatSync(gitInfoPath);
+      if (infoLstat.isSymbolicLink()) {
+        errors.push(".git/info is a symlink; refusing to modify .git/info/exclude through a symlink");
+        gitInfoOk = false;
+      } else if (!infoLstat.isDirectory()) {
+        errors.push(".git/info exists and is not a directory");
+        gitInfoOk = false;
+      }
+    } catch (err) {
+      if (err.code === "ENOENT") {
+        needGitInfoDir = true;
+      } else {
+        errors.push(`Cannot access .git/info: ${err.message}`);
+        gitInfoOk = false;
+      }
+    }
+
+    if (gitInfoOk) {
+      if (needGitInfoDir) {
+        const excludePath = path.join(gitInfoPath, "exclude");
+        const content = `${[GIT_EXCLUDE_COMMENT, GIT_EXCLUDE_IGNORE, GIT_EXCLUDE_UNIGNORE].join("\n")}\n`;
+        writes.push({ writePath: excludePath, content });
+        summary.push(".git/info/exclude: created");
+      } else {
+        const excludeTarget = resolveInitTargetFile(".git/info/exclude");
+        if (!excludeTarget.ok) {
+          errors.push(excludeTarget.error);
+        } else if (!excludeTarget.exists) {
+          const content = `${[GIT_EXCLUDE_COMMENT, GIT_EXCLUDE_IGNORE, GIT_EXCLUDE_UNIGNORE].join("\n")}\n`;
+          writes.push({ writePath: excludeTarget.writePath, content });
+          summary.push(".git/info/exclude: created");
+        } else {
+          let raw;
+          try {
+            raw = fs.readFileSync(excludeTarget.writePath, "utf8");
+          } catch (err) {
+            errors.push(`Cannot read .git/info/exclude: ${err.message}`);
+          }
+          if (raw !== undefined) {
+            const plan = planGitExcludeUpdate(raw);
+            if (plan.changed) {
+              writes.push({ writePath: excludeTarget.writePath, content: plan.content });
+            }
+            summary.push(`.git/info/exclude: ${plan.action}`);
+          }
+        }
+      }
+    }
+  }
+
+  if (errors.length > 0) {
+    fail(1, ["init failed:", ...errors]);
+  }
+
+  if (needSecurityDir) {
+    try {
+      fs.mkdirSync(SECURITY_DIR, { recursive: true });
+    } catch (err) {
+      fail(1, [`Cannot create .security/: ${err.message}`]);
+    }
+  }
+  if (needGitInfoDir) {
+    try {
+      fs.mkdirSync(path.join(dotGitPath, "info"), { recursive: true });
+    } catch (err) {
+      fail(1, [`Cannot create .git/info/: ${err.message}`]);
+    }
+  }
+
+  for (const w of writes) {
+    writeAtomic(w.writePath, w.content);
+  }
+
+  process.stdout.write(`security-skill ${ENGINE_VERSION} · init complete\n`);
+  for (const line of summary) {
+    process.stdout.write(`  ${line}\n`);
+  }
 }
 
 function cmdRun(args, ctx) {
@@ -2313,8 +2891,110 @@ function cmdRecord(args, ctx) {
   );
 }
 
-function cmdClean(_args, _ctx) {
-  fail(1, ["clean is not yet implemented"]);
+function cmdClean(args, _ctx) {
+  let keepManual = false;
+  for (const arg of args) {
+    if (arg === "--keep-manual") {
+      keepManual = true;
+    } else {
+      fail(1, [`Unknown flag for clean: ${arg}`, ...USAGE_LINES]);
+    }
+  }
+
+  let secLstat;
+  try {
+    secLstat = fs.lstatSync(SECURITY_DIR);
+  } catch (err) {
+    if (err.code === "ENOENT") {
+      process.stdout.write(
+        `security-skill ${ENGINE_VERSION} · clean complete (0 files removed; .security/ does not exist)\n`
+      );
+      return;
+    }
+    fail(1, [`Cannot access .security/: ${err.message}`]);
+  }
+
+  if (secLstat.isSymbolicLink()) {
+    fail(1, [".security is a symlink; refusing to clean through a symlink"]);
+  }
+  if (!secLstat.isDirectory()) {
+    fail(1, [".security exists and is not a directory"]);
+  }
+
+  let entries;
+  try {
+    entries = fs.readdirSync(SECURITY_DIR, { withFileTypes: true });
+  } catch (err) {
+    fail(1, [`Cannot read .security/: ${err.message}`]);
+  }
+  entries.sort((a, b) => cmpAsc(a.name, b.name));
+
+  const toDelete = [];
+  const errors = [];
+  let profileKept = false;
+  let manualKept = false;
+
+  for (const entry of entries) {
+    const name = entry.name;
+    const normName = normalizeForCompare(name);
+
+    if (normName === "profile.json") {
+      profileKept = true;
+      continue;
+    }
+    if (keepManual && normName === normalizeForCompare("MANUAL_RULES.md")) {
+      manualKept = true;
+      continue;
+    }
+    if (!isCleanableRunFileName(name, { keepManual })) {
+      continue;
+    }
+
+    const fullPath = path.join(SECURITY_DIR, name);
+    if (entry.isDirectory()) {
+      errors.push(`.security/${name} is a directory; remove it manually before running clean`);
+      continue;
+    }
+    if (entry.isSymbolicLink()) {
+      try {
+        if (fs.statSync(fullPath).isDirectory()) {
+          errors.push(
+            `.security/${name} is a directory symlink; remove it manually before running clean`
+          );
+          continue;
+        }
+      } catch {
+        // Broken symlink can be safely unlinked
+      }
+    }
+
+    toDelete.push({ name, fullPath });
+  }
+
+  if (errors.length > 0) {
+    fail(1, ["clean failed:", ...errors]);
+  }
+
+  const removed = [];
+  for (const item of toDelete) {
+    try {
+      fs.unlinkSync(item.fullPath);
+      removed.push(item.name);
+    } catch (err) {
+      fail(1, [`Cannot remove .security/${item.name}: ${err.message}`]);
+    }
+  }
+
+  const kept = [];
+  if (profileKept) kept.push("profile.json");
+  if (manualKept) kept.push("MANUAL_RULES.md");
+
+  const removedDesc =
+    removed.length > 0
+      ? `removed ${removed.length} file${removed.length === 1 ? "" : "s"}: ${removed.join(", ")}`
+      : "0 files removed";
+  const keptDesc = kept.length > 0 ? `; kept: ${kept.join(", ")}` : "";
+  process.stdout.write(`security-skill ${ENGINE_VERSION} · clean complete (${removedDesc}${keptDesc})\n`);
 }
 
 function parseExistingCategoriesMd(text) {
