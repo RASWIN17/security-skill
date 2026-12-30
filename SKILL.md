@@ -1,0 +1,75 @@
+---
+name: security-skill
+description: Mandatory security gate for every code change. Classifies the request, selects the exact security categories and subcategories with reasons and evidence, generates batched security rules (max 40 per batch) with a deterministic engine, and drives implementation batch by batch with recorded evidence. Use before writing or modifying any code, config, CI, infrastructure, or dependency - especially auth, payments, APIs, databases, uploads, secrets, webhooks, AI/LLM/agent features.
+---
+
+# Security Skill (Engine 1)
+
+`ENGINE` = `node <SKILL_DIR>/scripts/engine.mjs`, run from the project root. `<SKILL_DIR>` is the folder containing this file (the exact path is in the AGENTS.md security block).
+
+## Hard rules (apply in every phase)
+1. Run the phases in order. Never skip, merge, or reorder them.
+2. Never read `SECURITY_RULES_JSON.json` or `SECURITY_RULES.txt`. Only the engine reads them.
+3. Never write or edit `BATCH_STATUS.md`, `MANUAL_RULES.md`, or `manifest.json`. Only the engine writes them.
+4. Never imitate the engine. If `node` is missing or older than v18, stop and ask the user to install Node.js 18+.
+5. Engine exit 1: fix every listed error, then rerun. Exit 2: stop and show the output to the user.
+6. Never `git add`, commit, or push anything in `.security/`. Never commit code unless the user asks.
+7. Keep only one batch file in context at a time.
+8. If unsure whether something is security-relevant, treat it as security-relevant.
+
+## Phase 0 - Security gate
+The task is security-relevant if it touches ANY of: authentication, sessions, tokens, roles or permissions; user-supplied input (forms, params, headers, files); rendering dynamic or user data in HTML; database, storage, or file access; secrets, keys, env vars; inbound or outbound HTTP, APIs, webhooks, queues, cron; money, billing, credits; email or SMS; dependencies or lockfiles; CI/CD, IaC, Docker, platform config; logging or telemetry of user data; cryptography; LLM, agent, MCP, or model features.
+It is NOT security-relevant only if it is purely: styling, static copy, docs or comments, or a rename/format with no behavior change outside security-sensitive files.
+Output exactly one line: `Security gate: YES - <reason>` or `Security gate: NO - <reason>`.
+- NO: do the task normally. If the work later reaches any trigger above, return to Phase 0.
+- YES: continue to Phase 1.
+
+## Phase 1 - Profile and run state
+1. If `.security/manifest.json` exists, read the top of `.security/BATCH_STATUS.md`. If it is the same task and unfinished, resume at Phase 6 with the current batch. Otherwise ask the user: "A previous security run exists (<task>, <x>/<N> batches recorded). Resume it or discard it?" Discard means using `ENGINE run --discard` in Phase 5.
+2. If `.security/profile.json` is missing, ask the user exactly this and WAIT for the answer:
+   "Which security tier fits this repository? (asked once, saved to .security/profile.json)
+   L1 - MVP / prototype: no real users' money or sensitive data yet.
+   L2 - Production SaaS: real users, real data, or payments (includes L1).
+   L3 - Enterprise / regulated: SOC 2, PCI DSS, HIPAA or similar customers (includes L1+L2)."
+   Then write `{"schemaVersion":1,"tier":"<L1|L2|L3>","confirmedBy":"user","confirmedAt":"<YYYY-MM-DD>"}`. Never guess the tier. Change it only if the user asks.
+3. Find CI files (`.github/workflows/*`, `.gitlab-ci.yml`, `Jenkinsfile`, `azure-pipelines.yml`, `.circleci/config.yml`, `bitbucket-pipelines.yml`, ...) and IaC/platform files (`*.tf`, `Pulumi.yaml`, `cdk.json`, `*.bicep`, Helm/Kustomize, `Dockerfile`, compose files, `serverless.yml`, `vercel.json`, `netlify.toml`, `fly.toml`, `wrangler.toml`, `firebase.json`, ...). For each of `ci` and `iac`: `repoHas` = files found (list them as `evidence`); `taskTouches` = this task will create or modify such files.
+
+## Phase 2 - Understand the change
+Read the code the task will touch. Write a threat sketch: `assets`, `entryPoints`, `actors`, `data`, `thirdParties`.
+
+## Phase 3 - Select (first pass)
+Open `<SKILL_DIR>/categories.md` and walk it top to bottom:
+A. For each of the 12 parents (P01-P12): RELEVANT or REJECT, with a one-sentence reason tied to the threat sketch.
+B. For each RELEVANT parent: decide every category in it.
+C. For each selected category: decide every subcategory. Each selected subcategory needs a reason and evidence (a quote from the prompt or a repo path).
+Use the "Select when" lines and the Companions section.
+
+## Phase 4 - Verify the selection (second pass)
+a. For each selected subcategory, name the exact code or flow in this task it governs. If you cannot, reject it.
+b. For each rejected parent or category, name the most plausible attack on this change in that area. If it is plausible, reopen it and select.
+c. For each selected category, apply its Companions line: every listed category must end up selected or rejected with a reason.
+d. Show the user a compact table of selected subcategories (id, name, reason), then continue without waiting.
+
+## Phase 5 - Draft the batches
+1. Write `.security/selection.json`:
+   `{"schemaVersion":1,"task":"<prompt verbatim>","ci":{"repoHas":bool,"evidence":[...],"taskTouches":bool},"iac":{...same...},"threatSketch":{"assets":[...],"entryPoints":[...],"actors":[...],"data":[...],"thirdParties":[...]},"selected":[{"id":"<sub id>","reason":"...","evidence":"..."}],"rejected":[{"id":"<parent|category|sub id>","reason":"..."}]}`
+   `rejected` must contain exactly the decision points you rejected: rejected parents, rejected categories inside relevant parents, and rejected subcategories inside selected categories.
+2. Run `ENGINE run` (or `--discard` / `--append` as decided). Fix errors until it exits 0.
+
+## Phase 6 - Execute, one batch at a time
+Repeat until BATCH_STATUS.md says "All batches recorded":
+1. Read `.security/BATCH_STATUS.md` and note the current batch k.
+2. Read only `.security/BATCH_k.md`.
+3. Implement the user's task together with every rule in this batch that applies to it. Use each Test line as the acceptance criterion.
+4. For every rule in BATCH_k.md, set Status, Evidence, and Note following the instructions at the top of that file.
+   - DONE: file:line of the code you wrote.
+   - ALREADY_MET: file:line of the existing code that already satisfies it.
+   - NOT_APPLICABLE: concrete proof (file:line or a `search:` with its exact match count) plus a Note containing "Applies if ...".
+5. Run `ENGINE record k`. Fix errors until it exits 0.
+Scope growth: if the work reaches a security area you did not select, add it to `selection.json` (keep every previous selection, update `rejected`), run `ENGINE run --append`, and continue.
+When finished, make sure the user's task is complete and the project's existing build and test commands pass.
+
+## Phase 7 - Report and clean up
+1. Report the DONE / ALREADY_MET / NOT_APPLICABLE counts, every manual rule from `MANUAL_RULES.md` (the user must act on these), and the skipped rules.
+2. Ask: "Delete the security run files in .security/ (BATCH_STATUS.md, BATCH_1..N.md, MANUAL_RULES.md, selection.json, manifest.json)? profile.json is kept. Keep MANUAL_RULES.md?"
+3. Yes: `ENGINE clean` (add `--keep-manual` if asked). No: leave them. Never commit them.
