@@ -88,7 +88,7 @@ Parent IDs (`P05`) and category IDs (`B-P05-C46`) are used only in `rejected`.
 - `B-P03-C31-S01` Signaling Security — Select when: Handles WebRTC/SDP call-signaling servers or messages; enforces signaling schema validation, rate limits, and queuing
 - `B-P03-C31-S02` TURN & DTLS-SRTP Media Security — Select when: Configures TURN relay servers, media servers, DTLS certs/fingerprints, SRTP auth tags, or audio/video recording queues
 ### B-P03-C32 · Inbound Webhook Security
-- `B-P03-C32-S01` Signature Verification, Replay Defense & Idempotency — Select when: Receives webhooks/callbacks from third parties (Stripe, GitHub, Slack); verifies signatures, replay, idempotency
+- `B-P03-C32-S01` Signature Verification, Replay Defense & Idempotency — Select when: Receives webhooks/callbacks from third parties (Stripe, Razorpay, Cashfree, PayPal, GitHub, Slack); verifies signatures, replay, idempotency
 ### B-P03-C33 · Scheduled Jobs and Push Worker Security
 - `B-P03-C33-S01` HTTP Cron Routes & Serverless Push Worker Authentication — Select when: Adds or changes /api/cron/* routes, scheduled jobs, or push-queue endpoints; verifies HMAC/token auth and lease locks
 ### B-P03-C34 · Background Queue Security
@@ -132,13 +132,14 @@ Parent IDs (`P05`) and category IDs (`B-P05-C46`) are used only in `rejected`.
 ### B-P05-C45 · SMS and Telephony Security
 - `B-P05-C45-S01` SMS Dispatch Rate Limiting & Telephony Toll-Fraud Defense — Select when: Sends paid SMS or Voice OTP/notifications; adds SMS-pumping/AIT defenses, geo allowlists, carrier/VoIP risk screening
 ### B-P05-C46 · Payment and Billing Security
-- `B-P05-C46-S01` Payments, Subscriptions & Billing State Machine — Select when: Handles checkout, Stripe webhooks, plans, trials, or integer cents; enforces raw-body sigs, idempotency, billing state
-- `B-P05-C46-S02` Strong Customer Authentication (3DS / SCA) — Select when: Handles card payment challenges (requires_action), regional PSD2/SCA rules, and persists 3DS/ECI settlement outcomes
-- `B-P05-C46-S03` Chargeback & Dispute Evidence Handling — Select when: Persists checkout/fulfillment proof records or handles charge.dispute.created/updated/closed payment webhook events
+- `B-P05-C46-S01` Checkout, Orders, Settlement & Payment Webhooks — Select when: Handles checkout, orders, payment webhooks (Stripe, Razorpay, Cashfree, PayPal, etc.), settlement, or minor-unit pricing
+- `B-P05-C46-S02` Strong Customer Authentication (3DS / SCA) — Select when: Handles card 3DS/SCA challenges, regional PSD2/RBI mandates, and persists 3DS/ECI settlement outcomes
+- `B-P05-C46-S03` Chargeback & Dispute Evidence Handling — Select when: Persists checkout/fulfillment proof records or handles payment chargeback/dispute lifecycle webhooks
+- `B-P05-C46-S04` Subscriptions, Billing Portals, Trials & Coupons — Select when: Implements recurring subscriptions, billing portals, seat/plan upgrades, free trials, promo-coupon abuse guards, or referral bonuses; pair with C46-S01 for checkout/webhooks
 ### B-P05-C47 · Credit Wallet and Ledger Security
 - `B-P05-C47-S01` Prepaid Credit Wallets & Immutable Double-Entry Ledgers — Select when: Manages prepaid credits, top-ups, debits, or refunds; uses append-only ledger tables and atomic balance UPDATE checks
 ### B-P05-C48 · Payment Fraud and Card-Testing Defense
-- `B-P05-C48-S01` Pre-Payment Fraud Scoring & Risk Rules — Select when: Accepts card-not-present charges or high-value/credit captures; enforces Radar/Adyen Risk, AVS/CVC, BIN-vs-IP rules
+- `B-P05-C48-S01` Pre-Payment Fraud Scoring & Risk Rules — Select when: Accepts card-not-present or high-value/credit captures; enforces provider fraud rules, AVS/CVC (or 3DS/SCA), BIN-vs-IP checks
 - `B-P05-C48-S02` Card-Testing & Decline-Ratio Circuit Breakers — Select when: Handles card-entry or checkout endpoints; adds progressive cooldowns and authorization decline-ratio circuit breakers
 
 ## P06 · Data and Privacy — Pillar C · Data and Platform

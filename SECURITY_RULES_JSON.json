@@ -1,20 +1,20 @@
 {
     "schemaVersion": 1,
     "sourceFile": "SECURITY_RULES.txt",
-    "sourceSha256": "3090ff97882353617b019fb21a6427a4e906c4b108c94d33cd0ee4255b760db0",
+    "sourceSha256": "1955c0ddbda503fd407ec0ce7a7120bd92e822b3c2d15a1012b6787dd3f79a13",
     "stats": {
         "totalRules": 1048,
         "pillars": 5,
         "parents": 12,
         "categories": 92,
-        "subcategories": 150,
+        "subcategories": 151,
         "tiers": {
-            "L1_MVP": 384,
-            "L2_PRODUCTION_SAAS": 492,
+            "L1_MVP": 385,
+            "L2_PRODUCTION_SAAS": 491,
             "L3_ENTERPRISE_REGULATED": 172
         },
-        "rulesWithCrossRefs": 25,
-        "totalCrossRefs": 39
+        "rulesWithCrossRefs": 27,
+        "totalCrossRefs": 47
     },
     "hierarchy": {
         "pillars": [
@@ -1541,8 +1541,8 @@
                 "pillar": "B",
                 "parent": "P05",
                 "category": "C46",
-                "name": "Payments, Subscriptions & Billing State Machine",
-                "ruleCount": 15
+                "name": "Checkout, Orders, Settlement & Payment Webhooks",
+                "ruleCount": 12
             },
             {
                 "fullId": "B-P05-C46-S02",
@@ -1561,6 +1561,15 @@
                 "category": "C46",
                 "name": "Chargeback & Dispute Evidence Handling",
                 "ruleCount": 2
+            },
+            {
+                "fullId": "B-P05-C46-S04",
+                "id": "S04",
+                "pillar": "B",
+                "parent": "P05",
+                "category": "C46",
+                "name": "Subscriptions, Billing Portals, Trials & Coupons",
+                "ruleCount": 3
             },
             {
                 "fullId": "B-P05-C47-S01",
@@ -6779,8 +6788,8 @@
             "subName": "Signature Verification, Replay Defense & Idempotency",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Enforce a bounded replay timestamp tolerance window (e.g., rejecting requests whose signed timestamp deviates beyond `±300` seconds of trusted server UTC time) paired with atomic database-backed event deduplication storing unique `(provider, event_id)` keys inside a `PRIMARY KEY` or `UNIQUE` constraint prior to executing business side effects, returning `200 OK` safely on already-processed duplicate deliveries.",
-            "test": "Replay and concurrency tests resend valid signed webhooks past the `300`-second timestamp skew window (asserting 401/400 replay rejection) and deliver identical active event IDs `10` times concurrently (asserting exactly `1` persisted execution and idempotent `200 OK` responses).",
+            "rule": "Enforce replay protection matched to the provider's timestamp semantics: reject requests whose signed delivery-time timestamp (e.g., Stripe `t=`, Cashfree `x-webhook-timestamp`, PayPal `PAYPAL-TRANSMISSION-TIME`, Standard Webhooks `webhook-timestamp`, normalizing Unix seconds, Unix milliseconds, and ISO-8601 UTC) deviates beyond a tight window (e.g., `±300` seconds of trusted server UTC time), while on providers emitting only event-creation-time payload timestamps that remain static across retries (e.g., Razorpay `created_at`) rely on permanent unique event-ID deduplication as the primary replay guard and keep any age bound wider than the provider's retry window (e.g., `> 24h`); pair this with atomic database-backed event deduplication storing `NOT NULL` unique `(provider, event_id)` keys inside a `PRIMARY KEY` or `UNIQUE` constraint prior to executing business side effects, returning `200 OK` safely on already-processed duplicate deliveries.",
+            "test": "Replay and concurrency tests resend signed delivery-timestamp webhooks past the `300`-second skew window (testing Unix seconds, Unix milliseconds, and ISO-8601 UTC formats and asserting 401/400 rejection), verify legitimate delayed retries on creation-timestamp providers (e.g., Razorpay >5 min retry with unseen `x-razorpay-event-id`) succeed while replayed seen event IDs return idempotent `200 OK`, and deliver identical active event IDs `10` times concurrently asserting strictly `1` persisted execution.",
             "refs": []
         },
         {
@@ -7518,10 +7527,10 @@
             "subName": "Email-Based Auth & Account Linking",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Screen and block or step-up known disposable/throwaway email domains (and normalize `+alias` / duplicate trial patterns against trial/referral eligibility per `[B-P05-C46-S01-R14]`) across self-serve signups triggering free trials, referral credits, or paid API quotas—while preserving uniform non-enumerable UX/error semantics on standard login/forgot-password flows (`[B-P04-C35-S01-R10]`).",
+            "rule": "Screen and block or step-up known disposable/throwaway email domains (and normalize `+alias` / duplicate trial patterns against trial/referral eligibility per `[B-P05-C46-S04-R03]`) across self-serve signups triggering free trials, referral credits, or paid API quotas—while preserving uniform non-enumerable UX/error semantics on standard login/forgot-password flows (`[B-P04-C35-S01-R10]`).",
             "test": "Negative free-trial signup tests submit addresses from a disposable-domain test fixture list (e.g., `mailinator`/`guerrillamail` test entries) and `+tag` trial variations of an existing tenant, asserting rejection or step-up friction before granting trial quotas or metered credits.",
             "refs": [
-                "B-P05-C46-S01-R14",
+                "B-P05-C46-S04-R03",
                 "B-P04-C35-S01-R10"
             ]
         },
@@ -9511,11 +9520,11 @@
             "category": "C46",
             "categoryName": "Payment and Billing Security",
             "sub": "S01",
-            "subName": "Payments, Subscriptions & Billing State Machine",
+            "subName": "Checkout, Orders, Settlement & Payment Webhooks",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Compute all product prices, subscription intervals, tax/shipping charges, currencies, promotional discounts, and purchased credit quantities strictly on the server from authoritative catalog/Price IDs—forbidding client-supplied `amount`, `price`, `unit_amount`, `currency`, `discount`, `credits`, or `isPro` parameters—and validate positive finite integer quantities (`Number.isSafeInteger(qty) && qty >= 1`) alongside exact currency code validation so an attacker cannot substitute a lower-value currency (e.g., `100 JPY` for `100 USD`).",
-            "test": "Negative checkout-creation tests tamper with POST payloads to inject `price: 0`, negative quantities (`-5`), fractional floats (`0.001`), swapped currency (`JPY`), and fake `isPro`/`credits` fields, asserting the server derives pricing solely from authoritative catalog IDs or rejects invalid payloads with 400.",
+            "rule": "Compute all product prices, subscription intervals, tax/shipping charges, currencies, promotional discounts, and purchased credit quantities strictly on the server from authoritative catalog/SKU/plan records—forbidding client-supplied `amount`, `price`, `unit_amount`, `currency`, `discount`, `credits`, or plan-entitlement flags—and validate positive finite integer quantities (`Number.isSafeInteger(qty) && qty >= 1`) alongside exact currency code validation so an attacker cannot substitute a lower-value currency (e.g., `100 JPY` for `100 USD`).",
+            "test": "Negative checkout-creation tests tamper with POST payloads to inject `price: 0`, negative quantities (`-5`), fractional floats (`0.001`), swapped currency (`JPY`), and fake plan/credit flags, asserting the server derives pricing solely from authoritative catalog/SKU/plan IDs or rejects invalid payloads with 400.",
             "refs": []
         },
         {
@@ -9527,11 +9536,11 @@
             "category": "C46",
             "categoryName": "Payment and Billing Security",
             "sub": "S01",
-            "subName": "Payments, Subscriptions & Billing State Machine",
+            "subName": "Checkout, Orders, Settlement & Payment Webhooks",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Store and compute all monetary figures and metered credit quantities exclusively as exact integer minor units (`cents` / smallest indivisible currency unit, explicitly normalizing zero-decimal currencies such as `JPY`, `KRW`, `VND` vs two-decimal currencies such as `USD`, `EUR` per provider ISO-4217 specifications) rather than IEEE-754 floating-point math, guarding against integer overflow and precision rounding bugs.",
-            "test": "Boundary unit tests exercise multi-item pricing, tax/discount math, zero-decimal currencies (`JPY`, `KRW`), and `MAX_SAFE_INTEGER`/negative inputs asserting exact minor-unit integer arithmetic with zero float rounding or negative/overflow states.",
+            "rule": "Store and compute all monetary figures and metered credit quantities internally as exact integer minor units (`cents` / `paise` / smallest indivisible currency unit) rather than IEEE-754 floating-point math, applying explicit ISO-4217 and provider currency minor-unit specifications (`0`-decimal currencies such as `JPY`, `KRW`, `VND` and PayPal `HUF`/`TWD`; `2`-decimal currencies such as `USD`, `EUR`, `INR`; `3`-decimal currencies such as `KWD`, `BHD`, `OMR` including provider divisibility rules such as Stripe/Razorpay multiples of `10`), converting to exact fixed-scale decimal strings/numbers without float arithmetic only at the outbound API boundary for major-unit providers (e.g., PayPal `amount.value` `\"10.50\"`, Cashfree `order_amount` `10.50`) while passing integer minor units directly to minor-unit providers (e.g., Stripe, Razorpay) and guarding against integer overflow.",
+            "test": "Boundary unit tests exercise multi-item pricing, tax/discount math, `0`-decimal (`JPY`, `KRW`), `2`-decimal (`USD`, `INR`), and `3`-decimal (`KWD`, `BHD`) currencies, exact fixed-scale boundary formatting for major-unit gateways (PayPal/Cashfree) vs. minor-unit gateways (Stripe/Razorpay), and `MAX_SAFE_INTEGER`/negative inputs asserting exact arithmetic with zero float rounding or 100x scaling errors.",
             "refs": []
         },
         {
@@ -9543,11 +9552,11 @@
             "category": "C46",
             "categoryName": "Payment and Billing Security",
             "sub": "S01",
-            "subName": "Payments, Subscriptions & Billing State Machine",
+            "subName": "Checkout, Orders, Settlement & Payment Webhooks",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Bind every Checkout Session creation and Customer Billing Portal session (`stripe.billingPortal.sessions.create` or provider equivalent) strictly to the server-resolved `customer_id` belonging to the authenticated caller's user/organization record—never accepting `customer_id` or `subscription_id` from URL parameters, cookies, or request bodies (preventing billing portal IDOR)—and embed authenticated `user_id`/`org_id` and intended catalog SKU in server-created checkout metadata.",
-            "test": "Cross-account IDOR negative tests request checkout or billing portal URLs passing Customer B's `stripe_customer_id`/`subscription_id` while authenticated as Customer A, asserting 403 rejection or server-enforced scoping solely to Customer A's own portal.",
+            "rule": "Bind every checkout/order creation strictly to the server-resolved caller identity—either the authenticated caller's user/organization record and server-stored provider `customer_id` or, for guest checkout, a server-issued high-entropy CSPRNG `HttpOnly` session/order token (never trusting sequential `order_id`, client-supplied `customer_id`, email, or cart IDs from URL parameters or request bodies)—and construct all provider order metadata (`metadata`, `notes`, `order_tags`, `custom_id`) strictly server-side from authoritative `user_id`/`org_id`, internal `order_id`, and catalog SKUs, cross-checking them against the persisted order record on settlement.",
+            "test": "Cross-account IDOR and metadata-tampering negative tests request checkout creation or order lookup passing another user's `customer_id`/`order_id` or injected client `metadata`/`notes`/`order_tags`/`custom_id` fields (and sequential guest order IDs without a valid server-issued CSPRNG session token), asserting 403 rejection or strict server-side scoping and unmodified server metadata.",
             "refs": []
         },
         {
@@ -9559,11 +9568,11 @@
             "category": "C46",
             "categoryName": "Payment and Billing Security",
             "sub": "S01",
-            "subName": "Payments, Subscriptions & Billing State Machine",
+            "subName": "Checkout, Orders, Settlement & Payment Webhooks",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Never provision plans, licenses, digital goods, or account credits inside frontend `success_url` routes, client query parameters (`?paid=true`), or client SDK completion callbacks; fulfill entitlements solely upon verified backend confirmation of settled payment state (`payment_status === 'paid'`, never `'unpaid'`), mapping deferred/bank payment methods (ACH, SEPA Direct Debit, Boleto) exclusively to settled confirmation webhooks (`checkout.session.async_payment_succeeded` / `payment_intent.succeeded`) rather than initial pending checkout completion.",
-            "test": "Negative E2E and API tests navigate directly to `success_url?session_id=...&paid=true` without settlement, and trigger `checkout.session.completed` webhooks with `payment_status: 'unpaid'` (followed by `async_payment_failed`), asserting zero entitlements or credits are provisioned until verified settlement occurs.",
+            "rule": "Never provision orders, plans, licenses, digital goods, or account credits from unverified frontend redirect URLs, client query parameters (`?paid=true`), or raw client SDK completion callbacks; fulfill solely upon verified backend confirmation of final settled/captured payment state AND exact cross-check of settled amount, currency, and provider order/session ID against the server-persisted order—and halt unfulfilled orders or revoke already-provisioned digital goods, licenses, and unspent credits on verified refund, failed async settlement, or dispute webhooks: e.g., Stripe `payment_status === 'paid'` / `payment_intent.succeeded` / `checkout.session.async_payment_succeeded` (never `'unpaid'`); Razorpay constant-time `HMAC_SHA256(server_order_id + \"|\" + payment_id, key_secret)` using server-stored `order_id` and `key_secret` (not `webhook_secret`) paired with server-verified `payment.captured` / `order.paid` (never fulfilling on `payment.authorized` alone); Cashfree server `GET /pg/orders/{order_id}` verifying `order_status === 'PAID'` or `PAYMENT_SUCCESS_WEBHOOK`; PayPal server capture checking capture-level `purchase_units[].payments.captures[].status === 'COMPLETED'` or `PAYMENT.CAPTURE.COMPLETED` (never `CHECKOUT.ORDER.APPROVED` or `PENDING` eCheck/holds); and deferred bank/UPI methods strictly on final settled confirmation.",
+            "test": "Negative E2E and API tests navigate directly to redirect URLs with `?paid=true`, submit forged or order-swapped client callbacks (tampered `order_id`, mismatched amount/currency, `authorized`/`unpaid`/`APPROVED`/`PENDING` states), and replay refund/async-failure/dispute webhooks after fulfillment, asserting zero provisioning prior to verified settled amount+currency+order match and deterministic halt/revocation upon refund, failure, or dispute.",
             "refs": []
         },
         {
@@ -9575,10 +9584,10 @@
             "category": "C46",
             "categoryName": "Payment and Billing Security",
             "sub": "S01",
-            "subName": "Payments, Subscriptions & Billing State Machine",
+            "subName": "Checkout, Orders, Settlement & Payment Webhooks",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Maintain strict `SAQ-A` PCI isolation by delegating all raw payment-card capture and tokenization exclusively to hosted provider pages (`Stripe Checkout`, `Paddle Checkout`, `Razorpay Checkout`) or provider-hosted iframe Elements—forbidding raw PAN, CVV, or expiry numbers from transiting your API routes, Server Actions, databases, or logs.",
+            "rule": "Maintain strict `SAQ-A` PCI isolation by delegating all raw payment-card capture and tokenization exclusively to hosted provider pages (`Stripe Checkout`, `Razorpay Checkout`, `Cashfree Checkout`, `PayPal Checkout`, `Paddle Checkout`, or equivalent) or provider-hosted iframe Elements—forbidding raw PAN, CVV, or expiry numbers from transiting your API routes, Server Actions, databases, or logs.",
             "test": "Audit frontend payment forms, API routes, Server Actions, DB schemas, and logs in CI to assert zero raw PAN, CVV, or expiry fields are captured, transmitted, or persisted by application servers.",
             "refs": []
         },
@@ -9591,11 +9600,11 @@
             "category": "C46",
             "categoryName": "Payment and Billing Security",
             "sub": "S01",
-            "subName": "Payments, Subscriptions & Billing State Machine",
+            "subName": "Checkout, Orders, Settlement & Payment Webhooks",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Construct all Payment Checkout `success_url`, `cancel_url`, and Customer Billing Portal `return_url` redirects strictly from server-configured trusted origins (`APP_ORIGIN`), ignoring or rejecting any user-supplied redirect URLs, external hostnames, or spoofed `Host`/`Origin` headers so payment and portal flows cannot be abused for phishing open redirects.",
-            "test": "Send tampered `success_url`, `cancel_url`, `return_url`, and spoofed `Host`/`Origin` headers to checkout and billing-portal session creation endpoints and assert only server-configured `APP_ORIGIN` URLs are passed to the payment provider.",
+            "rule": "Construct all payment checkout redirect, callback, cancel, billing-portal return, and per-order webhook override URLs (`success_url`, `cancel_url`, `callback_url`, `return_url`, Cashfree `order_meta.notify_url`, or provider equivalents) strictly from server-configured trusted origins (`APP_ORIGIN`), ignoring or rejecting any user-supplied URLs, external hostnames, or spoofed `Host`/`Origin` headers so payment flows cannot be abused for phishing open redirects, webhook hijacking, or SSRF.",
+            "test": "Send tampered `success_url`, `cancel_url`, `callback_url`, `return_url`, `notify_url`, and spoofed `Host`/`Origin` headers to checkout/order/portal creation endpoints and assert only server-configured `APP_ORIGIN` URLs are passed to the payment provider.",
             "refs": []
         },
         {
@@ -9607,11 +9616,11 @@
             "category": "C46",
             "categoryName": "Payment and Billing Security",
             "sub": "S01",
-            "subName": "Payments, Subscriptions & Billing State Machine",
+            "subName": "Checkout, Orders, Settlement & Payment Webhooks",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Verify cryptographic signatures on every incoming payment webhook using the **exact raw unparsed HTTP body buffer/bytes** (`Stripe-Signature` via `stripe.webhooks.constructEvent` with bounded replay timestamp tolerance; `Paddle-Signature` `ts` + `h1` HMAC-SHA256; `X-Razorpay-Signature` HMAC-SHA256) and constant-time comparison (`crypto.timingSafeEqual`), disabling framework automatic JSON/body parsing on webhook routes and supporting clean dual-secret validation during dashboard secret rotations without weakening signature checks.",
-            "test": "Negative webhook tests send forged HMAC signatures, slightly re-serialized JSON bodies with altered whitespace/key ordering, expired timestamps past the replay window, and missing signature headers to webhook routes, asserting 400/401 rejection prior to database writes.",
+            "rule": "Verify cryptographic signatures on every incoming payment webhook using the **exact raw unparsed HTTP body buffer/bytes** and constant-time comparison (`crypto.timingSafeEqual`), disabling framework auto-JSON body parsing on webhook routes, supporting zero-downtime dual-secret rotation, and applying provider-accurate replay freshness checks: for delivery-time signed timestamps enforce a tight window (e.g., `±300` seconds, normalizing Unix seconds, Unix milliseconds, and ISO-8601 UTC)—`Stripe-Signature` (`stripe.webhooks.constructEvent`, Unix seconds); `Cashfree` `x-webhook-signature` (`Base64(HMAC-SHA256(x-webhook-timestamp + rawBody, secret))`, explicitly verifying `x-webhook-timestamp` in Unix milliseconds even when using `PGVerifyWebhookSignature`); `PayPal` `verify-webhook-signature` API (using server-stored `webhook_id` plus explicit `PAYPAL-TRANSMISSION-TIME` ISO-8601 UTC freshness check and `event.id` dedup) or local verification computing `CRC32` over raw body bytes (`transmission_id|transmission_time|webhook_id|crc32(rawBody)`) while allowlisting `https://api.paypal.com`/`https://api-m.paypal.com` (excluding `*.sandbox.paypal.com` in prod), disabling HTTP redirects, and verifying leaf CN/SAN, validity dates, and X.509 CA chain; `Paddle-Signature` (`ts` + `h1` HMAC-SHA256)—and for providers emitting only event-creation-time payload timestamps static across retries (e.g., `Razorpay` `X-Razorpay-Signature` hex HMAC-SHA256 with `created_at`) rely on permanent unique `(provider, x-razorpay-event-id)` DB deduplication as primary replay guard and keep any `created_at` age bound wider than the provider retry window (e.g., `> 24h`), never `±300` seconds.",
+            "test": "Negative and retry webhook tests send forged signatures, re-serialized JSON bodies with altered whitespace/key ordering, missing signature headers, spoofed/redirecting/sandbox `PAYPAL-CERT-URL` headers, expired delivery-time timestamps (Unix seconds, Unix ms, ISO-8601 UTC past `±300s`), and valid delayed retries (>5 min on creation-timestamp providers like Razorpay), asserting 400/401 rejection on all invalid/forged/stale-delivery inputs prior to DB writes while allowing valid delayed retries with unseen event IDs.",
             "refs": []
         },
         {
@@ -9623,11 +9632,11 @@
             "category": "C46",
             "categoryName": "Payment and Billing Security",
             "sub": "S01",
-            "subName": "Payments, Subscriptions & Billing State Machine",
+            "subName": "Checkout, Orders, Settlement & Payment Webhooks",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Enforce strict production-vs-test payment environment isolation and event filtering on all billing webhook handlers: reject any event whose `livemode` flag does not match the running environment (`event.livemode !== true` in production) and configure provider webhook endpoints to subscribe strictly to explicit allowlisted event types handled by your billing state machine.",
-            "test": "Integration tests replay a validly signed Stripe test-mode event (`livemode: false`) against a production-configured handler (and emit unhandled/unallowlisted event types), asserting zero entitlement changes and clean environment rejection/logging.",
+            "rule": "Enforce strict production-vs-test payment environment isolation and webhook event filtering across all handlers and startup configs: validate event environment flags where present (e.g., Stripe boolean `event.livemode === true`, Adyen string `live === \"true\"`), mandate distinct non-reused high-entropy webhook secrets, API credentials, and endpoints per environment (e.g., rejecting `sk_test_`/`rzp_test_` keys, Cashfree `SANDBOX` or PayPal sandbox endpoints, and `*.sandbox.paypal.com` cert URLs in production), and configure provider webhooks plus handlers to accept strictly allowlisted event types.",
+            "test": "Startup and webhook integration tests inject test-mode credentials/endpoints (`sk_test_`, `rzp_test_`, sandbox URLs/cert URLs), test-mode webhook flags (`livemode: false`, `live: \"false\"`), webhooks signed with test secrets, and unallowlisted event types against production-configured handlers, asserting fail-closed startup/request rejection with zero entitlement changes.",
             "refs": []
         },
         {
@@ -9639,11 +9648,11 @@
             "category": "C46",
             "categoryName": "Payment and Billing Security",
             "sub": "S01",
-            "subName": "Payments, Subscriptions & Billing State Machine",
+            "subName": "Checkout, Orders, Settlement & Payment Webhooks",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Enforce database-backed atomic webhook idempotency before applying any billing mutation by recording `(provider, event_id)` inside a table protected by a `PRIMARY KEY` or `UNIQUE` constraint within the exact same ACID database transaction as subscription/ledger state updates—catching duplicate-key conflicts cleanly to return `200 OK` without double-crediting or corrupting entitlements under at-least-once retries or parallel webhook bursts.",
-            "test": "Concurrency and replay tests dispatch the identical signed `checkout.session.async_payment_succeeded` / `invoice.paid` event `10` times concurrently and sequentially, asserting `200 OK` acknowledgments, exactly `1` persisted `(provider, event_id)` row, and credits/subscription updated strictly once.",
+            "rule": "Enforce database-backed atomic webhook idempotency and callback-vs-webhook race protection before applying any payment mutation: persist a `NOT NULL` unique `(provider, event_id)` key inside a `PRIMARY KEY` or `UNIQUE` constraint within the exact same ACID transaction as order/entitlement/ledger updates (e.g., Stripe `event.id`, Razorpay `x-razorpay-event-id` header, PayPal `event.id`, Cashfree webhook version `>= 2025-01-01` `x-idempotency-key` header or fallback composite `(type, entity_id, event_time)` using `cf_payment_id`/`cf_refund_id`/`dispute_id`), paired with a non-terminal atomic order-state guard (`UPDATE orders SET status = 'PAID' WHERE id = $id AND status IN ('PENDING', 'REQUIRES_ACTION', 'AUTHORIZED')` or `AND fulfilled_at IS NULL`) and `UNIQUE (provider, provider_payment_id)` so duplicate webhooks or concurrent client-verify + webhook deliveries return `200 OK` safely and fulfill strictly once.",
+            "test": "Concurrency and replay tests dispatch identical signed settlement events `10` times concurrently, race a synchronous client `/verify` call against the matching settlement webhook, and test multi-refund/multi-dispute webhooks sharing one `payment_id`, asserting `200 OK` acknowledgments, exactly `1` persisted `(provider, event_id)` and `(provider, provider_payment_id)` fulfillment, non-null event keys, and zero dropped distinct partial refunds or dispute updates.",
             "refs": []
         },
         {
@@ -9655,11 +9664,11 @@
             "category": "C46",
             "categoryName": "Payment and Billing Security",
             "sub": "S01",
-            "subName": "Payments, Subscriptions & Billing State Machine",
+            "subName": "Checkout, Orders, Settlement & Payment Webhooks",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Design webhook handlers for out-of-order delivery and fast timeout-safe acknowledgment: treat `customer.subscription.updated` / `invoice.paid` arriving prior to `created` events safely via idempotent fetch-or-upsert reconciliation directly against the payment provider's authoritative API, return HTTP `2xx` fast after signature check + DB idempotency record + durable queue enqueue, and route persistent fulfillment failures to an alerted Dead-Letter Queue (DLQ) rather than dropping events or inducing infinite `500` retry storms.",
-            "test": "Out-of-order integration tests deliver `customer.subscription.updated` before `customer.subscription.created` (and inject downstream email/PDF failures), asserting authoritative state synchronizes cleanly without `500` crashes and downstream failures route to the alerted DLQ.",
+            "rule": "Design webhook handlers for out-of-order delivery and fast timeout-safe acknowledgment: treat events arriving out of sequence (e.g., `payment.captured` before `order.paid`, `PAYMENT_SUCCESS_WEBHOOK` before client callback, or `subscription.updated`/`invoice.paid` before `created`) safely via idempotent fetch-or-upsert reconciliation against the payment provider's authoritative API, return HTTP `2xx` fast after signature verification + DB idempotency record + durable queue enqueue, and route persistent fulfillment failures to an alerted Dead-Letter Queue (DLQ) rather than dropping events or inducing infinite `500` retry storms.",
+            "test": "Out-of-order integration tests deliver settlement/update webhooks prior to order-sync or subscription-created events (and inject downstream email/PDF failures), asserting authoritative state synchronizes cleanly without `500` crashes and persistent downstream failures route to the alerted DLQ.",
             "refs": []
         },
         {
@@ -9671,11 +9680,11 @@
             "category": "C46",
             "categoryName": "Payment and Billing Security",
             "sub": "S01",
-            "subName": "Payments, Subscriptions & Billing State Machine",
+            "subName": "Checkout, Orders, Settlement & Payment Webhooks",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Attach deterministic `Idempotency-Key` headers (derived from internal workflow/attempt identifiers) to all outbound mutating API calls to payment providers (Checkout creation, Charges/PaymentIntents, Refunds, Subscription updates, Invoice items) so network timeouts and client/worker retries never execute duplicate financial operations.",
-            "test": "Fault-injection tests simulate a network timeout on an outbound Checkout/Refund/Subscription API mutation followed by a retry, asserting identical `Idempotency-Key` header emission and zero duplicate provider charges or refunds.",
+            "rule": "Prevent duplicate outbound financial mutations across network timeouts and retries by attaching deterministic provider idempotency headers where supported (e.g., Stripe/Adyen `Idempotency-Key`, Cashfree UUID `x-idempotency-key`, PayPal `PayPal-Request-Id`, derived from internal workflow/attempt identifiers) and enforcing local server-side unique order/attempt state deduplication before calling endpoints lacking a generic idempotency header (e.g., Razorpay `orders.create`).",
+            "test": "Fault-injection tests simulate network timeouts followed by retries on outbound order/checkout/capture/refund/subscription API mutations across both idempotency-header gateways (asserting identical retry header emission) and non-header endpoints (asserting server-side attempt deduplication), verifying zero duplicate provider orders, charges, or refunds.",
             "refs": []
         },
         {
@@ -9687,59 +9696,11 @@
             "category": "C46",
             "categoryName": "Payment and Billing Security",
             "sub": "S01",
-            "subName": "Payments, Subscriptions & Billing State Machine",
-            "tier": "L1_MVP",
-            "tag": "code",
-            "rule": "Authorize paid features, API quotas, and seat counts strictly on the backend against a well-defined persisted subscription state machine (`active` or verified `trialing` vs `incomplete`, `past_due`, `unpaid`, `canceled`, `paused`), executing immediate entitlement revocation or configured grace-period downgrade on `customer.subscription.deleted`, `invoice.payment_failed`, `checkout.session.async_payment_failed`, `charge.refunded`, and `charge.dispute.created` events—including revoking unspent credits or locking accounts immediately upon chargebacks/disputes.",
-            "test": "Webhook lifecycle negative tests progress an active paid tenant through `invoice.payment_failed`, `customer.subscription.deleted`, `charge.refunded`, and `charge.dispute.created` transitions, asserting protected Pro API/UI features and disputed credits fail access control (402/403) immediately upon revocation.",
-            "refs": []
-        },
-        {
-            "id": "B-P05-C46-S01-R13",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P05",
-            "parentName": "Abuse, Fraud and Cost",
-            "category": "C46",
-            "categoryName": "Payment and Billing Security",
-            "sub": "S01",
-            "subName": "Payments, Subscriptions & Billing State Machine",
+            "subName": "Checkout, Orders, Settlement & Payment Webhooks",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Enforce a strict `1:1` unique mapping between an application billing entity (`user_id` or `org_id`) and provider `customer_id`, preventing duplicate parallel active subscriptions on double-click or race conditions by checking existing active subscriptions before creating new checkouts and routing plan/seat changes atomically through server-validated upgrade/proration flows.",
-            "test": "Concurrency checkout tests trigger parallel subscription Checkout creations for the same organization/user asserting single active subscription enforcement with zero duplicate billing cycles.",
-            "refs": []
-        },
-        {
-            "id": "B-P05-C46-S01-R14",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P05",
-            "parentName": "Abuse, Fraud and Cost",
-            "category": "C46",
-            "categoryName": "Payment and Billing Security",
-            "sub": "S01",
-            "subName": "Payments, Subscriptions & Billing State Machine",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "code",
-            "rule": "Protect free trials, promotional coupons, and referral bonuses against repeatable sybil abuse: bind trial eligibility to durable verified attributes (`one trial per org_id`, payment-method card `fingerprint`, and verified phone/domain rather than disposable email resets), validate coupon eligibility/expiration/plan scope server-side, and release referral credits exclusively after the referred user's paid invoice settles past refund/dispute cool-down windows.",
-            "test": "Abuse tests attempt creating a second trial using the same payment-method fingerprint or org/alias, applying expired/incompatible coupons across tiers, and self-referring unpaid trial signups, asserting zero duplicate trial or unearned credit grants.",
-            "refs": []
-        },
-        {
-            "id": "B-P05-C46-S01-R15",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P05",
-            "parentName": "Abuse, Fraud and Cost",
-            "category": "C46",
-            "categoryName": "Payment and Billing Security",
-            "sub": "S01",
-            "subName": "Payments, Subscriptions & Billing State Machine",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "code",
-            "rule": "Schedule an automated periodic billing reconciliation job cross-checking local persisted subscriptions, active entitlements, and wallet ledger totals against authoritative provider API/balance reports (active subscriptions, paid/failed invoices, refunds, disputes), firing high-priority engineering alerts and quarantining mismatched access whenever drift exceeds zero tolerance.",
-            "test": "Reconciliation fault tests manually inject a simulated missed `charge.refunded` or `customer.subscription.deleted` webhook leaving local DB out of sync with mocked provider state, run the reconciliation task, and assert drift detection triggers high-priority alerting and entitlement correction.",
+            "rule": "Schedule an automated periodic payment and billing reconciliation job cross-checking local persisted orders, active subscriptions, entitlements, and wallet ledger totals against authoritative provider API/settlement reports (captured payments, active subscriptions, refunds, disputes), firing high-priority engineering alerts and quarantining mismatched access whenever drift exceeds zero tolerance.",
+            "test": "Reconciliation fault tests inject a simulated missed settlement, refund, dispute, or subscription-cancellation webhook leaving local DB state out of sync with mocked provider API state, execute the reconciliation task, and assert drift detection fires high-priority alerts and corrects/quarantines affected entitlements.",
             "refs": []
         },
         {
@@ -9754,8 +9715,8 @@
             "subName": "Strong Customer Authentication (3DS / SCA)",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Complete `3DS` / `SCA` challenge flows strictly via provider-hosted checkout or client SDK `requires_action` handling—never treating `requires_action`, `processing`, or unconfirmed `PaymentIntent` states as paid, never auto-retrying abandoned `3DS` challenges into unauthenticated charges, and fulfilling entitlements exclusively upon verified server-side settlement (`payment_intent.succeeded` or settled `checkout.session`).",
-            "test": "Negative checkout and webhook tests simulate `PaymentIntent` responses in `requires_action`, abandoned/failed `3DS` challenges, and forged client confirmation calls, asserting zero entitlements are granted until verified post-`3DS` settlement succeeds.",
+            "rule": "Complete `3DS` / `SCA` challenge flows strictly via provider-hosted checkout or client SDK challenge handling—never treating pending, unauthenticated, or uncaptured states (`requires_action`, `processing`, `created`, `authorized`, `ACTIVE`, `ChallengeShopper`, `PAYER_ACTION_REQUIRED`, `APPROVED`) as paid, never auto-retrying abandoned `3DS` challenges into unauthenticated charges, and fulfilling entitlements exclusively upon verified server-side settlement (`payment_intent.succeeded`, `payment.captured`/`order.paid`, `PAID`, `COMPLETED`).",
+            "test": "Negative checkout and webhook tests simulate pre-settlement challenge states (`requires_action`, `authorized`, `ACTIVE`, `PAYER_ACTION_REQUIRED`, `APPROVED`), abandoned/failed `3DS` challenges, and forged client confirmation calls, asserting zero entitlements are granted until verified post-`3DS` server settlement succeeds.",
             "refs": []
         },
         {
@@ -9818,8 +9779,66 @@
             "subName": "Chargeback & Dispute Evidence Handling",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Automate `charge.dispute.created`, `charge.dispute.updated`, and `charge.dispute.closed` handling to open a tracked case with the provider's evidence-submission deadline, assemble allowed order-evidence fields into a reviewable dispute package, alert finance/operations before deadline expiration, and reconcile final win/loss outcomes (`won`, `lost`, `warning_closed`) against the billing state machine and credit ledger.",
-            "test": "Webhook lifecycle tests replay `charge.dispute.created`, `updated`, and `closed` (`won` and `lost`) events against a seeded order, asserting deadline-tracked case creation, evidence-bundle completeness, alert emission, and accurate final state/ledger reconciliation for both won and lost outcomes.",
+            "rule": "Automate provider dispute and chargeback lifecycle webhook handling (e.g., Stripe `charge.dispute.created`/`updated`/`closed`, Razorpay `payment.dispute.created`/`under_review`/`action_required`/`won`/`lost`/`closed`, Cashfree `DISPUTE_CREATED`/`UPDATED`/`CLOSED`, PayPal `CUSTOMER.DISPUTE.CREATED`/`UPDATED`/`RESOLVED`, Adyen `CHARGEBACK`) to open a tracked case with the provider's evidence-submission deadline, assemble allowed order-evidence fields into a reviewable dispute package, alert finance/operations before deadline expiration, and reconcile final win/loss outcomes against the order/billing state machine and credit ledger.",
+            "test": "Webhook lifecycle tests replay provider dispute creation, update/evidence-request, and resolution (won and lost) events against a seeded order, asserting deadline-tracked case creation, evidence-bundle completeness, alert emission, and accurate final state/ledger reconciliation for both won and lost outcomes.",
+            "refs": []
+        },
+        {
+            "id": "B-P05-C46-S04-R01",
+            "pillar": "B",
+            "pillarName": "Application",
+            "parent": "P05",
+            "parentName": "Abuse, Fraud and Cost",
+            "category": "C46",
+            "categoryName": "Payment and Billing Security",
+            "sub": "S04",
+            "subName": "Subscriptions, Billing Portals, Trials & Coupons",
+            "tier": "L1_MVP",
+            "tag": "code",
+            "rule": "Authorize paid subscription features, API quotas, and seat counts strictly on the backend against a well-defined persisted subscription state machine (active or verified trialing vs. incomplete, past-due, unpaid, halted, paused, or canceled), verifying all settlement and subscription webhooks per `[B-P05-C46-S01-R04]`, `[B-P05-C46-S01-R07]`, `[B-P05-C46-S01-R08]`, and `[B-P05-C46-S01-R09]` (noting provider-specific callback formats such as Razorpay Subscriptions reversing HMAC input to `payment_id + \"|\" + server_subscription_id` with `key_secret`), and executing immediate entitlement revocation or configured grace-period downgrade on subscription cancellation, payment failure, refund, or chargeback/dispute events (e.g., Stripe `customer.subscription.deleted`/`invoice.payment_failed`, Razorpay `subscription.halted`/`cancelled`, Cashfree/PayPal/Paddle subscription cancellation or failure webhooks)—including revoking unspent credits or locking accounts immediately upon disputes.",
+            "test": "Webhook lifecycle negative tests progress an active paid tenant through recurring payment-failure, subscription-cancellation/halt, refund, and dispute transitions (and test forged subscription callbacks), asserting protected paid API/UI features and disputed credits fail access control (402/403) immediately upon revocation.",
+            "refs": [
+                "B-P05-C46-S01-R04",
+                "B-P05-C46-S01-R07",
+                "B-P05-C46-S01-R08",
+                "B-P05-C46-S01-R09"
+            ]
+        },
+        {
+            "id": "B-P05-C46-S04-R02",
+            "pillar": "B",
+            "pillarName": "Application",
+            "parent": "P05",
+            "parentName": "Abuse, Fraud and Cost",
+            "category": "C46",
+            "categoryName": "Payment and Billing Security",
+            "sub": "S04",
+            "subName": "Subscriptions, Billing Portals, Trials & Coupons",
+            "tier": "L1_MVP",
+            "tag": "code",
+            "rule": "Enforce a strict `1:1` unique mapping between an application billing entity (`user_id` or `org_id`) and provider `customer_id`—binding every Customer Billing Portal session (Stripe Billing Portal or provider self-serve subscription portal) strictly to the server-resolved `customer_id` of the authenticated caller and never accepting `customer_id` or `subscription_id` from URL parameters, cookies, or request bodies (preventing billing portal IDOR)—while preventing duplicate parallel active subscriptions on double-click or race conditions by checking existing active subscriptions before creating new checkouts and routing plan/seat changes atomically through server-validated upgrade/proration flows (enforcing server pricing `[B-P05-C46-S01-R01]`, checkout ownership `[B-P05-C46-S01-R03]`, PCI isolation `[B-P05-C46-S01-R05]`, and trusted redirect origins `[B-P05-C46-S01-R06]`).",
+            "test": "Cross-account IDOR and concurrency tests request billing-portal URLs or plan upgrades passing Customer B's `customer_id`/`subscription_id` while authenticated as Customer A (asserting 403 rejection or strict Customer A scoping) and trigger parallel subscription checkout creations for the same org/user (asserting single active subscription enforcement with zero duplicate billing cycles).",
+            "refs": [
+                "B-P05-C46-S01-R01",
+                "B-P05-C46-S01-R03",
+                "B-P05-C46-S01-R05",
+                "B-P05-C46-S01-R06"
+            ]
+        },
+        {
+            "id": "B-P05-C46-S04-R03",
+            "pillar": "B",
+            "pillarName": "Application",
+            "parent": "P05",
+            "parentName": "Abuse, Fraud and Cost",
+            "category": "C46",
+            "categoryName": "Payment and Billing Security",
+            "sub": "S04",
+            "subName": "Subscriptions, Billing Portals, Trials & Coupons",
+            "tier": "L2_PRODUCTION_SAAS",
+            "tag": "code",
+            "rule": "Protect free trials, promotional coupons, and referral bonuses against repeatable sybil abuse: bind trial eligibility to durable verified attributes (`one trial per org_id`, provider payment-method fingerprint/token where exposed, and verified phone/domain rather than disposable email resets), validate coupon eligibility/expiration/plan scope server-side, and release referral credits exclusively after the referred user's paid order or invoice settles past refund/dispute cool-down windows.",
+            "test": "Abuse tests attempt creating a second trial using the same payment-method fingerprint/token or org/alias, applying expired or incompatible coupons across plans/SKUs, and self-referring unpaid trial signups, asserting zero duplicate trial or unearned credit grants.",
             "refs": []
         },
         {
@@ -9865,8 +9884,8 @@
             "sub": "S01",
             "subName": "Pre-Payment Fraud Scoring & Risk Rules",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "infra",
-            "rule": "Enable payment-provider automated fraud scoring and baseline blocking rules (`Stripe Radar`, `Adyen Risk`, or equivalent) in live mode before accepting real cards—enforcing explicit reject/block thresholds on `elevated`/`highest` risk scores, never overriding provider risk blocks from client input, and maintaining strict parity with test-mode dry runs prior to changing thresholds.",
+            "tag": "human",
+            "rule": "Enable payment-provider automated fraud scoring and baseline blocking rules (`Stripe Radar`, `Adyen Risk`, `Razorpay Risk`, `Cashfree Risk Shield`, `PayPal`/`Braintree Fraud Protection`, or equivalent) in live mode before accepting real payments—enforcing explicit reject/block thresholds on high-risk scores, never overriding provider risk blocks from client input, and maintaining strict parity with test-mode dry runs prior to changing thresholds.",
             "test": "Payment-risk config audit and integration tests assert live fraud-scoring rules are active with explicit block thresholds, submit mocked high-risk card tokens asserting server-side rejection before fulfillment, and confirm client payloads cannot override or skip risk evaluation.",
             "refs": []
         },
@@ -9882,8 +9901,8 @@
             "subName": "Pre-Payment Fraud Scoring & Risk Rules",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Enforce strict server-side or provider-configured `AVS` (postal/address) and `CVC` verification mismatch policies on card-not-present charges—declining or forcing `3DS` step-up review when `CVC` verification fails (`fail` or `unchecked` where unsupported exemptions do not apply) or when `AVS` mismatch combines with high order value, new account age, or elevated risk score.",
-            "test": "Mocked payment-authorization tests exercise `CVC` fail, `AVS` mismatch + high value, and `AVS` mismatch + new-account combinations, asserting transactions are declined or routed to `3DS`/manual review rather than silently captured and fulfilled.",
+            "rule": "Enforce strict server-side or provider-configured `AVS` (postal/address) and `CVC` verification mismatch policies on card-not-present charges where supported by the card network and region (e.g., US/UK/CA)—declining or forcing `3DS` step-up review when `CVC` fails (`fail` or `unchecked` where unsupported exemptions do not apply) or when `AVS` mismatch combines with high order value, new account age, or elevated risk score—and enforce mandatory regional strong authentication where `AVS` is unavailable (e.g., India domestic card `3DS` / RBI AFA or UPI PIN 2FA).",
+            "test": "Mocked payment-authorization tests exercise `CVC` fail, `AVS` mismatch + high value, `AVS` mismatch + new-account combinations (for AVS-supported regions), and mandatory `3DS`/RBI AFA or UPI PIN enforcement (for non-AVS regions), asserting transactions are declined or routed to strong authentication/manual review rather than silently captured and fulfilled.",
             "refs": []
         },
         {
@@ -9914,8 +9933,8 @@
             "subName": "Card-Testing & Decline-Ratio Circuit Breakers",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Apply strict endpoint-specific throttling, anti-bot verification, and progressive cooldowns on every card-entry, checkout-session-creation, donation/micro-charge, and payment-method-setup endpoint (`SetupIntent` / card-update routes)—bounding attempts per IP/subnet, per account/session, and per card `fingerprint` so attackers cannot automate high-volume stolen-card validation against low-cost or zero-amount setup flows.",
-            "test": "Abuse integration tests fire rapid checkout-creation and `SetupIntent` bursts across one IP, one account, and rotating card fingerprints, asserting rate limits, anti-bot challenge enforcement, and progressive cooldowns block further attempts with HTTP 429/403 before excessive provider API calls occur.",
+            "rule": "Apply strict endpoint-specific throttling, anti-bot verification, and progressive cooldowns on every card-entry, checkout/order-creation, donation/micro-charge, and payment-method-setup or tokenization endpoint (e.g., `SetupIntent`, card-save, e-mandate, or vault routes)—bounding attempts per IP/subnet, per account/session, and per provider card fingerprint/token where exposed so attackers cannot automate high-volume stolen-card validation against low-cost or zero-amount setup flows.",
+            "test": "Abuse integration tests fire rapid checkout/order-creation and card-setup/tokenization bursts across one IP, one account, and rotating card tokens/fingerprints, asserting rate limits, anti-bot challenge enforcement, and progressive cooldowns block further attempts with HTTP 429/403 before excessive provider API calls occur.",
             "refs": []
         },
         {
@@ -9930,8 +9949,8 @@
             "subName": "Card-Testing & Decline-Ratio Circuit Breakers",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Implement a real-time decline-ratio and failure-velocity circuit breaker monitoring authorization declines (`insufficient_funds`, `incorrect_cvc`, `do_not_honor`, `fraudulent`, expired card) across global, per-IP/subnet, per-account, and per-SKU windows—automatically pausing affected accounts/IPs or forcing mandatory `CAPTCHA`/`3DS` step-up and alerting engineering/ops immediately when decline velocity or ratio breaches safe thresholds.",
-            "test": "Fault-injection tests emit synthetic bursts of declined-charge webhooks/API errors past configured count and decline-ratio thresholds, asserting the circuit breaker trips (blocking/challenging subsequent attempts for the targeted scope while sparing unrelated legitimate traffic) and fires a high-priority operational alert.",
+            "rule": "Implement a real-time decline-ratio and failure-velocity circuit breaker monitoring authorization and payment declines (insufficient funds, bad CVC, issuer do-not-honor, suspected fraud, expired card, or failed 3DS/UPI authentication) across global, per-IP/subnet, per-account, and per-SKU windows—automatically pausing affected accounts/IPs or forcing mandatory `CAPTCHA`/`3DS` step-up and alerting engineering/ops immediately when decline velocity or ratio breaches safe thresholds.",
+            "test": "Fault-injection tests emit synthetic bursts of declined-payment webhooks/API errors across card and 3DS/UPI failure codes past configured count and decline-ratio thresholds, asserting the circuit breaker trips (blocking/challenging subsequent attempts for the targeted scope while sparing unrelated legitimate traffic) and fires a high-priority operational alert.",
             "refs": []
         },
         {
@@ -10078,7 +10097,7 @@
             "subName": "Connection Pooling & Migration Safety",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Prohibit executing external network I/O, HTTP calls (`Stripe`, AI APIs, email/SMS, outbound webhooks), or arbitrary sleeps inside open database transactions (`prisma.$transaction`, `BEGIN ... COMMIT`) so slow upstream services cannot hold database row locks and pooled connections hostage across concurrent users.",
+            "rule": "Prohibit executing external network I/O, HTTP calls (payment APIs, AI APIs, email/SMS, outbound webhooks), or arbitrary sleeps inside open database transactions (`prisma.$transaction`, `BEGIN ... COMMIT`) so slow upstream services cannot hold database row locks and pooled connections hostage across concurrent users.",
             "test": "Static-analysis/architecture checks and fault-injection tests hold simulated `10s` network latency on external service mocks during checkout/AI handlers, asserting zero DB transactions remain open across external HTTP round-trips.",
             "refs": []
         },
@@ -10256,7 +10275,7 @@
             "subName": "Row-Level Security (RLS) Policies",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Enforce column-level and field-level write protection on RLS-protected tables and BaaS documents because SQL RLS governs rows rather than columns: isolate privileged fields (`role`, `is_admin`, `plan_tier`, `credits`, `stripe_customer_id`, `org_id`) into server-only tables lacking `anon`/`authenticated` write grants (or use explicit column-level `GRANT INSERT/UPDATE (safe_col)`), and in Firestore Security Rules split `allow create`, `allow update`, and `allow delete` instead of `allow write`—enforcing immutable creator/timestamp checks (`request.resource.data.ownerId == resource.data.ownerId`), required field completeness (`keys().hasAll(...)`), strict type/length constraints, and `!request.resource.data.diff(resource.data).affectedKeys().hasAny([...])` on privileged fields.",
+            "rule": "Enforce column-level and field-level write protection on RLS-protected tables and BaaS documents because SQL RLS governs rows rather than columns: isolate privileged fields (`role`, `is_admin`, `plan_tier`, `credits`, `payment_customer_id` (e.g., `stripe_customer_id`), `org_id`) into server-only tables lacking `anon`/`authenticated` write grants (or use explicit column-level `GRANT INSERT/UPDATE (safe_col)`), and in Firestore Security Rules split `allow create`, `allow update`, and `allow delete` instead of `allow write`—enforcing immutable creator/timestamp checks (`request.resource.data.ownerId == resource.data.ownerId`), required field completeness (`keys().hasAll(...)`), strict type/length constraints, and `!request.resource.data.diff(resource.data).affectedKeys().hasAny([...])` on privileged fields.",
             "test": "Negative update tests using authenticated client tokens attempt partial payloads mutating `role`, `plan_tier`, `credits`, `ownerId`, and `createdAt` across Postgres RLS and Firestore Emulator suites, asserting deterministic denial.",
             "refs": []
         },
@@ -10642,8 +10661,8 @@
             "subName": "User Privacy Rights, DSAR & Cascading Deletion",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Terminate billing relationships cleanly **prior to or atomically first** in the account erasure sequence—canceling active `Stripe`/`Paddle`/`Razorpay` subscriptions immediately (`never leaving orphaned active recurring charges attached to deleted user rows`) and triggering provider PII redaction/customer deletion APIs cleanly aligned with mandatory chargeback/tax waiting windows.",
-            "test": "Billing-erasure integration tests delete an account holding an active mocked Stripe subscription and assert Stripe subscription cancellation executes prior to DB user purge with zero subsequent renewal billings or orphaned active subscriptions.",
+            "rule": "Terminate billing relationships cleanly **prior to or atomically first** in the account erasure sequence—canceling active payment-provider subscriptions (`Stripe`, `Razorpay`, `Cashfree`, `PayPal`, `Paddle`, or equivalent) immediately (`never leaving orphaned active recurring charges attached to deleted user rows`) and triggering provider PII redaction/customer deletion APIs cleanly aligned with mandatory chargeback/tax waiting windows.",
+            "test": "Billing-erasure integration tests delete an account holding an active mocked payment-provider subscription and assert provider subscription cancellation executes prior to DB user purge with zero subsequent renewal billings or orphaned active subscriptions.",
             "refs": []
         },
         {
@@ -12484,7 +12503,7 @@
             "subName": "Ransomware Isolation & Restore Verification",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "infra",
-            "rule": "Enforce automated data sanitization and safety interlocks whenever production backups are restored into non-production staging, debugging, or restore-test environments: automatically anonymize/pseudonymize user PII and credentials, strip or invalidate live OAuth/API tokens, override outbound email/SMS/webhook/Stripe live endpoints to harmless sinks so test environments never contact real customers or bill real cards, and auto-terminate ephemeral restore sandboxes promptly upon validation completion.",
+            "rule": "Enforce automated data sanitization and safety interlocks whenever production backups are restored into non-production staging, debugging, or restore-test environments: automatically anonymize/pseudonymize user PII and credentials, strip or invalidate live OAuth/API tokens, override outbound email/SMS/webhook/payment-provider live endpoints to harmless sinks so test environments never contact real customers or bill real cards, and auto-terminate ephemeral restore sandboxes promptly upon validation completion.",
             "test": "Sandbox-restore pipeline tests inspect a post-restore staging DB verifying zero live customer emails/phones, zero live tokens, neutralized outbound webhook/payment configs, and automatic TTL teardown after verification.",
             "refs": []
         },
