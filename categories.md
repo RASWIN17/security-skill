@@ -11,7 +11,7 @@ Parent IDs (`P05`) and category IDs (`B-P05-C46`) are used only in `rejected`.
 - `A-P01-C02-S01` Dependency & Package Vulnerability Management — Select when: Adds, upgrades, or pins packages/lockfiles (npm, Maven); touches SBOM, SCA (CVE/NVD/OSV), registries, unused deps
 - `A-P01-C02-S02` Software Supply Chain Integrity — Select when: Configures artifact registries, release signing, SBOM provenance, or immutable artifact promotion across build stages
 ### A-P01-C03 · CI/CD Pipeline Security
-- `A-P01-C03-S01` Build & Pipeline Hardening — Select when: Edits CI/CD workflows, runners, or repo settings; touches GITHUB_TOKEN, commit-SHA action pins, persist-credentials
+- `A-P01-C03-S01` Build & Pipeline Hardening — Select when: Edits CI/CD workflows (GitHub Actions, GitLab CI, CircleCI), runners, or repo settings; enforces token scoping, SHA pins, fork-PR isolation
 ### A-P01-C04 · Infrastructure-as-Code Security
 - `A-P01-C04-S01` IaC Governance & Automated Policy-as-Code Gates — Select when: Adds or changes IaC, Kubernetes, container, or serverless definitions; gates with Checkov, tfsec, OPA/Conftest, KICS
 ### A-P01-C05 · AI Coding Assistant Security (IDE)
@@ -157,7 +157,7 @@ Parent IDs (`P05`) and category IDs (`B-P05-C46`) are used only in `rejected`.
 - `C-P06-C52-S02` Product Analytics Privacy, Tag-Manager Hygiene & Consent/GPC — Select when: Embeds PostHog/Mixpanel/GTM/pixels; enforces opt-in consent, Sec-GPC header, autocapture masking, no tags on auth pages
 - `C-P06-C52-S03` Session Replay Default-Masking & Sensitive Screen Exclusion — Select when: Initializes Sentry Replay, PostHog, LogRocket, FullStory, or Hotjar; sets default-mask mode and blocks network capture
 ### C-P06-C53 · Object Storage Security
-- `C-P06-C53-S01` Private Cloud Object Storage — Select when: Configures S3, R2, GCS, Supabase, Firebase, or Convex File Storage; enforces public: false, Block Public Access, HTTPS, KMS SSE
+- `C-P06-C53-S01` Private Cloud Object Storage — Select when: Configures S3, R2, GCS, Azure Blob, Supabase, Firebase, or Convex File Storage; enforces public: false, Block Public Access, HTTPS, KMS SSE
 - `C-P06-C53-S02` Presigned URL Controls — Select when: Issues signed/presigned object-storage upload/download URLs or private file download URLs; enforces authz, short TTLs, MIME/size caps, attachment
 
 ## P07 · Cryptography, Secrets and Transport — Pillar C · Data and Platform

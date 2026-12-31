@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
     "sourceFile": "SECURITY_RULES.txt",
-    "sourceSha256": "f5bf94dbb6382685b2bc27a64e9a15cc6469150f702195541332b2f71dc92497",
+    "sourceSha256": "81cf2da217f26cbd8324d67f6a0acebdd6ea726124537a154ef752247900a892",
     "stats": {
         "totalRules": 1048,
         "pillars": 5,
@@ -2851,8 +2851,8 @@
             "subName": "Build & Pipeline Hardening",
             "tier": "L1_MVP",
             "tag": "ci",
-            "rule": "Enforce least-privilege CI/CD workflow token permissions across all repositories by setting repository/organization default `GITHUB_TOKEN` permissions to read-only, declaring an explicit minimal top-level `permissions: {}` (or `contents: read`) block in every workflow file, and granting elevated write scopes (`packages: write`, `id-token: write`, `pull-requests: write`) strictly at the individual job level where required.",
-            "test": "CI policy lint fails any workflow lacking an explicit minimal top-level `permissions:` block or requesting unnecessary `write-all` / repository-wide write permissions.",
+            "rule": "Enforce least-privilege CI/CD workflow token and secret permissions across all repositories: in GitHub Actions declare an explicit minimal top-level `permissions: {}` (or `contents: read`) block in every workflow and grant elevated write scopes (`packages: write`, `id-token: write`, `pull-requests: write`) strictly per job (paired with read-only repo/org default `GITHUB_TOKEN` permissions); in GitLab CI declare job-scoped `id_tokens:` OIDC and gate privileged jobs with `rules: if: $CI_COMMIT_REF_PROTECTED == \"true\"` (paired with restricted `CI_JOB_TOKEN` allowlists and `protected`/`masked` variables); in CircleCI attach restricted `context:` blocks strictly to individual jobs rather than org-wide unrestricted contexts and prefer `CIRCLE_OIDC_TOKEN_V2`/`V3` with scoped repo/branch claims.",
+            "test": "CI policy lint fails any GitHub workflow lacking minimal top-level `permissions:` or requesting `write-all`, any GitLab privileged job lacking protected-ref gating/scoped `id_tokens:`, or any CircleCI unprivileged job attaching broad secret contexts.",
             "refs": []
         },
         {
@@ -2867,8 +2867,8 @@
             "subName": "Build & Pipeline Hardening",
             "tier": "L1_MVP",
             "tag": "ci",
-            "rule": "Harden all CI/CD checkout and script-execution steps regardless of AI usage by setting `persist-credentials: false` on checkout steps whenever subsequent steps do not push commits and forbidding direct inline shell interpolation of untrusted workflow expressions (`${{ github.event.issue.title }}`, `${{ github.event.pull_request.body }}`, `${{ github.head_ref }}`) inside `run:` blocks—passing untrusted metadata exclusively through intermediate environment variables with proper quoting.",
-            "test": "Static workflow security scans (`zizmor`/`actionlint`) fail builds on missing `persist-credentials: false` or raw untrusted `${{ github.event.* }}` interpolation inside shell `run:` scripts.",
+            "rule": "Harden all CI/CD checkout and script-execution steps regardless of AI usage against credential persistence and command injection: in GitHub Actions set `persist-credentials: false` on checkout steps whenever subsequent steps do not push commits and forbid inline pre-shell expansion of untrusted expressions (`${{ github.event.issue.title }}`, `${{ github.event.pull_request.body }}`, `${{ github.head_ref }}`) inside `run:` blocks (pass via quoted `env:` vars); in GitLab CI avoid persisting git/registry credentials across jobs or caches and never pass untrusted predefined variables (`$CI_MERGE_REQUEST_TITLE`, `$CI_MERGE_REQUEST_DESCRIPTION`, `$CI_COMMIT_BRANCH`, `$CI_COMMIT_MESSAGE`) unquoted or into `eval`/`sh -c` inside `script:`; in CircleCI avoid persisting git/SSH credentials in workspaces/caches and never expand untrusted `<< pipeline.parameters.* >>` inline inside `run:` commands.",
+            "test": "Static workflow scans (`zizmor`/`actionlint`/CI linters) fail builds on missing `persist-credentials: false`, raw `${{ github.event.* }}` or `<< pipeline.parameters.* >>` in `run:`, or unquoted/`eval` untrusted GitLab MR/branch vars in `script:`.",
             "refs": []
         },
         {
@@ -2883,8 +2883,8 @@
             "subName": "Build & Pipeline Hardening",
             "tier": "L1_MVP",
             "tag": "ci",
-            "rule": "Protect non-AI and AI repositories accepting external or fork pull requests against privileged-workflow compromise (`pwn requests`) by prohibiting `pull_request_target` and `workflow_run` triggers from checking out, building, or executing untrusted fork code in any job holding write permissions or repository/deployment secrets—running untrusted code strictly in an unprivileged `pull_request` workflow and passing only validated passive data artifacts downstream.",
-            "test": "Static CI workflow audit fails any `pull_request_target` or `workflow_run` job that checks out PR head code or executes untrusted build/test scripts while holding write permissions or secrets.",
+            "rule": "Protect non-AI and AI repositories accepting external or fork pull/merge requests against privileged-workflow compromise (`pwn requests`): in GitHub Actions prohibit `pull_request_target` and `workflow_run` triggers from checking out, building, or executing untrusted fork code in any job holding write permissions or repository/deployment secrets (run untrusted code in an unprivileged `pull_request` workflow and pass only validated passive artifacts downstream); in GitLab CI gate secret-bearing and deploy jobs in `.gitlab-ci.yml` against fork MRs via `$CI_MERGE_REQUEST_SOURCE_PROJECT_ID == $CI_PROJECT_ID` and `$CI_COMMIT_REF_PROTECTED == \"true\"`; in CircleCI restrict secret `context:` and deploy jobs to protected branches/tags via `filters:` so fork-PR jobs remain secret-free (paired with keeping \"Pass secrets to builds from forked pull requests\" disabled).",
+            "test": "Static CI workflow audits fail any privileged `pull_request_target`/`workflow_run` checkout of fork code, any ungated GitLab secret/deploy job running on fork MRs, or any CircleCI fork-reachable job attaching restricted secret contexts.",
             "refs": []
         },
         {
@@ -9379,8 +9379,8 @@
             "subName": "Server-Verified Anti-Bot Challenges",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Implement server-side bot-challenge validation (`siteverify`) following strict fail-closed verification rules: transmit `secret`, single-use `response` token, caller `remoteip`, and a retry `idempotency_key` UUID to the verification endpoint; enforce `success === true`; strictly validate that the returned `hostname` matches your configured production domain(s) and `action`/`cdata` matches the target endpoint (stopping cross-site harvested token replay and widget substitution); enforce single-use `300`-second expiry (`timeout-or-duplicate` rejection); and block non-production dummy sitekeys/secrets (`1x00000000000000000000AA`) from shipping in production builds.",
-            "test": "Negative `siteverify` tests replay an already-verified token, submit a token issued for a foreign hostname/action, supply dummy test keys against production config checks, and simulate verification timeouts, asserting single-use enforcement and strict fail-closed denial.",
+            "rule": "Implement fail-closed server-side bot-challenge validation with single-use replay rejection, hostname/action binding, and production dummy-key bans matched to the provider: for Cloudflare Turnstile POST `secret`, `response`, `remoteip`, and retry `idempotency_key` UUID to `siteverify`, enforcing `success === true`, expected `hostname` and `action`/`cdata`, `300`-second single-use expiry (`timeout-or-duplicate`), and banning dummy keys (`1x00000000000000000000AA`/dummy secrets); for Google reCAPTCHA Enterprise call `projects.assessments.create` with `event.token`, `siteKey`, and `expectedAction`, enforcing `tokenProperties.valid === true`, expected `hostname`, `action === expectedAction`, `riskAnalysis.score >= threshold`, `120`-second single-use rejection (`DUPE`/`EXPIRED`), and banning test keys/`testingScore` in prod; for hCaptcha POST `secret`, `response`, `remoteip`, and `sitekey` to `siteverify`, enforcing `success === true`, expected `hostname`, `120`-second single-use rejection (`already-seen-response`/`expired-input-response`), and banning test sitekey `10000000-ffff-ffff-ffff-000000000001`/secret `0x0000...0000`.",
+            "test": "Negative bot-verification tests replay an already-verified token, submit a token issued for a foreign hostname/action/sitekey, supply dummy/test keys against production config checks, and simulate verification timeouts or low risk scores, asserting single-use enforcement and strict fail-closed denial.",
             "refs": []
         },
         {
@@ -9507,8 +9507,8 @@
             "subName": "SMS Dispatch Rate Limiting & Telephony Toll-Fraud Defense",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Implement explicit SMS Pumping (Artificially Inflated Traffic / AIT) and Toll-Fraud defenses before enabling any paid SMS or Voice OTP/notification workflow: restrict `SMS/Verify Geo Permissions` strictly to allowlisted destination countries where your business actively operates (disabling unserved high-risk corridors), enable provider fraud controls (`Twilio Verify Fraud Guard` / Messaging SMS Pumping Protection), enforce pre-send phone intelligence screening (`sms_pumping_risk` / carrier type checks stepping up or blocking high-risk disposable/VoIP/premium ranges), and prefer TOTP/Passkeys/WebAuthn (`[B-P04-C35-S01-R05]`/`[B-P04-C36-S02-R01]`) over costly SMS OTPs wherever possible.",
-            "test": "Negative SMS tests submit destination phone numbers from non-allowlisted countries and synthetic high-risk pumping test fixtures, asserting pre-dispatch blocking prior to billable carrier submission.",
+            "rule": "Implement explicit repo-verifiable SMS Pumping (Artificially Inflated Traffic / AIT) and Toll-Fraud defenses before any paid SMS or Voice OTP/notification provider call: normalize numbers to E.164 and enforce a server-side destination country-code allowlist (`ALLOWED_SMS_COUNTRIES`) rejecting unserved/high-risk corridors prior to SDK dispatch, enforce per-prefix/corridor burst velocity caps, and apply pre-send phone/carrier risk screening (passing code-level provider controls where supported—Twilio Lookup v2 `sms_pumping_risk`/`line_type_intelligence`, AWS End User Messaging/SNS `SendTextMessage`/`SendVoiceMessage` `ProtectConfigurationId`, Vonage `Number Insight` v2/`Verify v2`, or equivalent SMS/phone-intelligence provider) stepping up or blocking disposable/VoIP/premium/high-risk ranges (complemented by provider-side account shields such as `Twilio Verify Fraud Guard`, `AWS SMS Protect`, `Vonage Fraud Defender`, and geo-permissions where configured), preferring TOTP/Passkeys/WebAuthn (`[B-P04-C35-S01-R05]`/`[B-P04-C36-S02-R01]`) over costly SMS OTPs wherever possible.",
+            "test": "Negative SMS tests submit non-allowlisted country codes, prefix-burst floods, and synthetic disposable/VoIP/high-risk pumping fixtures, asserting pre-dispatch blocking prior to billable carrier submission.",
             "refs": [
                 "B-P04-C35-S01-R05",
                 "B-P04-C36-S02-R01"
@@ -10945,8 +10945,8 @@
             "subName": "Private Cloud Object Storage",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "infra",
-            "rule": "Enforce HTTPS-only bucket transport policies (explicitly denying `aws:SecureTransport == false`), server-side encryption with customer-managed KMS keys (`SSE-KMS`/`CMEK` where regulated), object access/data-event audit logging (`CloudTrail` / bucket access logs), and lifecycle rules automatically purging incomplete multipart uploads (`AbortIncompleteMultipartUpload` after `1–7` days) and expired staging files.",
-            "test": "Storage policy tests attempt unencrypted HTTP (`http://`) S3 access and unencrypted uploads without expected KMS headers, asserting explicit policy denial, and CI audits confirm multipart-abort lifecycle rules exist on every bucket.",
+            "rule": "Enforce HTTPS-only transport, encryption at rest with customer-managed keys where regulated, data-plane audit logging, and stale upload/staging cleanup across all cloud object stores: in AWS S3 deny `aws:SecureTransport == false`, enable `SSE-KMS`, `CloudTrail` S3 Data Events, and `AbortIncompleteMultipartUpload` (`1–7` days); in GCP GCS enforce HTTPS-only endpoints (TLS 1.2+ on custom domains), `CMEK` (`defaultKmsKeyName`), Cloud Audit Logs (`DATA_READ`/`DATA_WRITE`), and `AbortIncompleteMultipartUpload`; in Cloudflare R2 enforce HTTPS/TLS 1.2+, default encryption (plus `SSE-C` where required), R2 Data Access Logs, and `abortMultipartUploadsTransition`; in Azure Blob set `supportsHttpsTrafficOnly: true` + `minimumTlsVersion: TLS1_2`, Key Vault `CMK`, Diagnostic Settings (`StorageRead`/`StorageWrite`/`StorageDelete`), and lifecycle rules purging expired staging blobs (alongside Azure's built-in 7-day uncommitted-block GC).",
+            "test": "Storage policy/IaC tests attempt unencrypted `http://` access (where applicable) and unencrypted uploads without required KMS/CMEK policies (asserting denial) and confirm data-access logging plus multipart-abort/staging-expiry lifecycle rules exist on every bucket.",
             "refs": []
         },
         {
