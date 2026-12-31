@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
     "sourceFile": "SECURITY_RULES.txt",
-    "sourceSha256": "1955c0ddbda503fd407ec0ce7a7120bd92e822b3c2d15a1012b6787dd3f79a13",
+    "sourceSha256": "0a7d2414f5e99f8621565db250af2e6b8c701d2402b32c4a98cce274b832e987",
     "stats": {
         "totalRules": 1048,
         "pillars": 5,
@@ -2964,7 +2964,7 @@
             "sub": "S01",
             "subName": "Prompt Secret Hygiene & PR Code Validation",
             "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "infra",
+            "tag": "human",
             "rule": "Scan all on-disk session records produced by approved AI coding agents for credential material on a defined schedule strictly shorter than the record retention period.",
             "test": "Retention-vs-scan schedule check and leak test: Assert `scan_interval < session_record_retention_period` in scheduler configuration; plant a canary credential in a test on-disk agent session file and verify the scheduled scan detects, alerts, and triggers cleanup prior to retention expiry.",
             "refs": []
@@ -3380,7 +3380,7 @@
             "sub": "S02",
             "subName": "Inbound Adversarial AI Detection",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "infra",
+            "tag": "ci",
             "rule": "Run contribution-velocity and contributor-reputation analytics flagging anomalies including bulk PR creation from newly created accounts, coordinated fork waves immediately preceding PRs, PR volumes inconsistent with human authorship, and reuse of payload patterns across unrelated repositories.",
             "test": "Inbound-analytics simulation test: Replay synthetic contribution telemetry matching new-account bulk PR bursts, pre-PR fork waves, superhuman submission rates, and cross-repo repeated payload patterns, verifying anomaly flags fire for every pattern.",
             "refs": []
@@ -3444,7 +3444,7 @@
             "sub": "S02",
             "subName": "Inbound Adversarial AI Detection",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "infra",
+            "tag": "ci",
             "rule": "Trigger automated containment for confirmed or high-confidence adversarial contributions—blocking the PR, quarantining the fork, suspending the contributor, notifying maintainers, and freezing affected workflow files—and feed analyst triage decisions back into detection tuning.",
             "test": "Automated containment integration test: Emit a high-confidence adversarial contribution event in staging and assert automated execution of all five containment actions (PR block, fork quarantine, contributor suspension, maintainer alert, workflow-file freeze) plus triage-feedback export to detection tuning.",
             "refs": []
@@ -3700,7 +3700,7 @@
             "sub": "S01",
             "subName": "AI-SDLC Workflow & Qualification",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "infra",
+            "tag": "human",
             "rule": "Collect security and quality metrics on AI-produced and AI-mediated code—such as vulnerability density, mean-time-to-detect, AI-attributable defect rate, prompt-injection detection rate, and fork-PR rejection rate—and compare them continuously against a human-only baseline.",
             "test": "Telemetry aggregation test: Inject synthetic AI-attributed and human-only PR/defect events into the metrics pipeline and assert comparative baseline calculations compute all five tracked metrics and trigger alerts on negative baseline divergence.",
             "refs": []
@@ -4020,7 +4020,7 @@
             "sub": "S03",
             "subName": "Incident Playbooks & Drills",
             "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "infra",
+            "tag": "human",
             "rule": "Use build provenance and AI BOM records during incident response to identify every downstream artifact produced under a suspect AI agent or compromised pipeline run for targeted recall, rebuild, or quarantine.",
             "test": "Blast-radius provenance query test: Seed provenance and AI BOM stores with multi-stage downstream builds tied to a suspect AI agent ID and compromised run ID, execute the IR graph query, and verify 100% of dependent downstream artifacts are identified accurately.",
             "refs": []
@@ -5092,7 +5092,7 @@
             "sub": "S01",
             "subName": "Headless Browser Sandboxing & HTML-to-PDF Rendering",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "infra",
+            "tag": "code",
             "rule": "Preserve Chromium process sandboxing whenever feasible rather than passing `--no-sandbox` globally—whenever container kernel restrictions force `--no-sandbox`, enforce non-root container UIDs, `cap_drop: ALL`, `seccomp`/AppArmor confinement, and `readOnlyRootFilesystem: true` (`[C-P08-C61-S01-R02]`)—and guard render workers against DoS using finite concurrency queues, strict per-render kill deadlines (`<= 15s`), explicit `/dev/shm` sizing, and periodic browser worker recycling.",
             "test": "Infrastructure checks verify sandboxed/confined render runtime flags, and DoS render tests submit infinite-loop JS/layout bombs and burst `20` parallel PDF jobs, asserting clean timeout termination within `<= 15s` and bounded worker memory.",
             "refs": [
@@ -5131,7 +5131,7 @@
             "sub": "S01",
             "subName": "Binary Media & Document Parser Isolation (ImageMagick / FFmpeg / Ghostscript)",
             "tier": "L1_MVP",
-            "tag": "infra",
+            "tag": "code",
             "rule": "Enforce explicit `ImageMagick` `policy.xml` restrictions and `Ghostscript` safe mode before handling untrusted uploads: configure `<policy domain=\"coder\" rights=\"none\" ... />` to disable network, video, and scriptable delegates (`URL`, `HTTP`, `HTTPS`, `FTP`, `MVG`, `MSL`, `EPHEMERAL`, `SVG`, `AVI`, `MP4`, `MKV`, `M3U`, `M3U8`, `PS`, `EPS`, `PDF` unless separately isolated), enforce tight `policy.xml` `memory`, `map`, `width`, `height`, and `time` ceilings, invoke Ghostscript strictly with `-dSAFER`, and maintain patched parser versions against policy-bypass advisories.",
             "test": "CI configuration tests parse container `/etc/ImageMagick*/policy.xml` asserting disabled network/video/MVG coders and bounded resource policies, while negative tests pass SVG/MVG/HTTP-delegate spoofed images asserting rejection.",
             "refs": []
@@ -5691,7 +5691,7 @@
             "sub": "S01",
             "subName": "Browser Security Headers, DOM Hardening & Redirects",
             "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "infra",
+            "tag": "human",
             "rule": "Configure the application's top-level domain (e.g., site.tld) for inclusion on the public preload list for HTTP Strict Transport Security (HSTS) so TLS enforcement is built directly into main browsers rather than relying only on the Strict-Transport-Security response header field.",
             "test": "Check domain HSTS headers and TLS configuration meet HSTS preload eligibility requirements and check preload list registration status in release gates.",
             "refs": []
@@ -5947,7 +5947,7 @@
             "sub": "S01",
             "subName": "User-Registered Outbound Webhooks & Connect-Time DNS-Rebinding SSRF Defense",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "infra",
+            "tag": "code",
             "rule": "Run outbound webhook delivery workers inside strict network-isolated egress boundaries with tight connect/request timeouts (`<= 5s` connect, `<= 10s` total response deadline), strict response-body truncation/discard (never buffering giant tarpit responses), and automatic circuit-breaker auto-pause/disable thresholds on sustained endpoint failures so slow or malicious subscriber targets cannot tie up worker pools or pivot internally.",
             "test": "Fault tests point outbound webhooks at an internal VPC host, an endless slow-loris tarpit endpoint, a `100 MB` response stream, and a consistently failing target, asserting network egress block, timeout abort within `<= 10s`, bounded memory, and automated circuit-breaker pause after failure threshold.",
             "refs": []
@@ -6691,7 +6691,7 @@
             "sub": "S02",
             "subName": "TURN & DTLS-SRTP Media Security",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "infra",
+            "tag": "code",
             "rule": "Implement bounded SRTP packet parsing, strict field validation, and error isolation in the media server so malformed Secure Real-time Transport Protocol (SRTP) packets are discarded safely while continuing to process valid incoming media traffic.",
             "test": "Fuzz and fault-injection tests interleave truncated, malformed, and out-of-bounds SRTP packets with valid streams, asserting zero crashes/hangs and continuous processing of legitimate media traffic.",
             "refs": []
@@ -6707,7 +6707,7 @@
             "sub": "S02",
             "subName": "TURN & DTLS-SRTP Media Security",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "infra",
+            "tag": "code",
             "rule": "Isolate media processing queues and apply per-stream/per-user rate limiting and fast-path invalid-packet shedding in the media server so it continues processing legitimate incoming media traffic during a flood of Secure Real-time Transport Protocol (SRTP) packets from legitimate users.",
             "test": "SRTP flood tests blast high-rate SRTP packets from legitimate session peers while concurrent legitimate peers stream audio/video, asserting non-flooding media streams stay within acceptable packet-loss and latency SLAs.",
             "refs": []
@@ -6739,7 +6739,7 @@
             "sub": "S02",
             "subName": "TURN & DTLS-SRTP Media Security",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "infra",
+            "tag": "code",
             "rule": "Decouple, buffer-bound, and rate-limit all audio and video recording mechanisms associated with the media server so recording pipelines continue processing incoming media traffic reliably during a flood of Secure Real-time Transport Protocol (SRTP) packets from legitimate users.",
             "test": "Recording flood tests generate high-volume SRTP floods from legitimate session users during active recording, asserting recording mechanisms continue capturing valid incoming media tracks without crashing or dropping unrelated streams.",
             "refs": []
@@ -6755,7 +6755,7 @@
             "sub": "S02",
             "subName": "TURN & DTLS-SRTP Media Security",
             "tier": "L1_MVP",
-            "tag": "infra",
+            "tag": "code",
             "rule": "Validate the presented Datagram Transport Layer Security (DTLS) certificate fingerprint strictly against the Session Description Protocol (SDP) `fingerprint` attribute using constant-time digest comparison, terminating the media stream immediately upon any mismatch or missing fingerprint to guarantee media stream authenticity.",
             "test": "Negative SDP/DTLS tests alter the SDP `fingerprint` attribute or present an unmatched DTLS certificate during call negotiation, asserting immediate DTLS termination and zero media flow.",
             "refs": []
@@ -9391,7 +9391,7 @@
             "sub": "S01",
             "subName": "Metered API, Messaging & Serverless Spend Circuit Breakers & Anomaly Alerts",
             "tier": "L1_MVP",
-            "tag": "infra",
+            "tag": "code",
             "rule": "Restrict every third-party client-side metered API key (`Google Maps` JS/Places keys, `Mapbox` public tokens, `Algolia` search keys) with strict **HTTP referrer domain allowlists** matching exact production origins and minimal **API-scope allowlists** (permitting only required read/render client APIs, never unrestricted server APIs like `Geocoding`, `Distance Matrix`, or `Routes`); route high-cost search/geocoding lookups through an authenticated, cached server BFF endpoint holding separate IP/workload-restricted server keys.",
             "test": "Pre-release cloud-key posture checks and cross-origin probe tests replay client Maps/Search keys from an unauthorized `Referer` origin and against out-of-scope paid APIs (`Directions`/`Geocoding`), asserting provider rejection (`REQUEST_DENIED`/403).",
             "refs": []
@@ -10080,7 +10080,7 @@
             "sub": "S02",
             "subName": "Connection Pooling & Migration Safety",
             "tier": "L1_MVP",
-            "tag": "infra",
+            "tag": "code",
             "rule": "Route serverless and auto-scaling application database traffic exclusively through a transaction-mode connection pooler (`PgBouncer` transaction mode, `Supavisor`, `Neon` pooled endpoint, `RDS Proxy`, `Prisma Accelerate`) with strictly bounded per-container driver pool limits (e.g., `?connection_limit=1&pool_timeout=20` on Prisma/serverless containers) so concurrent cold-start traffic spikes cannot saturate database `max_connections` and induce full application outage.",
             "test": "CI configuration checks validate production `DATABASE_URL` points to the pooled endpoint with bounded `connection_limit` settings, and concurrency burst tests confirm `50+` parallel container invocations execute without `too many clients` / pool exhaustion failures.",
             "refs": []
@@ -10128,7 +10128,7 @@
             "sub": "S02",
             "subName": "Connection Pooling & Migration Safety",
             "tier": "L1_MVP",
-            "tag": "infra",
+            "tag": "code",
             "rule": "Enforce verified TLS transport security on every application-to-database connection string (`sslmode=verify-full` / verified CA bundle where supported), forbidding insecure `sslmode=disable` or `rejectUnauthorized: false` bypass flags in staging/production builds and isolating database credentials uniquely across Dev, QA, and Production environments.",
             "test": "CI config scanners fail on `sslmode=disable`, `sslmode=allow`, `rejectUnauthorized: false`, or shared Dev/Prod DB host/credential tokens, and TLS integration tests verify invalid/self-signed DB certificates are rejected.",
             "refs": []
@@ -10546,7 +10546,7 @@
             "sub": "S02",
             "subName": "Encryption at Rest & Cache Protection",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "infra",
+            "tag": "code",
             "rule": "Prevent sensitive data from being cached in server components (such as load balancers and application caches) or ensure cached sensitive data is securely purged immediately after use.",
             "test": "Verify proxy/load-balancer/application cache behavior during authenticated flows in integration tests, asserting sensitive responses are either uncached or deterministically purged post-use.",
             "refs": []
@@ -10907,7 +10907,7 @@
             "sub": "S01",
             "subName": "Private Cloud Object Storage",
             "tier": "L1_MVP",
-            "tag": "infra",
+            "tag": "code",
             "rule": "Enforce `public: false` across all user-uploaded and tenant-scoped object storage buckets (`Supabase Storage`, `Firebase Storage`, `S3`, `Cloudflare R2`, `GCS`), configuring bucket-level Storage RLS policies on `storage.objects` (or Firebase Storage rules) that isolate object paths by caller UID or tenant ID prefix (e.g., `(storage.foldername(name))[1] = (SELECT auth.uid())::text`), disable unauthenticated bucket listing, and prohibit wildcard object overwrite/delete across sibling users.",
             "test": "Storage negative tests attempt direct unauthenticated public URL fetches, bucket prefix listings, path-traversal object names, and cross-user overwrites/reads against `storage.objects`/Storage Emulator rules, asserting 403/404 denial.",
             "refs": []
@@ -12860,7 +12860,7 @@
             "sub": "S01",
             "subName": "Real-Time Security Alerting & Incident Response",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "infra",
+            "tag": "code",
             "rule": "Define developer alerting guidelines and implement automated suspicious-activity alerting across application behaviors and user actions.",
             "test": "Anomaly-simulation tests trigger defined suspicious-activity patterns (e.g., rapid auth failures, enumeration, privilege probing) and assert alerts fire according to developer alerting specs.",
             "refs": []
@@ -12892,7 +12892,7 @@
             "sub": "S01",
             "subName": "Real-Time Security Alerting & Incident Response",
             "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "infra",
+            "tag": "code",
             "rule": "Embed `'honeytokens'` (unused decoy database records, canary data fields, or decoy technical/user identities) that never trigger in legitimate business flows, wiring any access directly to high-priority alerting with near-zero false positives.",
             "test": "Canary tests access planted decoy `'honeytokens'` in staging and assert immediate high-priority alerts fire with zero noise during normal E2E regression suites.",
             "refs": []
@@ -12908,7 +12908,7 @@
             "sub": "S01",
             "subName": "Real-Time Security Alerting & Incident Response",
             "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "infra",
+            "tag": "human",
             "rule": "Evaluate and incorporate optional behavioral analysis and AI-assisted alert correlation where helpful to maintain low false-positive alert rates.",
             "test": "Alert-tuning validation tests evaluate baseline normal traffic vs. simulated attack traffic against behavioral scoring rules, verifying false-positive rates remain within target thresholds.",
             "refs": []
@@ -12940,7 +12940,7 @@
             "sub": "S02",
             "subName": "AI, LLM & Prompt-Attack Anomaly Alerting",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "infra",
+            "tag": "code",
             "rule": "Implement real-time detection and alerting pipelines for known jailbreak patterns, prompt injection attempts, and adversarial inputs.",
             "test": "Negative red-team test suite submits known jailbreak prompts, prompt injections, and adversarial payloads, asserting detection rules trigger alerts on all test cases.",
             "refs": []
@@ -12956,7 +12956,7 @@
             "sub": "S02",
             "subName": "AI, LLM & Prompt-Attack Anomaly Alerting",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "infra",
+            "tag": "code",
             "rule": "Deploy behavioral anomaly detection across AI interactions to identify unusual conversation patterns, excessive retry attempts, and automated probing behaviors.",
             "test": "Behavioral simulation tests replay automated retry bursts, boundary-probing sequences, and anomalous multi-turn conversation shifts, asserting anomaly detection alerts fire above baseline thresholds.",
             "refs": []
@@ -12972,7 +12972,7 @@
             "sub": "S02",
             "subName": "AI, LLM & Prompt-Attack Anomaly Alerting",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "infra",
+            "tag": "code",
             "rule": "Enforce custom threat-detection rules tailored to AI-specific attack patterns covering coordinated jailbreak attempts, prompt injection, and system prompt extraction attempts.",
             "test": "Negative AI security tests execute coordinated multi-turn/multi-session jailbreaks, prompt injections, and system-prompt extraction probes, asserting custom rules detect and alert on all three threat patterns.",
             "refs": []
@@ -16396,7 +16396,7 @@
             "sub": "S01",
             "subName": "Unexpected Code Execution / RCE Isolation (ASI05)",
             "tier": "L1_MVP",
-            "tag": "infra",
+            "tag": "code",
             "rule": "Harden Execution Environment Security by never executing agent code as `root`, running code exclusively inside sandboxed containers with strict resource and network limits, linting and blocking known-vulnerable packages, using dedicated framework sandboxes such as `mcp-run-python`, restricting filesystem access to a dedicated working directory where possible, and logging file diffs across critical paths.",
             "test": "Runtime sandbox negative tests verify non-root UID, blocked network/filesystem escapes outside the dedicated working directory, blocked known-vulnerable packages, working `mcp-run-python`/sandbox enforcement, and logged file diffs on critical path edits.",
             "refs": []
@@ -17068,7 +17068,7 @@
             "sub": "S01",
             "subName": "MCP Server, Transport & Capability Security",
             "tier": "L1_MVP",
-            "tag": "infra",
+            "tag": "code",
             "rule": "Run all locally launched MCP servers in a least-privilege sandbox with restricted file system, network, and system access.",
             "test": "Local-sandbox boundary test spawns a local MCP server attempting unauthorized host file reads, disallowed outbound sockets, or restricted syscalls and asserts the sandbox denies all prohibited actions.",
             "refs": []
