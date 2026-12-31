@@ -137,7 +137,7 @@ Parent IDs (`P05`) and category IDs (`B-P05-C46`) are used only in `rejected`.
 - `B-P05-C46-S03` Chargeback & Dispute Evidence Handling — Select when: Persists checkout/fulfillment proof records or handles payment chargeback/dispute lifecycle webhooks
 - `B-P05-C46-S04` Subscriptions, Billing Portals, Trials & Coupons — Select when: Implements recurring subscriptions, billing portals, seat/plan upgrades, free trials, promo-coupon abuse guards, or referral bonuses; pair with C46-S01 for checkout/webhooks
 ### B-P05-C47 · Credit Wallet and Ledger Security
-- `B-P05-C47-S01` Prepaid Credit Wallets & Immutable Double-Entry Ledgers — Select when: Manages prepaid credits, top-ups, debits, or refunds; uses append-only ledger tables and atomic balance UPDATE checks
+- `B-P05-C47-S01` Prepaid Credit Wallets & Immutable Double-Entry Ledgers — Select when: Manages prepaid credits, top-ups, debits, or refunds; uses append-only ledgers and atomic balance deductions
 ### B-P05-C48 · Payment Fraud and Card-Testing Defense
 - `B-P05-C48-S01` Pre-Payment Fraud Scoring & Risk Rules — Select when: Accepts card-not-present or high-value/credit captures; enforces provider fraud rules, AVS/CVC (or 3DS/SCA), BIN-vs-IP checks
 - `B-P05-C48-S02` Card-Testing & Decline-Ratio Circuit Breakers — Select when: Handles card-entry or checkout endpoints; adds progressive cooldowns and authorization decline-ratio circuit breakers
@@ -145,10 +145,10 @@ Parent IDs (`P05`) and category IDs (`B-P05-C46`) are used only in `rejected`.
 ## P06 · Data and Privacy — Pillar C · Data and Platform
 ### C-P06-C49 · Database Security
 - `C-P06-C49-S01` Database Injection & Query Bounds — Select when: Writes SQL/NoSQL/ORM queries, list pagination, or bulk exports; enforces bound params, field selects, query timeouts
-- `C-P06-C49-S02` Connection Pooling & Migration Safety — Select when: Writes DB migrations, transactions, or seeders, or configures DB pools/roles/TLS; enforces Squawk, RLS-in-DDL, no tx IO
+- `C-P06-C49-S02` Connection Pooling & Migration Safety — Select when: Writes DB/schema migrations, transactions, or seeders, or configures pools/roles/TLS; enforces expand-and-contract, rules/RLS-with-schema, no tx IO
 ### C-P06-C50 · BaaS and Row-Level Security (RLS)
-- `C-P06-C50-S01` Row-Level Security (RLS) Policies — Select when: Uses Supabase/Postgres RLS or Firebase rules; separates anon vs service keys, enables RLS, uses getUser(), indexes cols
-- `C-P06-C50-S02` Views, RPCs & Realtime Subscriptions — Select when: Creates Postgres views, RPC/trigger funcs, Convex/Edge/Cloud Functions, or Realtime channels; enforces invoker/auth RLS
+- `C-P06-C50-S01` Row-Level Security (RLS) Policies — Select when: Uses Supabase/Postgres RLS, Firebase (Firestore/RTDB) rules, or Convex auth/schema guards; separates client vs admin keys, verifies identity/revocation, indexes predicates
+- `C-P06-C50-S02` Views, RPCs & Realtime Subscriptions — Select when: Creates Postgres views/matviews/RPCs, Convex/Edge/Cloud Functions & HTTP actions, or Realtime/reactive subscriptions; enforces invoker/auth/revocation
 ### C-P06-C51 · Data Protection and Encryption at Rest
 - `C-P06-C51-S01` Data Classification & Sensitive-Data Handling — Select when: Processes PII, tokens, or payment fields; keeps secrets out of URLs/trackers, minimizes responses, enforces retention
 - `C-P06-C51-S02` Encryption at Rest & Cache Protection — Select when: Caches or stores sensitive payloads in DBs, Redis, or CDNs; sets Cache-Control: no-store and encrypts data at rest
@@ -157,8 +157,8 @@ Parent IDs (`P05`) and category IDs (`B-P05-C46`) are used only in `rejected`.
 - `C-P06-C52-S02` Product Analytics Privacy, Tag-Manager Hygiene & Consent/GPC — Select when: Embeds PostHog/Mixpanel/GTM/pixels; enforces opt-in consent, Sec-GPC header, autocapture masking, no tags on auth pages
 - `C-P06-C52-S03` Session Replay Default-Masking & Sensitive Screen Exclusion — Select when: Initializes Sentry Replay, PostHog, LogRocket, FullStory, or Hotjar; sets default-mask mode and blocks network capture
 ### C-P06-C53 · Object Storage Security
-- `C-P06-C53-S01` Private Cloud Object Storage — Select when: Configures S3, R2, Supabase, or Firebase Storage buckets; enforces public: false, Block Public Access, HTTPS, KMS SSE
-- `C-P06-C53-S02` Presigned URL Controls — Select when: Issues signed/presigned object-storage upload/download URLs; enforces authz, short TTLs, MIME/size caps, attachment
+- `C-P06-C53-S01` Private Cloud Object Storage — Select when: Configures S3, R2, GCS, Supabase, Firebase, or Convex File Storage; enforces public: false, Block Public Access, HTTPS, KMS SSE
+- `C-P06-C53-S02` Presigned URL Controls — Select when: Issues signed/presigned object-storage upload/download URLs or private file download URLs; enforces authz, short TTLs, MIME/size caps, attachment
 
 ## P07 · Cryptography, Secrets and Transport — Pillar C · Data and Platform
 ### C-P07-C54 · Transport Security (TLS / HTTPS)

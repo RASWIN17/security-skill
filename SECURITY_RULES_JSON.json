@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
     "sourceFile": "SECURITY_RULES.txt",
-    "sourceSha256": "ee17da48a02206e69f2c2eca58fbab16ea25a509d4c5ec65011ec05a91c6212d",
+    "sourceSha256": "7e70e3b389556485126d834d0f42ffaab0a7cc9f38ba9ea4c95411e577850e36",
     "stats": {
         "totalRules": 1048,
         "pillars": 5,
@@ -4821,7 +4821,7 @@
             "subName": "Node / Serverless Request-Scoped Context Isolation",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Prohibit storing durable, financial, security, or cross-instance state—including orders, sessions, revocation lists, dispute evidence, slot/inventory holds, rate-limit buckets, distributed locks, and webhook deduplication records—in process-local in-memory structures (`Map`, `Set`, plain objects, arrays, or module-level caches) or silently falling back to in-memory storage when `DATABASE_URL`/`REDIS_URL` is absent; persist them in an external durable/shared store (e.g., database table with `UNIQUE` constraints/transactions or Redis with atomic `SET NX EX`/`INCR`+`EXPIRE`) and fail closed on startup if required backing-store configuration is missing. In-memory fakes are permitted strictly inside test files (`tests/`, `*.test.*`, `*.spec.*`).",
+            "rule": "Prohibit storing durable, financial, security, or cross-instance state—including orders, sessions, revocation lists, dispute evidence, slot/inventory holds, rate-limit buckets, distributed locks, and webhook deduplication records—in process-local in-memory structures (`Map`, `Set`, plain objects, arrays, or module-level caches) or silently falling back to in-memory storage when required backing-store credentials (`DATABASE_URL`, `REDIS_URL`, `SUPABASE_URL`, Firebase project config, `CONVEX_URL`) are absent; persist them in an external durable/shared store (SQL `UNIQUE` constraints/transactions, Firestore Admin SDK `runTransaction()` + `tx.create()`, Convex serializable mutations, or Redis atomic `SET NX EX`/`INCR`+`EXPIRE`) and fail closed on startup if required backing-store configuration is missing. In-memory fakes are permitted strictly inside test files (`tests/`, `*.test.*`, `*.spec.*`).",
             "test": "Static diff checks flag module-level `new Map()`, `new Set()`, or plain-object state stores outside test files, and restart/multi-instance integration tests verify that orders, webhook deduplication, slot holds, sessions, dispute evidence, and rate-limit counts persist across process restarts and are enforced atomically across two independent server instances sharing the same backing store (with startup failing closed when required store env vars are unset).",
             "refs": []
         },
@@ -6268,8 +6268,8 @@
             "subName": "React Server Components (RSC) & Server Actions",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Bound `serverActions.bodySizeLimit` explicitly to minimal application needs (never disabling or globally inflating upload limits across all Server Actions) and sanitize structured JSON/object error return payloads inside Server Actions and API Route Handlers so unhandled ORM/SQL/database messages (`Prisma`, `Drizzle`, `Postgres` error hints) are logged server-side and never returned to client components in serialized error fields.",
-            "test": "Negative boundary and fault tests send oversized payloads past `serverActions.bodySizeLimit` (asserting 413/size rejection) and induce DB constraint/query faults inside Server Actions and Route Handlers (asserting returned client error objects contain generic messages without SQL/schema details).",
+            "rule": "Bound `serverActions.bodySizeLimit` explicitly to minimal application needs (never disabling or globally inflating upload limits across all Server Actions) and sanitize structured JSON/object error return payloads inside Server Actions and API Route Handlers so unhandled ORM/SQL/database messages (`Prisma`, `Drizzle`, `Postgres`, `Firebase`/`Firestore`, `Convex`, `MongoDB` error hints) are logged server-side and never returned to client components in serialized error fields.",
+            "test": "Negative boundary and fault tests send oversized payloads past `serverActions.bodySizeLimit` (asserting 413/size rejection) and induce DB constraint/query faults inside Server Actions and Route Handlers (asserting returned client error objects contain generic messages without DB/SQL/schema details).",
             "refs": []
         },
         {
@@ -6284,8 +6284,8 @@
             "subName": "React Server Components (RSC) & Server Actions",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Project every query returned from Server Components (`RSC`), SSR loaders (`window.__NEXT_DATA__`, `__NUXT__`, Remix/React Router loaders), and DAL modules through explicit narrow DTO mappers before passing props to `\"use client\"` components or HTML serialization scripts—forbidding passing raw ORM records (`Prisma`, `Drizzle`, `Mongoose`, `TypeORM`, raw Supabase rows) so hidden fields (`passwordHash`, `mfaSecret`, `resetToken`, internal flags, emails, or foreign tenant attributes) never appear in HTML or RSC Flight responses.",
-            "test": "E2E and Playwright/HTTP inspection tests inspect rendered SSR HTML, `__NEXT_DATA__`/hydration script payloads, and RSC wire responses (`Accept: text/x-component`) across authenticated and public views, failing if any non-DTO database column or unauthorized field is serialized.",
+            "rule": "Project every query returned from Server Components (`RSC`), SSR loaders (`window.__NEXT_DATA__`, `__NUXT__`, Remix/React Router loaders), and DAL modules through explicit narrow DTO mappers before passing props to `\"use client\"` components or HTML serialization scripts—forbidding passing raw database records (`Prisma`, `Drizzle`, `Mongoose`, `TypeORM`, raw `Supabase` rows, `Firestore` or `Convex` documents) so hidden fields (`passwordHash`, `mfaSecret`, `resetToken`, internal flags, emails, or foreign tenant attributes) never appear in HTML or RSC Flight responses.",
+            "test": "E2E and Playwright/HTTP inspection tests inspect rendered SSR HTML, `__NEXT_DATA__`/hydration script payloads, and RSC wire responses (`Accept: text/x-component`) across authenticated and public views, failing if any non-DTO database column/field or unauthorized attribute is serialized.",
             "refs": []
         },
         {
@@ -6788,7 +6788,7 @@
             "subName": "Signature Verification, Replay Defense & Idempotency",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Enforce replay protection matched to the provider's timestamp semantics: reject requests whose signed delivery-time timestamp (e.g., Stripe `t=`, Cashfree `x-webhook-timestamp`, PayPal `PAYPAL-TRANSMISSION-TIME`, Standard Webhooks `webhook-timestamp`, normalizing Unix seconds, Unix milliseconds, and ISO-8601 UTC) deviates beyond a tight window (e.g., `±300` seconds of trusted server UTC time), while on providers emitting only event-creation-time payload timestamps that remain static across retries (e.g., Razorpay `created_at`) rely on permanent unique event-ID deduplication as the primary replay guard and keep any age bound wider than the provider's retry window (e.g., `> 24h`); pair this with atomic database-backed event deduplication storing `NOT NULL` unique `(provider, event_id)` keys inside a `PRIMARY KEY` or `UNIQUE` constraint prior to executing business side effects, returning `200 OK` safely on already-processed duplicate deliveries.",
+            "rule": "Enforce replay protection matched to the provider's timestamp semantics: reject requests whose signed delivery-time timestamp (e.g., Stripe `t=`, Cashfree `x-webhook-timestamp`, PayPal `PAYPAL-TRANSMISSION-TIME`, Standard Webhooks `webhook-timestamp`, normalizing Unix seconds, Unix milliseconds, and ISO-8601 UTC) deviates beyond a tight window (e.g., `±300` seconds of trusted server UTC time), while on providers emitting only event-creation-time payload timestamps that remain static across retries (e.g., Razorpay `created_at`) rely on permanent unique event-ID deduplication as the primary replay guard and keep any age bound wider than the provider's retry window (e.g., `> 24h`); pair this with atomic database-backed event deduplication storing `NOT NULL` unique `(provider, event_id)` keys—via SQL `PRIMARY KEY`/`UNIQUE`, Firestore Admin SDK deterministic `webhook_events/${provider}_${eventId}` via `tx.create()` in `runTransaction()`, or Convex indexed lookup + insert inside one serializable `internalMutation`—prior to executing business side effects, returning `200 OK` safely on already-processed duplicate deliveries.",
             "test": "Replay and concurrency tests resend signed delivery-timestamp webhooks past the `300`-second skew window (testing Unix seconds, Unix milliseconds, and ISO-8601 UTC formats and asserting 401/400 rejection), verify legitimate delayed retries on creation-timestamp providers (e.g., Razorpay >5 min retry with unseen `x-razorpay-event-id`) succeed while replayed seen event IDs return idempotent `200 OK`, and deliver identical active event IDs `10` times concurrently asserting strictly `1` persisted execution.",
             "refs": []
         },
@@ -7460,7 +7460,7 @@
             "subName": "Email-Based Auth & Account Linking",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Canonicalize email identifiers consistently across signup, auth lookup, invites, and DB uniqueness constraints—trimming leading/trailing spaces, lowercasing domain portions (and normalizing safely against case-variant collisions via case-insensitive unique database constraints `CITEXT` or normalized `email_normalized` unique indexes), rejecting control/CR/LF characters and mixed-script homoglyphs, and preserving consistent subaddress (`+tag`) policy so two accounts cannot register colliding variants of the same mailbox.",
+            "rule": "Canonicalize email identifiers consistently across signup, auth lookup, invites, and atomic DB uniqueness enforcement—trimming leading/trailing spaces, lowercasing domain portions, preventing case-variant collisions via SQL `CITEXT` or normalized `email_normalized` unique indexes, Firestore Admin SDK `emails/${normalizedEmail}` reservation docs (`tx.create()` in `runTransaction()`), or Convex indexed check + insert inside one serializable mutation, rejecting control/CR/LF characters and mixed-script homoglyphs, and preserving consistent subaddress (`+tag`) policy so two accounts cannot register colliding variants of the same mailbox.",
             "test": "Negative signup and lookup tests submit `\" Victim@Example.COM \"`, zero-width/CRLF characters, and homoglyph lookalike domains alongside an existing `victim@example.com` record, asserting rejection of duplicate colliding signups and clean input rejection.",
             "refs": []
         },
@@ -9262,8 +9262,8 @@
             "subName": "Workspace & Team Invitation Lifecycle",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Generate all workspace/team invitation tokens using a CSPRNG with at least `128` bits of entropy (`>= 16` random bytes), store **strictly a cryptographic hash** (`SHA-256`) of each invite token in the database (never plaintext tokens), enforce short invitation expiration lifetimes (`<= 48–72` hours), and consume invites atomically in a single conditional DB update (`UPDATE invites SET accepted_at = NOW() WHERE token_hash = $1 AND accepted_at IS NULL AND revoked_at IS NULL AND expires_at > NOW()`) so parallel double-accepts can never succeed twice.",
-            "test": "Negative and concurrency invite tests inspect database rows confirming zero plaintext tokens exist, replay expired and revoked invites (asserting rejection), and race `5` parallel accept requests for one valid token (asserting strictly `1` succeeds).",
+            "rule": "Generate all workspace/team invitation tokens using a CSPRNG with at least `128` bits of entropy (`>= 16` random bytes), store **strictly a cryptographic hash** (`SHA-256`) of each invite token in the database (never plaintext tokens), enforce short invitation expiration lifetimes (`<= 48–72` hours), and consume invites atomically—via a single conditional SQL update (`UPDATE invites SET accepted_at = NOW() WHERE token_hash = $1 AND accepted_at IS NULL AND revoked_at IS NULL AND expires_at > NOW()`), a Firestore `runTransaction()` check-and-update, or a Convex serializable mutation—so parallel double-accepts can never succeed twice.",
+            "test": "Negative and concurrency invite tests inspect database records confirming zero plaintext tokens exist, replay expired and revoked invites (asserting rejection), and race `5` parallel accept requests for one valid token (asserting strictly `1` succeeds).",
             "refs": []
         },
         {
@@ -9651,7 +9651,7 @@
             "subName": "Checkout, Orders, Settlement & Payment Webhooks",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Enforce database-backed atomic webhook idempotency and callback-vs-webhook race protection before applying any payment mutation: persist a `NOT NULL` unique `(provider, event_id)` key inside a `PRIMARY KEY` or `UNIQUE` constraint within the exact same ACID transaction as order/entitlement/ledger updates (e.g., Stripe `event.id`, Razorpay `x-razorpay-event-id` header, PayPal `event.id`, Cashfree webhook version `>= 2025-01-01` `x-idempotency-key` header or fallback composite `(type, entity_id, event_time)` using `cf_payment_id`/`cf_refund_id`/`dispute_id`), paired with a non-terminal atomic order-state guard (`UPDATE orders SET status = 'PAID' WHERE id = $id AND status IN ('PENDING', 'REQUIRES_ACTION', 'AUTHORIZED')` or `AND fulfilled_at IS NULL`) and `UNIQUE (provider, provider_payment_id)` so duplicate webhooks or concurrent client-verify + webhook deliveries return `200 OK` safely and fulfill strictly once.",
+            "rule": "Enforce database-backed atomic webhook idempotency and callback-vs-webhook race protection before applying any payment mutation: persist a `NOT NULL` unique `(provider, event_id)` key (e.g., Stripe `event.id`, Razorpay `x-razorpay-event-id` header, PayPal `event.id`, Cashfree webhook version `>= 2025-01-01` `x-idempotency-key` header or fallback composite `(type, entity_id, event_time)` using `cf_payment_id`/`cf_refund_id`/`dispute_id`) atomically alongside order/entitlement/ledger updates, a non-terminal order-state guard, and unique `(provider, provider_payment_id)`—via SQL `PRIMARY KEY`/`UNIQUE` + conditional `UPDATE orders SET status = 'PAID' WHERE id = $id AND status IN ('PENDING', 'REQUIRES_ACTION', 'AUTHORIZED')` (or `AND fulfilled_at IS NULL`) in one ACID transaction, Firestore Admin SDK `tx.create()` dedup doc + order status check inside `runTransaction()`, or Convex indexed dedup + order transition inside one serializable `internalMutation`—so duplicate webhooks or concurrent client-verify + webhook deliveries return `200 OK` safely and fulfill strictly once.",
             "test": "Concurrency and replay tests dispatch identical signed settlement events `10` times concurrently, race a synchronous client `/verify` call against the matching settlement webhook, and test multi-refund/multi-dispute webhooks sharing one `payment_id`, asserting `200 OK` acknowledgments, exactly `1` persisted `(provider, event_id)` and `(provider, provider_payment_id)` fulfillment, non-null event keys, and zero dropped distinct partial refunds or dispute updates.",
             "refs": []
         },
@@ -9853,8 +9853,8 @@
             "subName": "Prepaid Credit Wallets & Immutable Double-Entry Ledgers",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Implement prepaid SaaS/AI credit wallets, top-ups, usage debits, refunds, and dispute chargeback reversals as an append-only immutable double-entry ledger (recording zero-sum balanced debit/credit transaction legs tied to unique `reference_id`/`event_id` constraints and deriving balances from ledger entries or locked materialized totals) rather than performing un-audited scalar `credits = credits + N` overwrites.",
-            "test": "Ledger invariant tests trigger top-up, consumption, refund, and dispute-reversal flows, asserting every journal entry sums to zero, ledger rows reject `UPDATE`/`DELETE` mutations, and current balance equals the exact ledger sum.",
+            "rule": "Implement prepaid SaaS/AI credit wallets, top-ups, usage debits, refunds, and dispute chargeback reversals as an append-only immutable double-entry ledger—using a SQL append-only ledger table, a Firestore append-only `ledger` collection (`allow update, delete: if false;`), or a Convex append-only `ledgerEntries` table with no update/delete mutations—recording zero-sum balanced debit/credit transaction legs tied to unique `reference_id`/`event_id` constraints and deriving balances from ledger entries or locked materialized totals rather than performing un-audited scalar `credits = credits + N` overwrites.",
+            "test": "Ledger invariant tests trigger top-up, consumption, refund, and dispute-reversal flows, asserting every journal entry sums to zero, ledger records reject `UPDATE`/`DELETE` mutations, and current balance equals the exact ledger sum.",
             "refs": []
         },
         {
@@ -9869,7 +9869,7 @@
             "subName": "Prepaid Credit Wallets & Immutable Double-Entry Ledgers",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Prevent concurrent credit double-spend race conditions on every credit deduction or redemption via single-transaction atomic conditional updates (`UPDATE wallets SET balance = balance - $cost WHERE id = $id AND balance >= $cost RETURNING balance` or `SELECT ... FOR UPDATE` / `SERIALIZABLE` ledger insertion before service execution), rejecting zero, negative, NaN, or non-integer cost inputs (`cost > 0`) and rolling back cleanly if usage fulfillment fails.",
+            "rule": "Prevent concurrent credit double-spend race conditions on every credit deduction or redemption via single-transaction atomic check-and-deduct—SQL conditional `UPDATE wallets SET balance = balance - $cost WHERE id = $id AND balance >= $cost RETURNING balance` (or `SELECT ... FOR UPDATE` / `SERIALIZABLE` ledger insertion), Firestore `runTransaction()` atomic balance check + update, or a Convex single serializable `internalMutation` balance check + `ctx.db.patch` before service execution—rejecting zero, negative, NaN, or non-integer cost inputs (`cost > 0`) and rolling back cleanly if usage fulfillment fails.",
             "test": "Parallel race-condition stress tests fire `20` simultaneous usage/redemption requests costing `5` credits against a wallet holding `10` credits, asserting at most `2` succeed, `18` fail cleanly with insufficient-balance rejection (402), and balance never drops below `0`.",
             "refs": []
         },
@@ -9965,8 +9965,8 @@
             "subName": "Database Injection & Query Bounds",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Implement all data selection and database queries (e.g., SQL, HQL, NoSQL, Cypher, and stored procedures) using parameterized queries, ORMs, entity frameworks, or equivalent database-injection protections; forbid string concatenation or interpolation in query builders.",
-            "test": "Include negative injection tests across query layers and stored procedures asserting untrusted query input is treated as literal data.",
+            "rule": "Implement all data selection and database queries (e.g., SQL, HQL, NoSQL, Cypher, and stored procedures) using parameterized queries, ORMs, entity frameworks, or equivalent database-injection protections—forbidding string concatenation or interpolation in query builders—and prevent NoSQL operator injection in MongoDB/document stores by validating filter inputs as strict scalar/primitive schemas and rejecting untrusted `$`-prefixed operator keys (`$where`, `$ne`, `$gt`, `$regex`) or non-primitive filter objects.",
+            "test": "Include negative injection tests across SQL/ORM/stored-procedure and NoSQL query layers submitting SQLi strings and untrusted `$where`/`$ne`/`$gt`/`$regex` operator objects, asserting inputs are rejected or treated strictly as literal data.",
             "refs": []
         },
         {
@@ -10013,8 +10013,8 @@
             "subName": "Database Injection & Query Bounds",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Enforce mandatory server-side pagination on **all** collection, list, and search queries across REST, Server Actions, GraphQL, and ORM repositories (`Prisma` `findMany`, `Drizzle`, SQL `SELECT`), clamping caller-requested page sizes strictly to a bounded maximum (`<= 100` rows, rejecting or clamping missing, `<= 0`, non-integer, or `?limit=999999` values), and mandate indexed **cursor/keyset pagination** rather than unbounded high-`OFFSET` queries on large or growing tables.",
-            "test": "Negative API and ORM boundary tests request collection endpoints with omitted pagination, `limit=0`, `limit=-1`, and `limit=100000`, asserting deterministic clamping/400 rejection and verified `EXPLAIN` query plans honoring hard row caps (`<= 100`).",
+            "rule": "Enforce mandatory server-side pagination on **all** collection, list, and search queries across REST, Server Actions, GraphQL, ORM repositories (`Prisma` `findMany`, `Drizzle`, SQL `SELECT`), Firestore (`.limit(N)` + `startAfter()` cursors), Convex (`.paginate(paginationOpts)` with server-clamped `numItems <= 100` plus `maximumRowsRead`/`maximumBytesRead`, banning unbounded `.collect()`), and MongoDB/DynamoDB (`limit` + cursor/`ExclusiveStartKey`), clamping caller-requested page sizes strictly to a bounded maximum (`<= 100` rows, rejecting or clamping missing, `<= 0`, non-integer, or `?limit=999999` values) and mandating indexed **cursor/keyset pagination** rather than unbounded high-`OFFSET` queries on large or growing tables.",
+            "test": "Negative API and data-layer boundary tests request collection endpoints with omitted pagination, `limit=0`, `limit=-1`, and `limit=100000` (and uncapped Convex `numItems`/`.collect()`), asserting deterministic clamping/400 rejection and verified query plans/caps honoring hard row limits (`<= 100`).",
             "refs": []
         },
         {
@@ -10029,8 +10029,8 @@
             "subName": "Database Injection & Query Bounds",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Constrain ORM query complexity, deep relation nesting, filter list sizes, and returned columns across all data-access queries—explicitly enumerating `select` fields (avoiding unbounded `SELECT *`), banning unbounded recursive/deeply nested `include` graphs and unchecked `IN (...)` parameter arrays (`max <= 100–500` items), and requiring indexed columns behind allowlisted filter/sort keys (`[C-P06-C49-S01-R03]`) so `N+1` queries or nested payload fan-out cannot exhaust DB CPU or memory.",
-            "test": "Query-complexity and negative API tests submit deeply nested graph queries, `10,000`-element `IN` filter arrays, and unindexed/unallowlisted `sortBy` keys, asserting validation rejection prior to query execution and zero `N+1` query explosions above assertion thresholds.",
+            "rule": "Constrain query complexity, deep relation nesting, filter list sizes, and returned columns/fields across all data-access layers: in SQL/ORMs explicitly enumerate `select` fields (avoiding unbounded `SELECT *`), ban unbounded recursive/deeply nested `include` graphs and unchecked `IN (...)` parameter arrays (`max <= 100–500` items), and require indexed columns behind allowlisted filter/sort keys (`[C-P06-C49-S01-R03]`); in Firestore split private fields into separate private docs/subcollections (since client reads fetch whole documents) and bound `in`/`array-contains-any` lists; in Convex prefer `.withIndex()` over `.filter()` and return explicit projected fields; in MongoDB enforce allowlist field projections so `N+1` queries or payload fan-out cannot leak fields or exhaust DB CPU/memory.",
+            "test": "Query-complexity and negative API tests submit deeply nested graph queries, `10,000`-element `IN`/`in` arrays, unindexed/unallowlisted `sortBy` keys, and unprojected document reads, asserting validation rejection, zero `N+1` query explosions, and zero over-fetched private fields.",
             "refs": [
                 "C-P06-C49-S01-R03"
             ]
@@ -10065,8 +10065,8 @@
             "subName": "Database Injection & Query Bounds",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Configure hard non-infinite database execution timeouts tailored to web workloads on every application DB role, database default, or pool transaction—specifically bounding `statement_timeout` (`e.g. 5s–15s`), `lock_timeout` (`e.g. 1s–3s`), and `idle_in_transaction_session_timeout` (`e.g. 10s–30s`)—and forbid bare session-wide `SET` mutations inside connection-pooled requests (use DB role defaults or transaction-scoped `SET LOCAL` only so timeout settings never leak across pooled clients).",
-            "test": "Long-running query and transaction-idle tests execute `SELECT pg_sleep(30)` and open uncommitted idle transactions against pooled runtime connections, asserting PostgreSQL cancels the runaway statement cleanly (`57014`) and clears idle transactions within configured bounds with zero cross-connection state leak.",
+            "rule": "Configure hard non-infinite database execution timeouts and read ceilings tailored to web workloads on every application datastore: in PostgreSQL/Supabase bound `statement_timeout` (`e.g. 5s–15s`), `lock_timeout` (`e.g. 1s–3s`), and `idle_in_transaction_session_timeout` (`e.g. 10s–30s`) via DB role defaults or transaction-scoped `SET LOCAL` (forbidding bare session-wide `SET` inside connection-pooled requests so timeout settings never leak across pooled clients); in MySQL/MariaDB bound `max_execution_time` and `innodb_lock_wait_timeout`; in MongoDB enforce `maxTimeMS` on queries/aggregations; in managed BaaS (Firestore, Convex, DynamoDB) enforce bounded query and read-doc ceilings well below platform limits.",
+            "test": "Long-running query and transaction-idle tests execute sleep/runaway queries (e.g., `SELECT pg_sleep(30)`, slow `maxTimeMS` query) and open uncommitted idle transactions against runtime connections, asserting clean timeout cancellation (e.g., PostgreSQL `57014`), bounded read ceilings, and zero cross-connection state leak.",
             "refs": []
         },
         {
@@ -10081,8 +10081,8 @@
             "subName": "Connection Pooling & Migration Safety",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Route serverless and auto-scaling application database traffic exclusively through a transaction-mode connection pooler (`PgBouncer` transaction mode, `Supavisor`, `Neon` pooled endpoint, `RDS Proxy`, `Prisma Accelerate`) with strictly bounded per-container driver pool limits (e.g., `?connection_limit=1&pool_timeout=20` on Prisma/serverless containers) so concurrent cold-start traffic spikes cannot saturate database `max_connections` and induce full application outage.",
-            "test": "CI configuration checks validate production `DATABASE_URL` points to the pooled endpoint with bounded `connection_limit` settings, and concurrency burst tests confirm `50+` parallel container invocations execute without `too many clients` / pool exhaustion failures.",
+            "rule": "For direct-connection databases, route serverless and auto-scaling traffic exclusively through a transaction-mode connection pooler (`PgBouncer` transaction mode, `Supavisor`, `Neon` pooled endpoint, `RDS Proxy`, `Prisma Accelerate`) or strictly bounded per-container MySQL/MongoDB driver pool limits (e.g., `?connection_limit=1&pool_timeout=20` on Prisma/serverless containers) so concurrent cold-start traffic spikes cannot saturate `max_connections` and induce outage; for HTTP/WebSocket-managed BaaS datastores (Firestore, Convex, DynamoDB), enforce singleton client reuse across warm invocations and bounded outbound concurrency rather than instantiating clients per request.",
+            "test": "CI configuration checks validate pooled direct-DB endpoints with bounded pool limits (or singleton client initialization for Firestore/Convex/DynamoDB), and concurrency burst tests confirm `50+` parallel container invocations execute without `too many clients` or pool/socket exhaustion failures.",
             "refs": []
         },
         {
@@ -10097,8 +10097,8 @@
             "subName": "Connection Pooling & Migration Safety",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Prohibit executing external network I/O, HTTP calls (payment APIs, AI APIs, email/SMS, outbound webhooks), or arbitrary sleeps inside open database transactions (`prisma.$transaction`, `BEGIN ... COMMIT`) so slow upstream services cannot hold database row locks and pooled connections hostage across concurrent users.",
-            "test": "Static-analysis/architecture checks and fault-injection tests hold simulated `10s` network latency on external service mocks during checkout/AI handlers, asserting zero DB transactions remain open across external HTTP round-trips.",
+            "rule": "Prohibit executing external network I/O, HTTP calls (payment APIs, AI APIs, email/SMS, outbound webhooks), or arbitrary sleeps inside open database transactions (`prisma.$transaction`, SQL `BEGIN ... COMMIT`, or Firestore `runTransaction()`, which auto-retries on contention and duplicates external HTTP/payment calls); in Convex commit pending state via an `internalMutation` before running external I/O inside an `action` and reconcile atomically afterward in an `internalMutation` to avoid TOCTOU races and lock/connection exhaustion.",
+            "test": "Static-analysis/architecture checks and fault-injection tests inject simulated `10s` latency and transaction-contention retries on external service mocks during checkout/AI handlers, asserting zero DB transactions span external HTTP round-trips and zero duplicate external calls occur on retry.",
             "refs": []
         },
         {
@@ -10113,8 +10113,8 @@
             "subName": "Connection Pooling & Migration Safety",
             "tier": "L1_MVP",
             "tag": "infra",
-            "rule": "Separate database credentials into distinct least-privilege accounts: run live web/API/serverless workloads exclusively under a restricted **runtime DML role** granted minimal `SELECT`, `INSERT`, `UPDATE`, and scoped `DELETE` solely on application tables—explicitly stripping `DDL` (`CREATE`, `ALTER`, `DROP`), `TRUNCATE` on audit/ledger tables, `SUPERUSER`, and `BYPASSRLS` (except inside dedicated isolated admin/worker contexts)—while reserving schema-migration DDL privileges exclusively for ephemeral CI deployment pipelines.",
-            "test": "CI privilege audit queries `pg_roles` and `information_schema.role_table_grants` using runtime app credentials and attempts `CREATE TABLE`, `DROP TABLE`, `ALTER TABLE`, and `TRUNCATE` audit logs, asserting strict database permission denial (`42501`).",
+            "rule": "Separate database credentials into distinct least-privilege runtime vs. deployment identities: in SQL (Postgres/Supabase/MySQL) run live web/API/serverless workloads exclusively under a restricted **runtime DML role** granted minimal `SELECT`, `INSERT`, `UPDATE`, and scoped `DELETE` solely on application tables—stripping `DDL` (`CREATE`, `ALTER`, `DROP`), `TRUNCATE` on audit/ledger tables, `SUPERUSER`, and `BYPASSRLS` (except isolated admin/worker contexts)—reserving DDL for ephemeral CI migrations; in MongoDB grant scoped `readWrite` without `dbAdmin`/`root`; in DynamoDB enforce table-scoped IAM; and for Firebase Admin SDK bind least-privilege GCP IAM (e.g., `roles/datastore.user`, never `Owner`/`Editor`).",
+            "test": "CI/IAM privilege audits inspect runtime identities (`pg_roles`/`role_table_grants`, MongoDB roles, AWS/GCP IAM) and attempt forbidden DDL, audit `TRUNCATE`, or broad admin operations with runtime credentials, asserting strict permission denial (e.g., SQL `42501`).",
             "refs": []
         },
         {
@@ -10145,8 +10145,8 @@
             "subName": "Connection Pooling & Migration Safety",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Enforce automated PostgreSQL migration linting (`Squawk` or Strong Migrations CI checks) on every DDL migration pull request before apply: mandate expand-and-contract zero-downtime patterns, require `CREATE INDEX CONCURRENTLY`, inject tight `SET lock_timeout = '1s'` + `SET statement_timeout = '5s'` guards around production DDL so lock queues fail fast without stalling live app queries, and require explicit backup verification + dual human sign-off for destructive `DROP TABLE`, `DROP COLUMN`, or table-rewriting operations.",
-            "test": "CI migration linter gate submits synthetic non-concurrent index additions and unguarded `DROP COLUMN`/`ALTER COLUMN TYPE` DDL scripts, asserting automated pipeline blocking.",
+            "rule": "Enforce expand-and-contract zero-downtime schema migrations across datastores with explicit backup verification and dual human sign-off for destructive drops/rewrites: in PostgreSQL/Supabase run automated DDL linting (`Squawk` or Strong Migrations CI checks) on every PR mandating `CREATE INDEX CONCURRENTLY` and tight `SET lock_timeout = '1s'` + `SET statement_timeout = '5s'` guards so lock queues fail fast; in MySQL use online schema tools (`gh-ost`/`pt-online-schema-change`) for table-rewriting alters; in Convex expand `convex/schema.ts` with `v.optional(...)`, backfill via `internalMutation`, and tighten validators only after backfill completes; in Firestore/MongoDB ship dual-read/write schema rollouts plus backfill jobs before dropping legacy fields.",
+            "test": "CI migration gates submit non-concurrent index additions, unguarded `DROP COLUMN`/`ALTER COLUMN TYPE` DDL, or breaking non-optional `schema.ts` changes against existing documents, asserting automated pipeline blocking.",
             "refs": []
         },
         {
@@ -10161,8 +10161,8 @@
             "subName": "Connection Pooling & Migration Safety",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Require every migration creating or modifying tables, views, or RPC functions to declare complete security posture atomically in the exact same migration PR—enabling RLS policies + minimal `GRANT`s, adding indexes on foreign/tenant/RLS columns, setting `WITH (security_invoker = true)` on new views, and revoking default `PUBLIC` execute grants on functions—so unprotected database objects never appear temporarily in production between releases.",
-            "test": "Ephemeral database migration replay tests run every migration cleanly from scratch and immediately execute schema security assertions checking zero RLS-disabled tables, zero `security_definer` views, and zero missing tenant/RLS indexes.",
+            "rule": "Require every migration or schema change creating or modifying tables, collections, views, or functions to declare complete security posture atomically in the exact same PR/deploy so unprotected objects never appear temporarily between releases: in Postgres/Supabase declare RLS policies + minimal `GRANT`s, foreign/tenant/RLS indexes, `WITH (security_invoker = true)` on new views, and revoke default `PUBLIC` execute grants on functions in the same migration PR; in Firebase deploy `firestore.rules`, `database.rules.json`, `storage.rules`, and `firestore.indexes.json` atomically with new collections/paths; in Convex deploy `schema.ts` validators, indexes, and auth-wrapped functions together.",
+            "test": "Ephemeral migration/emulator replay tests apply schema and rules cleanly from scratch and immediately assert zero RLS-disabled tables, zero `security_definer` views, zero missing tenant/RLS indexes, and zero unguarded new collections or Convex tables.",
             "refs": []
         },
         {
@@ -10195,8 +10195,8 @@
             "subName": "Row-Level Security (RLS) Policies",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Strictly segregate publishable client keys (`sb_publishable_*` or legacy Supabase `anon`, Firebase Web API config) from privileged server/admin keys (`sb_secret_*` or legacy `service_role` with `BYPASSRLS`, Firebase Admin SDK service accounts, Convex deploy/admin keys), forbidding privileged keys anywhere in browser code, client bundles, Edge client configs, or public environment variable prefixes (`NEXT_PUBLIC_*`, `VITE_*`, `PUBLIC_*`); prefer prefixed `sb_publishable_*`/`sb_secret_*` keys and asymmetric JWKS JWT signing (`ES256`/`RS256`) over static shared `HS256` JWT secrets so clients and edge services verify tokens without holding signing secrets.",
-            "test": "Pre-build secret scanners and built-bundle inspections fail CI if any `sb_secret_*`, `service_role`, Firebase private key, Convex admin key, or `JWT_SECRET` appears in client-side env files, client JS bundles, or public repositories.",
+            "rule": "Strictly segregate publishable client configs (`sb_publishable_*` or legacy Supabase `anon`, Firebase Web API config, public-by-design `NEXT_PUBLIC_CONVEX_URL`) from privileged server/admin credentials (`sb_secret_*` or legacy `service_role` with `BYPASSRLS`, Firebase Admin SDK service accounts, `CONVEX_DEPLOY_KEY`/admin keys), forbidding privileged keys anywhere in browser code, client bundles, Edge client configs, public env prefixes (`NEXT_PUBLIC_*`, `VITE_*`, `PUBLIC_*`), or committed `serviceAccountKey.json`/private-key files in the repo (prefer ADC or server-only secret env vars); for Supabase prefer prefixed `sb_publishable_*`/`sb_secret_*` keys and asymmetric JWKS JWT signing (`ES256`/`RS256`) over static shared `HS256` JWT secrets so clients and edge services verify tokens without holding signing secrets.",
+            "test": "Pre-build secret scanners and built-bundle inspections fail CI if any `sb_secret_*`, `service_role`, committed `serviceAccountKey.json`/Firebase private key, `CONVEX_DEPLOY_KEY`/Convex admin key, or `JWT_SECRET` appears in client-side env files, client JS bundles, or repositories.",
             "refs": []
         },
         {
@@ -10211,8 +10211,8 @@
             "subName": "Row-Level Security (RLS) Policies",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Never trust client-supplied or user-editable authentication metadata (such as Supabase `raw_user_meta_data` / `user_metadata`) inside RLS policies, Firestore security rules, or backend authorization guards; store roles, permissions, tenant memberships, and subscription tiers strictly in server-writable database tables or server-managed signed claims (`app_metadata` or Firebase Auth custom claims kept under the `1,000`-byte JSON payload limit, refreshing client ID tokens after claim mutations).",
-            "test": "Negative authorization tests modify `user_metadata` via client auth update APIs to inject admin/owner flags or foreign tenant IDs and assert RLS policies, Firestore rules, and backend handlers reject privilege escalation completely.",
+            "rule": "Never trust client-supplied or user-editable authentication metadata (such as Supabase `raw_user_meta_data` / `user_metadata`, client-editable IdP metadata, or mutable `identity.email`) inside RLS policies, Firebase security rules, Convex functions, or backend authorization guards; store roles, permissions, tenant memberships, and subscription tiers strictly in server-writable database tables—binding Convex callers to their user record via indexed `identity.tokenIdentifier` (`issuer|subject`)—or server-managed signed claims (`app_metadata` or Firebase Auth custom claims kept under the `1,000`-byte JSON payload limit, refreshing client ID tokens after claim mutations).",
+            "test": "Negative authorization tests modify `user_metadata` or editable IdP metadata/email via client auth update APIs to inject admin/owner flags or foreign tenant IDs and assert RLS policies, Firebase rules, Convex `tokenIdentifier` lookups, and backend handlers reject privilege escalation completely.",
             "refs": []
         },
         {
@@ -10227,8 +10227,8 @@
             "subName": "Row-Level Security (RLS) Policies",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Validate user identity on SSR/server BaaS requests (`@supabase/ssr`, Next.js, SvelteKit, Nuxt) strictly via server-verified `getUser()` (Auth server check catching revoked/banned sessions prior to mutations) or cryptographically verified `getClaims()` against the project's JWKS endpoint (`/.well-known/jwks.json`), forbidding reliance on cookie-decoded `getSession()` outputs for any server-side authentication or authorization decision.",
-            "test": "SAST lint rules fail server code invoking `auth.getSession()` for auth/authz decisions, and negative tests tamper with or replay revoked session cookies against SSR routes/mutations asserting Auth-server `getUser()` rejection.",
+            "rule": "Validate user identity on SSR and server BaaS requests strictly through cryptographic verification with revocation checks—never unverified cookies, `jwt.decode()`, or client-supplied `uid`: in Supabase (`@supabase/ssr`, Next.js, SvelteKit, Nuxt) call server-verified `getUser()` (Auth server check catching revoked/banned sessions prior to mutations) or JWKS-verified `getClaims()` (`/.well-known/jwks.json`), forbidding `getSession()` for server auth/authz; in Firebase Admin SDK call `admin.auth().verifyIdToken(token, true)` or `verifySessionCookie(cookie, true)` (`checkRevoked: true`); in Convex pass server-verified auth tokens to SSR `fetchQuery`/`fetchMutation`/`preloadQuery` and enforce explicit `Authorization: Bearer` or signature verification inside `httpAction`s.",
+            "test": "SAST lint rules fail server code invoking `auth.getSession()`, `jwt.decode()`, or unverified client `uid` for auth/authz, and negative tests tamper with or replay revoked tokens/session cookies against SSR routes, mutations, and `httpAction`s asserting immediate rejection.",
             "refs": []
         },
         {
@@ -10243,8 +10243,8 @@
             "subName": "Row-Level Security (RLS) Policies",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Enforce client attestation and anti-abuse gates in front of BaaS endpoints reachable with publishable client keys—specifically enabling `Firebase App Check` (`reCAPTCHA Enterprise` for web, `App Attest`/`Play Integrity` where applicable, verifying `request.app != null` or console enforcement across Firestore, Storage, and Cloud Functions) and applying BFF rate-limiting / bot-challenge gates on Supabase public sign-up, anonymous auth, and Edge Function routes—and lock exposed PostgREST schemas (`pgrst.db_schemas`) solely to intentional public API schemas while revoking unnecessary `anon`/`authenticated` SQL `GRANT`s and dangerous extensions (`http`, filesystem extensions).",
-            "test": "Integration and CI posture tests invoke Firestore/Storage/Function endpoints without an App Check token (asserting rejection), probe unexposed schemas/extensions over PostgREST REST APIs (asserting 404/403 denial), and burst anonymous/signup routes past rate limits (asserting throttling/challenge).",
+            "rule": "Enforce client attestation and anti-abuse gates in front of BaaS endpoints reachable with publishable keys: in Firebase initialize `initializeAppCheck` (`reCAPTCHA Enterprise`/`App Attest`/`Play Integrity`), ban `FIREBASE_APPCHECK_DEBUG_TOKEN`/`DebugAppCheckProviderFactory` in production builds, and enforce `onCall({ enforceAppCheck: true })` (where `request.app` exists) plus Admin `getAppCheck().verifyToken()` on custom `onRequest`/BFF routes (never referencing nonexistent `request.app` in Firestore/RTDB/Storage rules, as service-layer App Check enforcement guards them before rules run); in Supabase apply BFF rate-limiting/bot-challenge gates on public sign-up, anonymous auth, and Edge Function routes, lock `pgrst.db_schemas` to intentional public API schemas, and revoke excess `anon`/`authenticated` SQL `GRANT`s and dangerous extensions (`http`, filesystem); in Convex enforce transactional rate limiting (`@convex-dev/rate-limiter` or atomic DB token bucket) and bot-challenge verification on public `mutation`/`action`/`httpAction` endpoints.",
+            "test": "Static/CI and integration tests reject prod App Check debug flags and invalid `request.app` rules, verify `onCall`/custom `onRequest` reject missing App Check tokens, probe unexposed PostgREST schemas/extensions (404/403), and burst public signup/anonymous/Convex endpoints past limits asserting throttling or bot-challenge rejection.",
             "refs": []
         },
         {
@@ -10259,8 +10259,8 @@
             "subName": "Row-Level Security (RLS) Policies",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Enable default-deny Row-Level Security (`ALTER TABLE ... ENABLE ROW LEVEL SECURITY;`) on every table and partition in API-exposed schemas—including newly created tables in migrations, join tables, billing tables, and internal/audit tables—forbidding permissive `USING (true)` or `WITH CHECK (true)` policies for `anon`/`authenticated` roles unless explicitly documented as a public non-sensitive catalog, and enforce `rules_version = '2';` with default-deny collection rules in Firestore banning `allow read, write: if request.auth != null;` wildcard shortcuts.",
-            "test": "Automated schema-migration gates fail builds on any exposed table lacking `relrowsecurity = true` or holding unapproved `true` policies, and negative cross-tenant/anonymous tests executed exclusively with the publishable `anon` key assert zero unauthorized reads or writes.",
+            "rule": "Enforce default-deny access controls across every BaaS datastore: in Postgres/Supabase enable Row-Level Security (`ALTER TABLE ... ENABLE ROW LEVEL SECURITY;`) on every table and partition in API-exposed schemas—including newly created migration, join, billing, and internal/audit tables—forbidding permissive `USING (true)` or `WITH CHECK (true)` policies for `anon`/`authenticated` unless explicitly documented as a public non-sensitive catalog; in Firebase enforce Firestore `rules_version = '2';` default-deny collection rules banning `allow read, write: if request.auth != null;` wildcards, and set RTDB `database.rules.json` root `\".read\": false, \".write\": false` (never granting shallow parent `true`, which cascades and overrides deeper `false` rules); in Convex default non-public endpoints to `internalQuery`/`internalMutation`/`internalAction` and wrap every exported public `query`/`mutation`/`action` (public by default) with centralized auth wrappers.",
+            "test": "Automated schema/rules gates fail builds on any exposed table lacking `relrowsecurity = true`, unapproved `true` RLS/RTDB parent rules, wildcard Firestore rules, or unwrapped public Convex functions, and negative cross-tenant/anonymous tests assert zero unauthorized reads or writes.",
             "refs": []
         },
         {
@@ -10275,8 +10275,8 @@
             "subName": "Row-Level Security (RLS) Policies",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Enforce column-level and field-level write protection on RLS-protected tables and BaaS documents because SQL RLS governs rows rather than columns: isolate privileged fields (`role`, `is_admin`, `plan_tier`, `credits`, `payment_customer_id` (e.g., `stripe_customer_id`), `org_id`) into server-only tables lacking `anon`/`authenticated` write grants (or use explicit column-level `GRANT INSERT/UPDATE (safe_col)`), and in Firestore Security Rules split `allow create`, `allow update`, and `allow delete` instead of `allow write`—enforcing immutable creator/timestamp checks (`request.resource.data.ownerId == resource.data.ownerId`), required field completeness (`keys().hasAll(...)`), strict type/length constraints, and `!request.resource.data.diff(resource.data).affectedKeys().hasAny([...])` on privileged fields.",
-            "test": "Negative update tests using authenticated client tokens attempt partial payloads mutating `role`, `plan_tier`, `credits`, `ownerId`, and `createdAt` across Postgres RLS and Firestore Emulator suites, asserting deterministic denial.",
+            "rule": "Enforce column-level and field-level write protection across RLS-protected tables and BaaS documents: in Postgres/Supabase isolate privileged fields (`role`, `is_admin`, `plan_tier`, `credits`, `payment_customer_id` (e.g., `stripe_customer_id`), `org_id`) into server-only tables lacking `anon`/`authenticated` write grants or use column-level `GRANT INSERT/UPDATE (safe_col)`; in Firestore split `allow create`, `allow update`, and `allow delete` instead of `allow write`—enforcing immutable owner/timestamp checks (`request.resource.data.ownerId == resource.data.ownerId`), `keys().hasAll(...)`, type/length limits, and `!request.resource.data.diff(resource.data).affectedKeys().hasAny([...])` on privileged fields; in RTDB pair `.validate` schemas with `.write` delete guards on immutable fields (`newData.exists()`, or parent `.validate` `newData.hasChildren([...])` paired with `.write` blocking delete, because RTDB skips `.validate` when `newData` is `null`); in Convex ban `v.any()` on public args and `defineSchema(..., { schemaValidation: false })`, enforcing strict `v.*` validators and explicit field allowlists on `ctx.db.insert`/`patch`/`replace` (never spreading raw `args`).",
+            "test": "Negative client-write tests attempt partial payloads or deletes mutating `role`, `plan_tier`, `credits`, `ownerId`, and `createdAt` across Postgres RLS, Firestore/RTDB Emulators, and Convex tests, asserting deterministic denial.",
             "refs": []
         },
         {
@@ -10291,8 +10291,8 @@
             "subName": "Row-Level Security (RLS) Policies",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Enforce explicit read and write completeness across both SQL RLS and Firestore queries: pair every Postgres RLS `INSERT`/`UPDATE` policy with a strict `WITH CHECK` verifying `author_id`/`tenant_id` ownership against `(SELECT auth.uid())` or verified membership tables (never `USING`-only on writes), and in Firestore separate `allow get` from `allow list`, enforce `request.query.limit != null && request.query.limit <= N` (respecting the `rules are not filters` invariant and aligning client `.where()` clauses with rule filters), and keep rule `get()`/`exists()` cross-document lookups bounded strictly within Firestore's `10`-call evaluation limit.",
-            "test": "Negative BaaS tests attempt cross-tenant `INSERT`/`UPDATE` row adoption, unbounded `list` queries (`limit > N` or omitted `.limit()`), and unfiltered collection reads without matching tenant `.where()` clauses, asserting immediate rejection.",
+            "rule": "Enforce explicit read/write authorization completeness and query bounds across BaaS data layers: in Postgres/Supabase pair every RLS `INSERT`/`UPDATE` policy with a strict `WITH CHECK` verifying `author_id`/`tenant_id` ownership against `(SELECT auth.uid())` or verified membership tables (never `USING`-only on writes); in Firestore separate `allow get` from `allow list`, enforce `request.query.limit != null && request.query.limit <= N` (respecting `rules are not filters` by aligning client `.where()` clauses with rule filters), and keep rule `get()`/`exists()` cross-document lookups strictly within Firestore's `10`-call limit; in Convex type all document IDs with `v.id(\"exactTable\")`, verify caller/tenant ownership after every `ctx.db.get(id)`, ban unbounded `.collect()` on user-facing tables, and enforce server-clamped `.paginate(paginationOpts)` with `maximumRowsRead`/`maximumBytesRead` caps.",
+            "test": "Negative BaaS tests attempt cross-tenant `INSERT`/`UPDATE` row adoption, foreign `ctx.db.get(id)` IDOR, unbounded Firestore `list` (`limit > N` or omitted `.limit()`)/unfiltered reads, and uncapped Convex pagination/`.collect()`, asserting immediate rejection.",
             "refs": []
         },
         {
@@ -10307,8 +10307,8 @@
             "subName": "Row-Level Security (RLS) Policies",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Index all columns referenced in SQL RLS predicates (`CREATE INDEX ...`) and wrap authentication/claim helper calls in scalar `SELECT` subqueries (e.g., `(SELECT auth.uid())`, `(SELECT auth.jwt())`) rather than calling volatile per-row helpers directly so RLS checks cache per statement and avoid full-table-scan latency or DoS under tenant growth.",
-            "test": "SQL lint checks in CI flag unindexed RLS filter columns or bare `auth.uid()` calls inside RLS policy definitions, and query-plan (`EXPLAIN`) tests confirm indexed plan execution at scale.",
+            "rule": "Index all columns and fields referenced in BaaS authorization and tenant predicates to prevent full-table-scan latency or read-limit DoS under tenant growth: in Postgres/Supabase index RLS filter columns (`CREATE INDEX ...`) and wrap auth/claim helpers in scalar `SELECT` subqueries (`(SELECT auth.uid())`, `(SELECT auth.jwt())`) for per-statement initPlan caching; in Firebase declare matching `firestore.indexes.json` composite indexes for rule-enforced tenant filters and RTDB `.indexOn` rules; in Convex declare `defineTable(...).index(...)` and query via `.withIndex(...)` on all auth, tenant, and ownership predicates so checks never full-scan or hit read-doc limits.",
+            "test": "CI lint/schema checks flag unindexed RLS filter columns, bare `auth.uid()` policy calls, missing `firestore.indexes.json`/`.indexOn` entries, or unindexed Convex auth `.filter()` scans, and `EXPLAIN`/emulator tests confirm indexed plan execution at scale.",
             "refs": []
         },
         {
@@ -10323,8 +10323,8 @@
             "subName": "Row-Level Security (RLS) Policies",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Distinguish anonymous sign-in sessions from permanent authenticated users in Postgres RLS—because BaaS anonymous sessions (`signInAnonymously()`) assume the `authenticated` Postgres role with `is_anonymous = true` in the JWT—by enforcing restrictive `((SELECT (auth.jwt() ->> 'is_anonymous')::boolean) IS FALSE)` checks (or a private `SECURITY DEFINER` lookup against `auth.users`) on permanent-user-only tables and actions, and bound BaaS REST query surfaces using explicit `db_max_rows` caps plus explicit column selectors (`.select('id, name')`) rather than unbounded `select('*')` payloads.",
-            "test": "Negative BaaS tests sign in anonymously (`signInAnonymously()`), attempt permanent-user table writes/reads and unbounded wildcard queries exceeding `db_max_rows`, and assert restrictive RLS and query-cap rejection.",
+            "rule": "Distinguish anonymous sign-in sessions (`signInAnonymously()`) from permanent authenticated users across BaaS guards, and bound query payloads: in Supabase enforce restrictive `((SELECT (auth.jwt() ->> 'is_anonymous')::boolean) IS FALSE)` checks (or a private `SECURITY DEFINER` lookup against `auth.users`) on permanent-user RLS policies—since anonymous sessions assume the `authenticated` Postgres role—paired with `db_max_rows` caps and explicit column selectors (`.select('id, name')`) rather than `select('*')`; in Firebase enforce `request.auth.token.firebase.sign_in_provider != 'anonymous'` (plus `email_verified == true` where required, since anonymous auth satisfies `request.auth != null`); in Convex reject anonymous callers via the DB `user.isAnonymous` flag (e.g., `@convex-dev/auth`) or IdP anonymous claim in permanent-user wrappers alongside explicit field projection and page caps.",
+            "test": "Negative BaaS tests sign in anonymously (`signInAnonymously()`), attempt permanent-user reads/writes and unbounded wildcard queries across Supabase, Firebase, and Convex, asserting restrictive rejection.",
             "refs": []
         },
         {
@@ -10339,8 +10339,8 @@
             "subName": "Views, RPCs & Realtime Subscriptions",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Declare every API-exposed PostgreSQL view with `WITH (security_invoker = true)` (Postgres 15+) so PostgREST/API queries evaluate table grants and underlying base-table RLS policies under the calling end-user's permissions rather than the default view-owner (`postgres`/`security_definer`) role.",
-            "test": "CI database schema audit queries `pg_class`/`pg_namespace` across all exposed schemas failing on any view missing `'security_invoker=true'` in `reloptions`, and negative tests query exposed views as low-privilege Tenant A asserting Tenant B rows are invisible.",
+            "rule": "For PostgreSQL/Supabase SQL views, materialized views, and foreign tables (`NOT_APPLICABLE` on Firebase or Convex), declare every API-exposed view with `WITH (security_invoker = true)` (Postgres 15+) so PostgREST/API queries evaluate table grants and base-table RLS under the calling end-user rather than the view owner (`postgres`/`security_definer`), and keep materialized views and foreign tables (`postgres_fdw`) out of API-exposed schemas (`pgrst.db_schemas`) or revoke `anon`/`authenticated` `SELECT` grants because Postgres RLS does not apply to them.",
+            "test": "CI database schema audits query `pg_class`/`pg_namespace` across exposed schemas failing on any view missing `'security_invoker=true'` in `reloptions` or any `anon`/`authenticated`-readable materialized view or foreign table, and negative tests query exposed views as Tenant A asserting Tenant B rows are invisible.",
             "refs": []
         },
         {
@@ -10371,8 +10371,8 @@
             "subName": "Views, RPCs & Realtime Subscriptions",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Enforce strict public-vs-internal boundaries and server-derived identity in function-driven BaaS backends (Convex, Supabase Edge Functions, Firebase Cloud Functions): declare admin, cron, webhook, and internal DB helpers exclusively as private/internal functions (`internalQuery`, `internalMutation`, `internalAction` in Convex; verified service/secret/OIDC-gated internal routes in Edge/Cloud Functions), validate every public function argument with strict schemas (`v.*` / `zod`), and never accept `userId`, `ownerId`, or `orgId` from client `args`—deriving caller identity exclusively from verified server context (`ctx.auth.getUserIdentity()` mapped via DB index, `supabase.auth.getUser()`, or verified Firebase ID tokens) alongside explicit `auth.config` `domain`/`applicationID` issuer pinning.",
-            "test": "Static checks reject trusting `args.userId`/`args.orgId` in public mutations/Edge handlers, and negative unit/integration tests invoke `internal*` targets from public client SDKs and pass forged `userId`/`ownerId` payloads to public endpoints asserting rejection.",
+            "rule": "Enforce strict public-vs-internal boundaries, input validation, and server-derived identity in BaaS functions (never trusting client `args.userId`/`ownerId`/`orgId`): in Convex declare admin, cron, webhook, and helper logic as `internalQuery`/`internalMutation`/`internalAction` (targeting `internal*` exclusively from `ctx.scheduler`, `crons.ts`, and `httpAction`), validate public args with `v.*`, pin `auth.config` `domain`/`applicationID`, enforce auth inside public `action`/`\"use node\"` handlers via `ctx.auth.getUserIdentity()` mapped by DB index, and in `convex/http.ts` `httpAction`s parse inputs manually with strict schemas (no `v.*` validator), read raw body bytes for webhooks, and catch `getUserIdentity()` throws to fail closed with `401` (not `500`); in Supabase Edge Functions validate args (`zod`) and verify end-user sessions in-handler via `getUser()`/`getClaims()` (or `@supabase/server` `auth: 'user'`)—never relying on gateway `verify_jwt = true` alone since `anon` JWTs/`sb_publishable_*` pass it, and whenever per-function `verify_jwt = false` is set, enforce in-handler JWT or webhook HMAC verification; in Firebase Cloud Functions verify ID tokens on user endpoints and set `firebase-functions/v2/https` `onRequest({ invoker: \"private\" })` / `setGlobalOptions({ invoker: \"private\" })` (or explicit service-account invokers) on private/internal HTTP routes.",
+            "test": "Static checks reject trusting client `userId`/`orgId` and unguarded `verify_jwt = false`, and negative tests invoke `internal*` or private `onRequest` routes publicly, send forged `userId`/malformed `httpAction` payloads or invalid tokens (asserting `401`, not `500`), and pass bare `anon`/`sb_publishable_*` keys to user Edge Functions asserting denial.",
             "refs": []
         },
         {
@@ -10387,8 +10387,8 @@
             "subName": "Views, RPCs & Realtime Subscriptions",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "ci",
-            "rule": "Automate BaaS security advisor and rules unit-testing checks in every CI pipeline—executing `Supabase Security Advisor` / catalog SQL lint checks (`rls_disabled_in_public`, `security_definer_view`, `function_search_path_mutable`, `anon`/`authenticated`-executable `SECURITY DEFINER` functions) or `@firebase/rules-unit-testing` against the Firebase Emulator Suite / Convex mock auth harness before production schema or rule pushes.",
-            "test": "Pre-deploy CI gate fails merges whenever automated advisor lints report unresolved public RLS/view/`search_path` violations or any BaaS unit/negative-permission suite is omitted or fails.",
+            "rule": "Automate BaaS security advisor and rules unit-testing checks in every CI pipeline before production schema or rule pushes—executing `Supabase Security Advisor` / catalog SQL lint checks (`rls_disabled_in_public`, `security_definer_view`, `materialized_view_in_api`, `foreign_table_in_api`, `function_search_path_mutable`, `anon`/`authenticated`-executable `SECURITY DEFINER` functions), `@firebase/rules-unit-testing` against the Firebase Emulator Suite covering both Firestore and RTDB rules, or `convex-test` (or Convex mock auth harness) with `.withIdentity(...)`, unauthenticated, and cross-tenant negative assertions.",
+            "test": "Pre-deploy CI gate fails merges whenever automated advisor lints report unresolved public RLS/view/matview/foreign-table/`search_path` violations or any Firestore/RTDB/Convex negative-permission suite is omitted or fails.",
             "refs": []
         },
         {
@@ -10403,8 +10403,8 @@
             "subName": "Views, RPCs & Realtime Subscriptions",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Disable unauthenticated public broadcast and presence access on BaaS Realtime services, mandate `private: true` configuration on every sensitive Realtime channel, enforce explicit `SELECT` (subscribe/receive) and `INSERT` (publish/broadcast) RLS policies on `realtime.messages` binding `(realtime.topic())` strictly to verified user/workspace membership, and enforce base-table RLS on all database-change (`postgres_changes`) subscriptions.",
-            "test": "Negative Realtime tests open WebSocket subscriptions using an authenticated Tenant A token or anonymous key targeting Tenant B channel topics (`workspace:tenant_b`) and `postgres_changes` streams, asserting subscription denial and zero leaked messages.",
+            "rule": "Enforce authenticated tenant authorization and live revocation across BaaS Realtime and reactive subscriptions: in Supabase disable unauthenticated public broadcast/presence, mandate `private: true` on every sensitive Realtime channel (enabling project-level `private-only` where configurable in config/infra), enforce explicit `SELECT` (subscribe/receive) and `INSERT` (publish/broadcast) RLS on `realtime.messages` binding `(realtime.topic())` strictly to verified user/workspace membership, and enforce base-table RLS on `postgres_changes`; in Firebase back Firestore `onSnapshot` and RTDB live-listener rules with server-writable membership/revocation docs (`get()`/`exists()`) to avoid the 1-hour custom-claim cache on rule re-evaluations/reconnects and attach an `onSnapshot` error handler calling `unsubscribe()` on `permission-denied`; in Convex authorize reactive `query` subscriptions against live DB membership/revocation tables (never stale JWT claims alone) so revoked users lose live updates immediately.",
+            "test": "Negative Realtime/listener tests subscribe as Tenant A, anonymously, or with a revoked member targeting Tenant B topics (`workspace:tenant_b`), `postgres_changes`, `onSnapshot`/RTDB listeners, and Convex reactive queries, asserting immediate denial/teardown and zero leaked updates.",
             "refs": []
         },
         {
@@ -10677,8 +10677,8 @@
             "subName": "User Privacy Rights, DSAR & Cascading Deletion",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Execute GDPR `Article 17` / CCPA deletion and self-service account erasure via an **idempotent, durable background cascading orchestrator** rather than a bare `deleted_at` soft-delete: hard-delete or irreversibly scramble personal fields across primary relational child tables (profiles, auth accounts, sessions, direct messages, preferences, audit metadata containing PII), purge user-scoped object storage files (`S3`, `Supabase Storage`, `Firebase Storage`, `R2` uploads, avatars, exports), purge user entries from search indexes, and invoke verifiable AI/RAG/embedding erasure pipelines (`[E-P10-C75-S01-R06]`).",
-            "test": "End-to-end cascading erasure tests create a full user footprint (DB profile, child content rows, S3/Storage uploaded avatar + document, search document, vector chunks), run the deletion orchestrator, and query every store directly asserting 100% PII removal or irreversible cryptographic anonymization.",
+            "rule": "Execute GDPR `Article 17` / CCPA deletion and self-service account erasure via an **idempotent, durable background cascading orchestrator** rather than a bare `deleted_at` soft-delete: hard-delete or irreversibly scramble personal fields across primary relational/document child records (profiles, auth accounts, sessions, direct messages, preferences, audit metadata containing PII)—invoking `firestore.recursiveDelete()` in Firestore (parent doc delete leaves subcollections orphaned) and cascading child tables plus explicit `ctx.storage.delete(storageId)` in Convex (doc delete leaves `_storage` blobs intact)—purge user-scoped object storage files (`S3`, `Supabase Storage`, `Firebase Storage`, `R2` uploads, avatars, exports), purge search indexes, and invoke verifiable AI/RAG/embedding erasure pipelines (`[E-P10-C75-S01-R06]`).",
+            "test": "End-to-end cascading erasure tests create a full user footprint (DB profile, child rows/Firestore subcollections, S3/Storage/`_storage` uploaded avatar + document, search doc, vector chunks), run the deletion orchestrator, and query every store directly asserting 100% PII and orphan subcollection/blob removal or irreversible anonymization.",
             "refs": [
                 "E-P10-C75-S01-R06"
             ]
@@ -10910,8 +10910,8 @@
             "subName": "Private Cloud Object Storage",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Enforce `public: false` across all user-uploaded and tenant-scoped object storage buckets (`Supabase Storage`, `Firebase Storage`, `S3`, `Cloudflare R2`, `GCS`), configuring bucket-level Storage RLS policies on `storage.objects` (or Firebase Storage rules) that isolate object paths by caller UID or tenant ID prefix (e.g., `(storage.foldername(name))[1] = (SELECT auth.uid())::text`), disable unauthenticated bucket listing, and prohibit wildcard object overwrite/delete across sibling users.",
-            "test": "Storage negative tests attempt direct unauthenticated public URL fetches, bucket prefix listings, path-traversal object names, and cross-user overwrites/reads against `storage.objects`/Storage Emulator rules, asserting 403/404 denial.",
+            "rule": "Enforce private-by-default isolation across all user-uploaded and tenant-scoped object storage (`Supabase Storage`, `Firebase Storage`, `Convex File Storage`, `S3`, `Cloudflare R2`, `GCS`): set `public: false`, disable unauthenticated bucket listing, and isolate object paths by caller UID or tenant prefix in `storage.objects` RLS (e.g., `(storage.foldername(name))[1] = (SELECT auth.uid())::text`) or Firebase Storage rules—prohibiting wildcard sibling overwrite/delete and banning Firebase `getDownloadURL()` permanent `firebaseStorageDownloadTokens` links on private files (they bypass Storage Rules); in Convex (`ctx.storage`) auth-gate `generateUploadUrl()` and `ctx.storage.getUrl()`, verify trustworthy server-measured `size` via `ctx.db.system.get(storageId)` without trusting client-spoofable `_storage.contentType` alone (pair with magic-byte checks via `ctx.storage.get(storageId)` and/or safe download headers, calling `ctx.storage.delete(storageId)` on violation), and avoid non-revocable `getUrl()` links for strictly confidential/revocable files.",
+            "test": "Storage negative tests attempt unauthenticated URL fetches, bucket prefix listings, path-traversal names, cross-user overwrites/reads, Firebase `getDownloadURL()` exposure on private objects, and oversized/spoofed Convex uploads, asserting 403/404 denial or immediate `ctx.storage.delete()` rejection.",
             "refs": []
         },
         {
@@ -10958,8 +10958,8 @@
             "subName": "Presigned URL Controls",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Issue signed/presigned download and upload URLs exclusively from trusted backend code after verifying caller authorization and tenant ownership of the target object path—using server-generated object keys under the caller's scoped prefix, enforcing short URL expiration windows (e.g., `<= 60–300` seconds), binding signed uploads at policy-sign time to exact allowlisted `Content-Type` MIME types and maximum `content-length-range` byte caps, and serving untrusted user-uploaded downloads with `X-Content-Type-Options: nosniff` and `Content-Disposition: attachment` (or an isolated user-content domain).",
-            "test": "Integration and negative storage tests attempt to generate signed URLs for another tenant's object key, replay an expired signed URL (`TTL + 1s`), upload a larger-than-signed payload or spoofed `text/html`/`image/svg+xml` MIME type to a presigned PUT/POST URL, and assert rejection at both server-signing and object-store validation boundaries.",
+            "rule": "Issue signed/presigned upload and download URLs (`S3`/`R2`/`GCS`, Supabase `createSignedUrl()`/`createSignedUploadUrl()`, Firebase Admin SDK short-TTL `file.getSignedUrl()`—never `getDownloadURL()` for private files) exclusively from trusted backend code after verifying caller authorization and tenant ownership—using server-generated object keys under the caller's scoped prefix, enforcing short URL TTLs (`<= 60–300` seconds), enforcing allowlisted MIME types and byte caps at policy-sign time (`S3`/`GCS` `content-length-range`), bucket config (Supabase `allowed_mime_types`/`file_size_limit` for `createSignedUploadUrl()`), or immediate post-upload verification (Convex `_storage.size` + magic bytes), and serving untrusted downloads with `X-Content-Type-Options: nosniff` and `Content-Disposition: attachment` (or an isolated user-content domain); in Convex use an authorized `httpAction` download proxy (`X-Content-Type-Options: nosniff` + `Content-Disposition: attachment`, streaming up to `100` MiB) or short-TTL S3/R2 signed URLs when revocable expiring access is required.",
+            "test": "Negative storage tests attempt signing URLs for another tenant's key, replaying expired URLs (`TTL + 1s`), uploading oversized payloads or spoofed `text/html`/`image/svg+xml` MIME types, or bypassing revocation via `getDownloadURL()`/`getUrl()`, asserting rejection at signing and storage boundaries.",
             "refs": []
         },
         {
@@ -12375,8 +12375,8 @@
             "subName": "Database & Object-Storage Backups & PITR",
             "tier": "L1_MVP",
             "tag": "infra",
-            "rule": "Enable automated encrypted database backups for every production datastore (at L1_MVP, automated daily backups/snapshots — or provider-included PITR where available — never relying solely on manual exports); for L2_PRODUCTION_SAAS and up, also define concrete **Recovery Point Objective (`RPO`)** and **Recovery Time Objective (`RTO`)** targets and enable continuous **Point-in-Time Recovery (`PITR`)** backed by encrypted continuous `WAL`/transaction-log archiving (`pgBackRest`, `WAL-G`, `RDS`/managed Postgres PITR, Firestore PITR) targeting `RPO <= 5` minutes.",
-            "test": "Infrastructure posture checks confirm automated encrypted daily backups are active on every production datastore at L1_MVP, and at L2_PRODUCTION_SAAS+ assert active continuous PITR/WAL archiving, documented RPO/RTO targets, and WAL continuity lag staying strictly below `RPO`.",
+            "rule": "Enable automated encrypted database backups for every production datastore (at L1_MVP, automated daily backups/snapshots — or provider-included PITR where available — never relying solely on manual exports); for L2_PRODUCTION_SAAS and up, also define concrete **Recovery Point Objective (`RPO`)** and **Recovery Time Objective (`RTO`)** targets and enable continuous **Point-in-Time Recovery (`PITR`)** or scheduled immutable exports matched to the datastore—Supabase/Postgres PITR (`pgBackRest`/`WAL-G`/`RDS`), MySQL/MongoDB/DynamoDB PITR targeting `RPO <= 5` minutes, Firebase Firestore 7-day native PITR + scheduled managed GCS exports for `> 7`-day retention, and Convex automatic snapshots + scheduled `npx convex export --include-file-storage` archives to immutable external storage.",
+            "test": "Infrastructure posture checks confirm automated encrypted daily backups/snapshots on every production datastore at L1_MVP, and at L2_PRODUCTION_SAAS+ assert documented RPO/RTO targets, active PITR/WAL archiving with continuity lag below `RPO`, and verified scheduled GCS/Convex external exports where native PITR retention is bounded.",
             "refs": []
         },
         {
@@ -12391,8 +12391,8 @@
             "subName": "Database & Object-Storage Backups & PITR",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "infra",
-            "rule": "Enable object versioning combined with immutable Object Lock / delete-marker protection (or `MFA Delete` / lifecycle-isolated immutable archives) across every production bucket storing user-uploaded assets and business documents (`S3`, `Supabase Storage`, `GCS`, `R2`) so accidental bulk deletes, buggy cleanup crons, or compromised app write keys can restore overwritten or deleted customer objects instantaneously.",
-            "test": "Storage recovery tests overwrite and issue `DELETE` commands against versioned objects inside a test bucket using an app-privileged role, asserting prior immutable object versions remain preserved and cleanly recoverable.",
+            "rule": "Enable object versioning combined with immutable Object Lock / delete-marker protection (or `MFA Delete` / lifecycle-isolated immutable archives) across every production store holding user-uploaded assets and business documents (`S3`, `Supabase Storage`, `GCS`, `R2`, `Firebase Storage` via GCS versioning + Bucket/Object Lock, and `Convex File Storage` via `--include-file-storage` exports into an external immutable archive) so accidental bulk deletes, buggy cleanup crons, or compromised app write keys can restore overwritten or deleted customer objects cleanly.",
+            "test": "Storage recovery tests overwrite and issue `DELETE` commands against versioned/archived objects inside a test bucket/store using an app-privileged role, asserting prior immutable object versions or archive snapshots remain preserved and recoverable.",
             "refs": []
         },
         {
@@ -12473,7 +12473,7 @@
             "subName": "Ransomware Isolation & Restore Verification",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "infra",
-            "rule": "Schedule automated periodic **end-to-end restore verification drills** (executing weekly or monthly into an isolated clean sandbox VPC/account—never assuming \"backup job succeeded\" means data is recoverable): pull actual snapshots + WAL/PITR tail from the immutable vault to a specific target timestamp, rebuild a functional database and object-store instance, execute automated row-count, checksum, RLS-policy, and smoke-query integrity checks, and assert measured wall-clock restore duration satisfies the documented `RTO` SLA and zero data loss beyond `RPO`.",
+            "rule": "Schedule automated periodic **end-to-end restore verification drills** (executing weekly or monthly into an isolated clean sandbox VPC/account—never assuming \"backup job succeeded\" means data is recoverable): pull actual snapshots + WAL/PITR tail from the immutable vault to a specific target timestamp, rebuild a functional database and object-store instance, execute automated row-count, checksum, smoke-query, and RLS/security-rules/auth-invariant checks, and assert measured wall-clock restore duration satisfies the documented `RTO` SLA and zero data loss beyond `RPO`.",
             "test": "Scheduled restore-drill pipeline executes a non-destructive automated restore from the backup vault into an isolated sandbox, failing readiness alerts if schema/data validation fails or total recovery duration exceeds `RTO`.",
             "refs": []
         },
