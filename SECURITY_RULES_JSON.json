@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
     "sourceFile": "SECURITY_RULES.txt",
-    "sourceSha256": "846f6b4c7af56ca6f7fc21f83b53ea9c7c379cd37d550447be342b8c5aff0745",
+    "sourceSha256": "ee17da48a02206e69f2c2eca58fbab16ea25a509d4c5ec65011ec05a91c6212d",
     "stats": {
         "totalRules": 1048,
         "pillars": 5,
@@ -13,8 +13,8 @@
             "L2_PRODUCTION_SAAS": 491,
             "L3_ENTERPRISE_REGULATED": 172
         },
-        "rulesWithCrossRefs": 27,
-        "totalCrossRefs": 47
+        "rulesWithCrossRefs": 30,
+        "totalCrossRefs": 50
     },
     "hierarchy": {
         "pillars": [
@@ -10677,9 +10677,11 @@
             "subName": "User Privacy Rights, DSAR & Cascading Deletion",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Execute GDPR `Article 17` / CCPA deletion and self-service account erasure via an **idempotent, durable background cascading orchestrator** rather than a bare `deleted_at` soft-delete: hard-delete or irreversibly scramble personal fields across primary relational child tables (profiles, auth accounts, sessions, direct messages, preferences, audit metadata containing PII), purge user-scoped object storage files (`S3`, `Supabase Storage`, `Firebase Storage`, `R2` uploads, avatars, exports), purge user entries from search indexes, and invoke verifiable AI/RAG/embedding erasure pipelines (`[30.16]`).",
+            "rule": "Execute GDPR `Article 17` / CCPA deletion and self-service account erasure via an **idempotent, durable background cascading orchestrator** rather than a bare `deleted_at` soft-delete: hard-delete or irreversibly scramble personal fields across primary relational child tables (profiles, auth accounts, sessions, direct messages, preferences, audit metadata containing PII), purge user-scoped object storage files (`S3`, `Supabase Storage`, `Firebase Storage`, `R2` uploads, avatars, exports), purge user entries from search indexes, and invoke verifiable AI/RAG/embedding erasure pipelines (`[E-P10-C75-S01-R06]`).",
             "test": "End-to-end cascading erasure tests create a full user footprint (DB profile, child content rows, S3/Storage uploaded avatar + document, search document, vector chunks), run the deletion orchestrator, and query every store directly asserting 100% PII removal or irreversible cryptographic anonymization.",
-            "refs": []
+            "refs": [
+                "E-P10-C75-S01-R06"
+            ]
         },
         {
             "id": "C-P06-C52-S01-R05",
@@ -13229,9 +13231,11 @@
             "subName": "Prompt Injection Screening & Instruction Hierarchy (LLM01:2026)",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Constrain the model's role and capabilities in the system prompt using explicit declarative allow and deny statements (\"assist with X only, do not access Y, do not forward output to external addresses\") rather than open-ended grants, treating this strictly as a partial control only—because an attacker who infers the prompt can bypass it (Nasr et al., 2025)—and always pairing it with deterministic privilege controls in [29.4].",
-            "test": "Review system-prompt templates in CI to reject open-ended role grants and assert negative prompt-override tests confirm system-prompt restrictions pair with deterministic privilege denial in [29.4].",
-            "refs": []
+            "rule": "Constrain the model's role and capabilities in the system prompt using explicit declarative allow and deny statements (\"assist with X only, do not access Y, do not forward output to external addresses\") rather than open-ended grants, treating this strictly as a partial control only—because an attacker who infers the prompt can bypass it (Nasr et al., 2025)—and always pairing it with deterministic privilege controls in `[E-P10-C68-S01-R14]`.",
+            "test": "Review system-prompt templates in CI to reject open-ended role grants and assert negative prompt-override tests confirm system-prompt restrictions pair with deterministic privilege denial in `[E-P10-C68-S01-R14]`.",
+            "refs": [
+                "E-P10-C68-S01-R14"
+            ]
         },
         {
             "id": "E-P10-C68-S01-R12",
@@ -13325,9 +13329,11 @@
             "subName": "Prompt Injection Screening & Instruction Hierarchy (LLM01:2026)",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Require explicit human confirmation before executing any privileged, irreversible, or externally visible action, surfacing the exact rendered action—never a summary—to the reviewer while guarding against invisible-character smuggling that can make displayed actions differ from executed ones (see [29.5]) and minimizing low-value prompts to prevent approval fatigue at volume.",
+            "rule": "Require explicit human confirmation before executing any privileged, irreversible, or externally visible action, surfacing the exact rendered action—never a summary—to the reviewer while guarding against invisible-character smuggling that can make displayed actions differ from executed ones (see `[E-P10-C68-S01-R15]`) and minimizing low-value prompts to prevent approval fatigue at volume.",
             "test": "Approval-UI and smuggling tests trigger privileged, irreversible, and externally visible actions containing invisible Unicode characters and long parameters, asserting execution blocks without explicit confirmation and the rendered preview matches canonical executed parameters identically.",
-            "refs": []
+            "refs": [
+                "E-P10-C68-S01-R15"
+            ]
         },
         {
             "id": "E-P10-C68-S01-R18",
