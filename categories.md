@@ -35,8 +35,9 @@ Parent IDs (`P05`) and category IDs (`B-P05-C46`) are used only in `rejected`.
 - `B-P02-C11-S01` Canonical Input Decoding — Select when: Decodes or unescapes encoded inputs before validation; enforces single-pass canonicalization, rejects double-encoding
 - `B-P02-C11-S02` Contextual Output Encoding (HTML / URL / JS / JSON / XML) — Select when: Interpolates dynamic or user values into HTML, XML, URL query/path params, inline JavaScript, or JSON responses
 ### B-P02-C12 · Injection Defense
-- `B-P02-C12-S01` Core Server-Side Injection (SQL / NoSQL / Command / Template / Deserialization / Regex) — Select when: Calls shell/OS exec, eval/SpEL, template engines, dynamic RegExp (ReDoS), deserializers, or untrusted JS object merges
+- `B-P02-C12-S01` Command, Code, Template, Format-String & Object Deserialization — Select when: Calls shell/OS exec, eval/SpEL, template engines, format strings, or object deserializers (pickle, Java/PHP/YAML unsafe load)
 - `B-P02-C12-S02` Specialized Parser & Sink Injection (LDAP / XPath / LaTeX / CSV / SVG / HTML / Markdown / XML / JNDI) — Select when: Parses or exports XML (XXE), CSV formulas, SVG, WYSIWYG HTML, Markdown, LDAP, XPath, LaTeX, JNDI, memcache, or SMTP
+- `B-P02-C12-S03` JSON/URL Parser Interop, Prototype Pollution & Regex / ReDoS — Select when: Parses untrusted JSON/XML/URLs across components, merges or indexes JS/TS objects (prototype pollution), or runs RegExp on user input
 ### B-P02-C13 · Business Logic and Validation
 - `B-P02-C13-S01` Input & Numeric Validation — Select when: Accepts user/API inputs or numeric fields; enforces allowlists, overflow bounds, cross-field, and strict-type checks
 - `B-P02-C13-S02` Business Logic Integrity — Select when: Implements multi-step flows, scarce-slot locks, transactions, usage limits, or anti-automation call/burst rate controls
@@ -163,8 +164,9 @@ Parent IDs (`P05`) and category IDs (`B-P05-C46`) are used only in `rejected`.
 - `C-P07-C54-S01` Public / Edge TLS, HTTPS & Cipher Hygiene — Select when: Configures ingress, CDN, or load-balancer HTTPS; enforces TLS 1.2/1.3, forward-secrecy ciphers, OCSP stapling, ECH
 - `C-P07-C54-S02` Outbound & Service-to-Service TLS — Select when: Connects to APIs, DBs, SSH, middleware, monitoring, or mail; enforces TLS cert validation, bans FTP/STARTTLS/plain SMTP
 ### C-P07-C55 · Cryptography and Key Management
-- `C-P07-C55-S01` Approved Algorithms, Hashing & CSPRNG Randomness — Select when: Calls crypto APIs for encryption, hashing, HMAC, KDF, or random IDs; uses AES-GCM, CSPRNG, constant-time, no MD5/SHA1
+- `C-P07-C55-S01` Core Crypto, Hashing, HMAC, KDF & CSPRNG — Select when: Uses any crypto (vetted libs, 128-bit min, constant-time), hashing, HMAC, KDF, or CSPRNG tokens/IDs; bans MD5/SHA1
 - `C-P07-C55-S02` Key Generation, Exchange, Storage & PQC Roadmap — Select when: Generates, exchanges, or manages crypto keys; stores keys in clearable byte arrays, supports crypto-agility and PQC
+- `C-P07-C55-S03` Encryption, Block Ciphers & Padding — Select when: Encrypts or decrypts data/fields/files (AES-GCM, AEAD, IVs/nonces, Encrypt-then-MAC, Padding Oracle, no ECB/CBC/PKCS#1 v1.5); pair with C55-S01
 ### C-P07-C56 · Confidential Compute and Memory Encryption
 - `C-P07-C56-S01` In-Use Full Memory Encryption & Confidential Compute — Select when: Configures full memory encryption or minimizes/zeroizes sensitive plaintext exposure in RAM during active processing
 ### C-P07-C57 · Secret Management
@@ -192,10 +194,12 @@ Parent IDs (`P05`) and category IDs (`B-P05-C46`) are used only in `rejected`.
 - `D-P09-C64-S01` Database & Object-Storage Backups & PITR — Select when: Configures DB snapshots/PITR, bucket versioning/Object Lock, or pre-migration backup checkpoints before schema changes
 - `D-P09-C64-S02` Ransomware Isolation & Restore Verification — Select when: Configures WORM backups, cross-account DR vaults, 30-day KMS holds, restore drills, or staging restore sanitization
 ### D-P09-C65 · Security Logging and Audit Trails
-- `D-P09-C65-S01` Security, Auth & AuthZ Event Logging — Select when: Logs auth, authz, bypass attempts, TLS errors, or AI/RAG actions; enforces structured UTC schema, scrubs secrets & CRLF
+- `D-P09-C65-S01` Security, Auth & AuthZ Event Logging — Select when: Logs auth, authz, security events, bypass attempts, or TLS errors; enforces structured UTC schema, scrubs secrets & CRLF
 - `D-P09-C65-S02` Tamper-Evident Audit Log Storage — Select when: Configures log storage permissions or encrypted log shipping to an isolated SIEM/log sink to prevent log alteration
+- `D-P09-C65-S03` AI, RAG, Agent & Content-Moderation Audit Logging — Select when: Logs LLM/AI inference, RAG retrieval, proactive agent approvals, AI kill-switches, or content-moderation policy decisions
 ### D-P09-C66 · Security Alerting and Monitoring
-- `D-P09-C66-S01` Real-Time Security Alerting & Anomaly Detection — Select when: Adds detection rules, honeytokens, SOC alert pipelines, or AI jailbreak/probing anomaly monitors and NIST IR playbooks
+- `D-P09-C66-S01` Real-Time Security Alerting & Incident Response — Select when: Adds authz/suspicious-activity alerts, honeytokens, SOC alert pipelines, alert correlation, or NIST IR playbooks
+- `D-P09-C66-S02` AI, LLM & Prompt-Attack Anomaly Alerting — Select when: Monitors LLM/AI apps for jailbreaks, prompt injection, automated AI probing, prompt/model extraction, or LLM covert channels
 ### D-P09-C67 · Observability and Telemetry Privacy
 - `D-P09-C67-S01` Observability & Error-Tracker PII Scrubbing — Select when: Integrates Sentry, Datadog, Rollbar, or Bugsnag; configures beforeSend PII scrubbers and first-party tracePropagation
 
@@ -283,6 +287,6 @@ If you selected anything on the left, you MUST decide (select or reject with rea
 - Dependencies added or upgraded → C02 Supply Chain
 - CI/CD changes (C03) → C02 Supply Chain · C07 Fork-PR CI · C57 Secrets
 - IaC, containers, cloud, platform config (C04, C59–C63) → C57 Secrets · C59 Hardening · C61 Containers · C62 Cloud IAM
-- LLM features (C68–C76) → C68 Prompt Injection · C70 Sensitive Data · C71 Output Handling · C73 Cost · C74 Supplier · C57 Secrets
-- Agents, tools, MCP (C77–C86) → C68 Prompt Injection · C79 Tool Access · C80 Agent Identity · C82 Sandboxing · C85 Human Approval · C86 MCP
+- LLM features (C68–C76) → C68 Prompt Injection · C70 Sensitive Data · C71 Output Handling · C73 Cost · C74 Supplier · C57 Secrets · C65 Audit Logging · C66 Alerting
+- Agents, tools, MCP (C77–C86) → C68 Prompt Injection · C79 Tool Access · C80 Agent Identity · C82 Sandboxing · C85 Human Approval · C86 MCP · C65 Audit Logging · C66 Alerting
 <!-- companions:end -->
