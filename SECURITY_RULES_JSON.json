@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
     "sourceFile": "SECURITY_RULES.txt",
-    "sourceSha256": "0a7d2414f5e99f8621565db250af2e6b8c701d2402b32c4a98cce274b832e987",
+    "sourceSha256": "846f6b4c7af56ca6f7fc21f83b53ea9c7c379cd37d550447be342b8c5aff0745",
     "stats": {
         "totalRules": 1048,
         "pillars": 5,
@@ -2418,7 +2418,7 @@
             "sub": "S01",
             "subName": "Dependency & Package Vulnerability Management",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "ci",
+            "tag": "code",
             "rule": "Pin exact package scopes, registry mappings, and integrity checksums for all third-party components and all of their transitive dependencies so every package resolves exclusively from its expected internal or external repository with zero risk of a dependency confusion attack.",
             "test": "CI lockfile and registry-resolution gate audits direct and transitive resolution paths, failing on unscoped internal-name fallbacks to public registries or mismatched checksum/source origins.",
             "refs": []
@@ -2530,7 +2530,7 @@
             "sub": "S01",
             "subName": "Dependency & Package Vulnerability Management",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "ci",
+            "tag": "code",
             "rule": "Deliberately pin and select exact dependency versions rather than pulling uncontrolled floating versions, upgrading intentionally only when needed.",
             "test": "Lockfile and manifest lint checks fail CI builds containing floating/unpinned version ranges (`*`, `latest`) and verify all upgrades arrive via explicit intentional PRs.",
             "refs": []
@@ -2948,7 +2948,7 @@
             "sub": "S01",
             "subName": "Prompt Secret Hygiene & PR Code Validation",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "ci",
+            "tag": "human",
             "rule": "Deploy automated technical controls (client-side redaction, approved context filters, or secret scanners with pre-prompt hooks) to strip sensitive material from every context window before transmission to an AI tool.",
             "test": "Pre-prompt redaction test: Pass context bundles seeded with API tokens, private keys, credentials, and PII patterns through the context filter/pre-prompt scanner and assert 100% of sensitive spans are stripped or redacted in outbound payloads.",
             "refs": []
@@ -3668,7 +3668,7 @@
             "sub": "S01",
             "subName": "AI-SDLC Workflow & Qualification",
             "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "ci",
+            "tag": "human",
             "rule": "Cover every SSDLC phase in the AI workflow—from design and implementation through code review, testing, deployment, and post-deployment monitoring—explicitly naming mandatory security gates that remain enforced regardless of AI involvement.",
             "test": "SSDLC gate-parity CI check: Audit pipeline configs against the SSDLC phase matrix to confirm every phase maps mandatory security gates and assert PRs flagged as AI-assisted and human-only enforce identical mandatory gates without exemptions.",
             "refs": []
@@ -5339,7 +5339,7 @@
             "sub": "S01",
             "subName": "Static Build & Web Hosting Surface Hardening",
             "tier": "L1_MVP",
-            "tag": "ci",
+            "tag": "code",
             "rule": "Strip extraneous development artifacts and disable non-production routes so the production build and environment contain only required application functionality and expose no test code, sample snippets, or development functionality.",
             "test": "CI production artifact scan and negative route-probe tests inspect built bundles, containers, and endpoints, failing if test code, sample snippets, dev flags, or debug routes are present or reachable.",
             "refs": []
@@ -5627,7 +5627,7 @@
             "sub": "S01",
             "subName": "Browser Security Headers, DOM Hardening & Redirects",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "ci",
+            "tag": "code",
             "rule": "Restrict externally hosted client-side assets (such as JavaScript libraries, CSS, or web fonts on a Content Delivery Network) strictly to static, versioned resources validated with Subresource Integrity (SRI); where not possible, document a security decision justifying each resource.",
             "test": "Scan HTML templates and asset manifests in CI to fail builds on any external script/stylesheet/font lacking a pinned version and valid SRI integrity attribute without a documented exception.",
             "refs": []
@@ -5643,7 +5643,7 @@
             "sub": "S01",
             "subName": "Browser Security Headers, DOM Hardening & Redirects",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "ci",
+            "tag": "code",
             "rule": "Use only client-side technologies that are still supported and considered secure, prohibiting insecure/deprecated technologies including NSAPI plugins, Flash, Shockwave, ActiveX, Silverlight, NACL, or client-side Java applets.",
             "test": "Scan frontend templates, bundles, and embed/object tags in CI to confirm zero references to NSAPI plugins, Flash, Shockwave, ActiveX, Silverlight, NACL, or client-side Java applets.",
             "refs": []
@@ -5819,7 +5819,7 @@
             "sub": "S04",
             "subName": "Frontend Bundle Env-Leak & Source-Map Guards",
             "tier": "L1_MVP",
-            "tag": "ci",
+            "tag": "code",
             "rule": "Prohibit secrets, database connection strings, admin tokens, signing keys, webhook secrets, or privileged BaaS keys from using client-exposed environment prefixes (`NEXT_PUBLIC_*`, `VITE_*`, `PUBLIC_*`, `NUXT_PUBLIC_*`, or custom Vite `envPrefix` configurations), enforcing an explicit CI allowlist of permitted client env keys plus automated scanning of compiled browser JavaScript chunks (`dist/`, `.next/static/`) and rendered HTML for leaked server env values.",
             "test": "Pre-build env validation and post-build static bundle scans fail CI builds whenever an unallowlisted client-prefix variable is declared or any server secret/signature pattern appears in built browser assets.",
             "refs": []
@@ -5835,7 +5835,7 @@
             "sub": "S04",
             "subName": "Frontend Bundle Env-Leak & Source-Map Guards",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "ci",
+            "tag": "code",
             "rule": "Prohibit public deployment of production browser source maps (`productionBrowserSourceMaps: false` in Next.js; `build.sourcemap: false` or `'hidden'` in Vite/Rollup), forbidding `'inline'` source maps or shipped `//# sourceMappingURL=` comments on public static assets; whenever `'hidden'` source maps are generated for internal error monitoring (`Sentry`, `Datadog`), upload `.map` files privately inside CI and purge all `*.map` files from public web roots/CDN artifacts prior to release.",
             "test": "Post-build artifact checks fail CI if any `*.js.map` file exists in deployable public static directories, any `.js` chunk contains `//# sourceMappingURL=`, or an unauthenticated HTTP `GET /*.js.map` request returns `200 OK`.",
             "refs": []
@@ -6675,7 +6675,7 @@
             "sub": "S02",
             "subName": "TURN & DTLS-SRTP Media Security",
             "tier": "L1_MVP",
-            "tag": "infra",
+            "tag": "code",
             "rule": "Enforce cryptographic Secure Real-time Transport Protocol (SRTP) authentication tag validation and replay protection on every incoming RTP packet at the media server before media processing to prevent Real-time Transport Protocol (RTP) injection attacks from causing Denial of Service or unauthorized audio/video media insertion.",
             "test": "Negative RTP-injection tests transmit spoofed unauthenticated RTP packets, tampered SRTP auth tags, and replayed sequence numbers into live streams, asserting 100% drop rate, zero injected audio/video, and uninterrupted legitimate streams.",
             "refs": []
@@ -10144,7 +10144,7 @@
             "sub": "S02",
             "subName": "Connection Pooling & Migration Safety",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "ci",
+            "tag": "code",
             "rule": "Enforce automated PostgreSQL migration linting (`Squawk` or Strong Migrations CI checks) on every DDL migration pull request before apply: mandate expand-and-contract zero-downtime patterns, require `CREATE INDEX CONCURRENTLY`, inject tight `SET lock_timeout = '1s'` + `SET statement_timeout = '5s'` guards around production DDL so lock queues fail fast without stalling live app queries, and require explicit backup verification + dual human sign-off for destructive `DROP TABLE`, `DROP COLUMN`, or table-rewriting operations.",
             "test": "CI migration linter gate submits synthetic non-concurrent index additions and unguarded `DROP COLUMN`/`ALTER COLUMN TYPE` DDL scripts, asserting automated pipeline blocking.",
             "refs": []
@@ -10194,7 +10194,7 @@
             "sub": "S01",
             "subName": "Row-Level Security (RLS) Policies",
             "tier": "L1_MVP",
-            "tag": "ci",
+            "tag": "code",
             "rule": "Strictly segregate publishable client keys (`sb_publishable_*` or legacy Supabase `anon`, Firebase Web API config) from privileged server/admin keys (`sb_secret_*` or legacy `service_role` with `BYPASSRLS`, Firebase Admin SDK service accounts, Convex deploy/admin keys), forbidding privileged keys anywhere in browser code, client bundles, Edge client configs, or public environment variable prefixes (`NEXT_PUBLIC_*`, `VITE_*`, `PUBLIC_*`); prefer prefixed `sb_publishable_*`/`sb_secret_*` keys and asymmetric JWKS JWT signing (`ES256`/`RS256`) over static shared `HS256` JWT secrets so clients and edge services verify tokens without holding signing secrets.",
             "test": "Pre-build secret scanners and built-bundle inspections fail CI if any `sb_secret_*`, `service_role`, Firebase private key, Convex admin key, or `JWT_SECRET` appears in client-side env files, client JS bundles, or public repositories.",
             "refs": []
@@ -10726,7 +10726,7 @@
             "sub": "S01",
             "subName": "User Privacy Rights, DSAR & Cascading Deletion",
             "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "infra",
+            "tag": "code",
             "rule": "Ensure erased accounts remain erased across historical cold backups (\"Beyond Use\" compliance): store cold backups in access-restricted isolated vaults with bounded rolling expiration (`<= 30–90` days, `[D-P09-C64-S02-R02]`), maintain an immutable **non-PII Deletion Tombstone Ledger** (recording strictly opaque deleted `user_uuid` / one-way salted deletion hash + timestamp without raw email/name), and automatically run tombstone reconciliation scripts during any backup restoration (`[D-P09-C64-S02-R06]`) to re-purge deleted users before restored environments accept traffic.",
             "test": "Backup-resurrection tests delete User X, record User X's opaque UUID in the tombstone ledger, restore an older pre-deletion database snapshot in an isolated sandbox running the post-restore sanitizer, and assert User X is re-erased before readiness completes.",
             "refs": [
@@ -11307,7 +11307,7 @@
             "sub": "S02",
             "subName": "Key Generation, Exchange, Storage & PQC Roadmap",
             "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
+            "tag": "ci",
             "rule": "Define and configure pre-build cryptographic discovery mechanisms and scanning specifications before coding starts to automatically detect all encryption, hashing, and signing operations across the system.",
             "test": "Check completeness of the pre-build cryptographic discovery configuration and scan-coverage specification in CI before implementation proceeds.",
             "refs": []
@@ -11697,7 +11697,7 @@
             "sub": "S01",
             "subName": "Subdomain Takeover Prevention, CAA & DNSSEC",
             "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "infra",
+            "tag": "ci",
             "rule": "Execute automated periodic external DNS & preview-environment takeover scans (`nuclei`/`subjack`/authoritative-zone inventory reconciliation) detecting `CNAME` records resolving to unclaimed SaaS/PaaS `404` fingerprints or `NXDOMAIN` targets, automatically quarantining or deleting stale preview/staging DNS routes when PR branches or ephemeral environments expire.",
             "test": "Scheduled zone-integrity test injects a synthetic dangling `CNAME` record pointing to an unclaimed cloud/preview target in staging, asserting automated DNS hygiene scanners detect and flag/block the takeover condition within one scan window.",
             "refs": []
@@ -13628,7 +13628,7 @@
             "sub": "S01",
             "subName": "Sensitive Info Disclosure Prevention & Redaction (LLM02:2026)",
             "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
+            "tag": "code",
             "rule": "Instrument AI-aware audit logging into SIEM, continuous DLP and AI-SPM monitoring hooks, and establish a pre-build documented domain inventory with an enforced join policy preventing individually permitted sources from combining into prohibited conclusions.",
             "test": "Pre-build domain-join policy check rejects queries/RAG pipelines joining restricted domain combinations, and integration tests verify AI-aware audit logs and DLP/AI-SPM alerts stream to SIEM.",
             "refs": []
@@ -15804,7 +15804,7 @@
             "sub": "S03",
             "subName": "Rogue Agents (ASI10)",
             "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
+            "tag": "ci",
             "rule": "Establish Recovery and Reintegration gates defining trusted baselines for restoring quarantined or remediated agents and enforcing fresh cryptographic attestation, dependency verification, and explicit human approval prior to reintegrating any agent into production networks.",
             "test": "Reintegration negative gate tests attempt to promote a quarantined agent back into production lacking fresh attestation, verified dependencies, or explicit human approval, asserting production admission remains blocked.",
             "refs": []
@@ -16348,7 +16348,7 @@
             "sub": "S01",
             "subName": "Agentic Supply Chain Vulnerabilities (ASI04)",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
+            "tag": "code",
             "rule": "Adopt a Zero-Trust security model in pre-build application design, architecting systems with security fault tolerance that explicitly assumes potential failure or exploitation of LLM or agentic function components.",
             "test": "Pre-build architecture fault-injection tests simulate compromised or malfunctioning LLM/agentic outputs across trust boundaries, asserting downstream security invariants hold under zero-trust fault tolerance.",
             "refs": []
@@ -16748,7 +16748,7 @@
             "sub": "S01",
             "subName": "Cascading Failures & Circuit Breakers (ASI08)",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
+            "tag": "code",
             "rule": "Adopt a Zero-Trust model in pre-build application design, architecting fault-tolerant workflows that explicitly assume availability failures of LLMs, agentic function components, and external data sources.",
             "test": "Fault-injection resilience tests simulate sudden outages and timeouts of LLM endpoints, agent tools, and external dependencies, asserting graceful bounded failure without cascading crashes or security bypasses.",
             "refs": []
@@ -17612,7 +17612,7 @@
             "sub": "S02",
             "subName": "MCP Server & Third-Party Tool Pinning",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "ci",
+            "tag": "code",
             "rule": "Pin, cryptographically sign, and verify every MCP server and third-party tool package, audit tool descriptions for hidden instructions, and monitor tool composition as a software supply-chain surface (covered by LLM04:2026 Supply Chain for third-party tool packages and ASI04 Agentic Supply Chain Vulnerabilities for MCP servers and tool registries; see Scenario #9), recognizing pinning does not stop a payload shipped inside the pinned version or tool-description poisoning leaving the version unchanged.",
             "test": "Pre-build and CI supply-chain tests reject unpinned/unsigned MCP servers and tool packages, scan tool descriptions for hidden directives, and fail runtime loading if tool descriptions mutate without re-audit even under an identical pinned version.",
             "refs": []
@@ -17980,7 +17980,7 @@
             "sub": "S01",
             "subName": "Model Lifecycle, Validation & RLHF Fine-Tuning",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "ci",
+            "tag": "infra",
             "rule": "Establish a centralized model registry before deployment/integration coding starts maintaining a complete inventory of all deployed model artifacts and their verified origins.",
             "test": "CI/CD and deployment admission gate checks active deployed model references against the model registry, failing if any model artifact is unregistered or missing origin metadata.",
             "refs": []
@@ -18012,7 +18012,7 @@
             "sub": "S01",
             "subName": "Model Lifecycle, Validation & RLHF Fine-Tuning",
             "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "ci",
+            "tag": "code",
             "rule": "Validate cryptographic signatures on all model artifacts both at deployment admission and immediately on runtime load, failing closed on any verification error.",
             "test": "Negative admission and runtime-load tests introduce a single-byte weight/config tampering and an unsigned adapter, asserting both deployment admission and runtime model loading reject the invalid artifacts.",
             "refs": []
@@ -18140,7 +18140,7 @@
             "sub": "S01",
             "subName": "Model Lifecycle, Validation & RLHF Fine-Tuning",
             "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "ci",
+            "tag": "code",
             "rule": "Instrument RLHF training stages with automated detection of reward hacking and reward-model over-optimization (such as KL-divergence bounds, held-out safety/alignment probes, and exploit-pattern checks) with automated halt/alert triggers.",
             "test": "RLHF regression tests inject synthetic reward-hacking behavior (excessive KL drift or reward/alignment divergence), asserting automated detectors trigger alerts and halt the training stage.",
             "refs": []
@@ -18268,7 +18268,7 @@
             "sub": "S01",
             "subName": "Alignment, DP-SGD / MIA Privacy, Extraction & Drift",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "ci",
+            "tag": "code",
             "rule": "Harden models against adversarial inputs using defensive controls (such as adversarial training, input canonicalization/sanitization, or robust guardrail layers).",
             "test": "Negative robustness test: Replay curated adversarial perturbation and evasion corpora at maximum perturbation budgets against the hardened model and assert attack success rate stays strictly below the release-blocking ceiling compared to an unhardened baseline.",
             "refs": []
@@ -18428,7 +18428,7 @@
             "sub": "S01",
             "subName": "Alignment, DP-SGD / MIA Privacy, Extraction & Drift",
             "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "ci",
+            "tag": "code",
             "rule": "Apply model watermarking or behavioral fingerprinting techniques to released models so unauthorized copies or extracted surrogates can be forensically identified.",
             "test": "Pre-release artifact check: Execute watermark/fingerprint verification probes against the candidate model artifact and a simulated distilled surrogate, asserting deterministic watermark detection confidence meets the provenance threshold.",
             "refs": []
@@ -18540,7 +18540,7 @@
             "sub": "S01",
             "subName": "Alignment, DP-SGD / MIA Privacy, Extraction & Drift",
             "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "ci",
+            "tag": "code",
             "rule": "Audit synthetic datasets against automated extractors before release, deploy model-distillation defenses (probing detection, rate limits, and watermarking), and enforce privacy/query budgets on aggregate analytics.",
             "test": "Pre-release synthetic-data audit runs extractor reconstruction probes failing above privacy thresholds, and analytics/API tests verify rate limits, probing alerts, watermarks, and aggregate budget ceilings.",
             "refs": []
@@ -18556,7 +18556,7 @@
             "sub": "S01",
             "subName": "Alignment, DP-SGD / MIA Privacy, Extraction & Drift",
             "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "ci",
+            "tag": "code",
             "rule": "Deploy statistical and AI-based anomaly detection across training, embedding, and inference pipelines—and instrument training-loss, output, and behavior threshold monitoring—to catch subtle poisoning effects over time.",
             "test": "Pipeline simulation tests inject subtle poisoned samples and synthetic loss/embedding/output drift past defined thresholds, asserting statistical anomaly detectors and drift monitors trigger alerts.",
             "refs": []
