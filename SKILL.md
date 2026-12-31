@@ -72,5 +72,7 @@ When finished, make sure the user's task is complete and the project's existing 
 
 ## Phase 7 - Report and clean up
 1. Report the DONE / ALREADY_MET / NOT_APPLICABLE counts, every manual rule from `MANUAL_RULES.md` (the user must act on these), and the skipped rules.
-2. Ask: "Delete the security run files in .security/ (BATCH_STATUS.md, BATCH_1..N.md, MANUAL_RULES.md, selection.json, manifest.json)? profile.json is kept. Keep MANUAL_RULES.md?"
-3. Yes: `ENGINE clean` (add `--keep-manual` if asked). No: leave them. Never commit them.
+2. Run `ENGINE clean --keep-manual` immediately to remove `BATCH_STATUS.md`, `BATCH_1..N.md`, `selection.json`, and `manifest.json` (`profile.json` and `MANUAL_RULES.md` are kept).
+3. Ask: "Keep `.security/MANUAL_RULES.md`?"
+   - Yes: leave it (never commit it).
+   - No: run `ENGINE clean` to delete `MANUAL_RULES.md` as well.

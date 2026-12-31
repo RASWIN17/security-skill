@@ -33,7 +33,7 @@ node .agents/skills/security-skill/scripts/engine.mjs init
 2. **Select:** Walk `categories.md` with a threat sketch and companion checks to build `.security/selection.json`.
 3. **Batches:** Run the deterministic engine to filter by tier and CI/IaC profile and write `.security/BATCH_1..N.md`.
 4. **Evidence:** Implement one batch at a time, record `DONE`, `ALREADY_MET`, or `NOT_APPLICABLE` with file/search proofs, and validate via `engine.mjs record`.
-5. **Cleanup:** Report outcomes and manual rules, ask permission, and remove run files via `engine.mjs clean` while keeping `.security/profile.json`.
+5. **Cleanup:** Report outcomes and manual rules, automatically remove run files via `engine.mjs clean --keep-manual` (keeping `.security/profile.json`), and ask only whether to keep `.security/MANUAL_RULES.md`.
 
 ## Files it creates
 
