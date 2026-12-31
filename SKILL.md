@@ -61,6 +61,7 @@ Repeat until BATCH_STATUS.md says "All batches recorded":
 1. Read `.security/BATCH_STATUS.md` and note the current batch k.
 2. Read only `.security/BATCH_k.md`.
 3. Implement the user's task together with every rule in this batch that applies to it. Use each Test line as the acceptance criterion.
+   - Provider matching: when a rule lists multiple third-party providers or datastores (e.g., `Stripe`/`Razorpay`, `Supabase`/`Firebase`/`Convex`, `Postgres`/`MongoDB`), apply its universal security invariant using only the branch matching the provider(s) actually used in this repository (`threatSketch.thirdParties` and imports/configs) and ignore clauses for unused providers. If the repository uses a provider not named in the rule, enforce the same underlying invariant using that provider's official equivalent; never mark a rule `NOT_APPLICABLE` merely because the repo's provider is not listed as an example (use `NOT_APPLICABLE` only when the feature itself or the rule's explicit scope does not exist in this repo, e.g., a PostgreSQL-views-only rule in a Firestore-only repo).
 4. For every rule in BATCH_k.md, set Status, Evidence, and Note following the instructions at the top of that file.
    - DONE: file:line of the code you wrote.
    - ALREADY_MET: file:line of the existing code that already satisfies it.
