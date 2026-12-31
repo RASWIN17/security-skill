@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
     "sourceFile": "SECURITY_RULES.txt",
-    "sourceSha256": "5b1d8aeeb7c4f5db8e9570400d67dbf12e3dba39cb10c9b31f3dbcb72ebeb852",
+    "sourceSha256": "65dd707b34258c544cb37a219009454b90ab35228e02ff74b286739e278ea939",
     "stats": {
         "totalRules": 1048,
         "pillars": 5,
@@ -5167,8 +5167,8 @@
             "subName": "Fail-Closed Error Handling & Safe Error Responses",
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
-            "rule": "Register a global \"last resort\" exception handler capable of catching all unhandled synchronous and asynchronous exceptions so full error details are safely written to internal logs and a single unhandled error cannot crash the application process or cause loss of availability.",
-            "test": "Negative fault tests raise uncaught exceptions in request handlers and background tasks, asserting internal logs retain full diagnostics, consumers get generic 500s, and the application process stays healthy.",
+            "rule": "Separate request/task-scoped error boundaries from process-level fatal handlers: catch unhandled errors inside HTTP middleware or job wrappers to log full internal diagnostics and return a generic 500 without taking down unrelated requests, while registering process-level \"last resort\" hooks (e.g., uncaughtException/unhandledRejection) solely to flush diagnostic logs, stop accepting new work, and exit non-zero for clean supervisor/orchestrator restart—never swallowing process-level crashes to keep a potentially corrupted process running.",
+            "test": "Negative fault tests trigger (1) an unhandled exception inside a request/job handler, asserting internal logs retain full diagnostics, consumers receive a generic 500, and subsequent requests succeed; and (2) a process-level fatal uncaught exception in an isolated child process, asserting diagnostics are flushed and the process exits non-zero rather than continuing in a corrupted state.",
             "refs": []
         },
         {
@@ -5198,9 +5198,9 @@
             "sub": "S01",
             "subName": "Fail-Closed Error Handling & Safe Error Responses",
             "tier": "L2_PRODUCTION_SAAS",
-            "tag": "code",
-            "rule": "Aggregate repeated identical errors occurring above a defined rate into statistical summaries (occurrence count and time window appended to the original error message) where appropriate so automated log monitoring is not flooded (see `A09:2025 Security Logging & Alerting Failures` / `A09_2025-Security_Logging_and_Alerting_Failures.md`).",
-            "test": "High-frequency error-flood tests emit identical exceptions past the aggregation rate threshold, asserting logs preserve the original message format with appended count and timeframe statistics without overwhelming log ingestion.",
+            "tag": "infra",
+            "rule": "Configure rate-based deduplication, sampling, or statistical aggregation of repeated identical errors (preserving error signature, occurrence count, and time window) in the external log collector, SIEM, or observability pipeline (e.g., OpenTelemetry Collector, Vector, Fluent Bit, Sentry/Datadog grouping) rather than unbounded in-memory application buffers, ensuring error floods cannot overwhelm log ingestion or blind security monitoring (OWASP A09:2025).",
+            "test": "Log-pipeline and fault-flood tests emit high-frequency identical structured errors past the configured rate threshold and assert the collector/SIEM aggregates or groups repeated occurrences with count and time-window metadata without dropping distinct security events or exhausting application memory.",
             "refs": []
         },
         {
@@ -11269,8 +11269,8 @@
             "subName": "Approved Algorithms, Hashing & CSPRNG Randomness",
             "tier": "L1_MVP",
             "tag": "code",
-            "rule": "Generate all unguessable random numbers and strings using a cryptographically secure pseudo-random number generator (CSPRNG) with at least 128 bits of entropy, recognizing that standard UUIDs do not satisfy this requirement.",
-            "test": "Run SAST rules rejecting non-CSPRNG APIs and UUIDs for security-sensitive tokens, plus unit tests verifying generated secrets have >=128 bits of CSPRNG entropy.",
+            "rule": "Generate all security-sensitive unguessable values (session IDs, authentication/reset/CSRF tokens, API keys, cryptographic nonces) using a cryptographically secure pseudo-random number generator (CSPRNG) with at least 128 bits of entropy (e.g., >=16 bytes from crypto.randomBytes); do not use standard UUIDs for security secrets (UUIDv4 provides only 122 random bits, and UUIDv1/v6/v7 contain predictable timestamps), though CSPRNG-backed UUIDs remain acceptable for non-secret unique identifiers (correlation IDs, DB keys, receipt IDs) protected by authorization checks.",
+            "test": "Run SAST rules rejecting non-CSPRNG APIs (e.g., Math.random) and UUIDs for security-sensitive tokens/secrets (while permitting UUIDs for non-secret entity/correlation IDs), plus unit tests verifying generated security tokens contain >=128 bits of CSPRNG entropy.",
             "refs": []
         },
         {
