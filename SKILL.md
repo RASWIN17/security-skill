@@ -25,14 +25,14 @@ Output exactly one line: `Security gate: YES - <reason>` or `Security gate: NO -
 - YES: continue to Phase 1.
 
 ## Phase 1 - Profile and run state
-1. If `.security/manifest.json` exists, read the top of `.security/BATCH_STATUS.md`. If it is the same task and unfinished, resume at Phase 6 with the current batch. Otherwise ask the user: "A previous security run exists (<task>, <x>/<N> batches recorded). Resume it or discard it?" Discard means using `ENGINE run --discard` in Phase 5.
+1. If `.security/manifest.json` exists, read the top of `.security/BATCH_STATUS.md`. If it is the same task and unfinished, resume at Phase 6. Otherwise ask the user: "A previous security run exists (<task>, <x>/<N> batches recorded). Resume it or discard it?" Discard means using `ENGINE run --discard` in Phase 5.
 2. If `.security/profile.json` is missing, ask the user exactly this and WAIT for the answer:
    "Which security tier fits this repository? (asked once, saved to .security/profile.json)
    L1 - MVP / prototype: no real users' money or sensitive data yet.
    L2 - Production SaaS: real users, real data, or payments (includes L1).
    L3 - Enterprise / regulated: SOC 2, PCI DSS, HIPAA or similar customers (includes L1+L2)."
    Then write `{"schemaVersion":1,"tier":"<L1|L2|L3>","confirmedBy":"user","confirmedAt":"<YYYY-MM-DD>"}`. Never guess the tier. Change it only if the user asks.
-3. Find CI files (`.github/workflows/*`, `.gitlab-ci.yml`, `Jenkinsfile`, `azure-pipelines.yml`, `.circleci/config.yml`, `bitbucket-pipelines.yml`, ...) and IaC/platform files (`*.tf`, `Pulumi.yaml`, `cdk.json`, `*.bicep`, Helm/Kustomize, `Dockerfile`, compose files, `serverless.yml`, `vercel.json`, `netlify.toml`, `fly.toml`, `wrangler.toml`, `firebase.json`, ...). For each of `ci` and `iac`: `repoHas` = files found (list them as `evidence`); `taskTouches` = this task will create or modify such files.
+3. Find CI files (`.github/workflows/*`, `.gitlab-ci.yml`, `Jenkinsfile`, `azure-pipelines.yml`, `.circleci/config.yml`, `bitbucket-pipelines.yml`, ...) and IaC/platform files (`*.tf`, `Pulumi.yaml`, `cdk.json`, `*.bicep`, Helm/Kustomize, `Dockerfile`/`Dockerfile.*`/`*.dockerfile`/`Containerfile`, compose files, `serverless.yml`, `vercel.json`, `netlify.toml`, `fly.toml`, `wrangler.toml`, `firebase.json`, ...). For each of `ci` and `iac`: `repoHas` = files found (list them as `evidence`); `taskTouches` = this task will create or modify such files.
 
 ## Phase 2 - Understand the change
 Read the code the task will touch. Write a threat sketch: `assets`, `entryPoints`, `actors`, `data`, `thirdParties`.
@@ -57,17 +57,19 @@ d. Show the user a compact table of selected subcategories (id, name, reason), t
 2. Run `ENGINE run` (or `--discard` / `--append` as decided). Fix errors until it exits 0.
 
 ## Phase 6 - Execute, one batch at a time
-Repeat until BATCH_STATUS.md says "All batches recorded":
-1. Read `.security/BATCH_STATUS.md` and note the current batch k.
-2. Read only `.security/BATCH_k.md`.
-3. Implement the user's task together with every rule in this batch that applies to it. Use each Test line as the acceptance criterion.
-   - Provider matching: when a rule lists multiple third-party providers or datastores (e.g., `Stripe`/`Razorpay`, `Supabase`/`Firebase`/`Convex`, `Postgres`/`MongoDB`), apply its universal security invariant using only the branch matching the provider(s) actually used in this repository (`threatSketch.thirdParties` and imports/configs) and ignore clauses for unused providers. If the repository uses a provider not named in the rule, enforce the same underlying invariant using that provider's official equivalent; never mark a rule `NOT_APPLICABLE` merely because the repo's provider is not listed as an example (use `NOT_APPLICABLE` only when the feature itself or the rule's explicit scope does not exist in this repo, e.g., a PostgreSQL-views-only rule in a Firestore-only repo).
-4. For every rule in BATCH_k.md, set Status, Evidence, and Note following the instructions at the top of that file.
-   - DONE: file:line of the code you wrote.
-   - ALREADY_MET: file:line of the existing code that already satisfies it.
-   - NOT_APPLICABLE: concrete proof (file:line or a `search:` with its exact match count) plus a Note containing "Applies if ...".
-5. Run `ENGINE record k`. Fix errors until it exits 0.
-Scope growth: if the work reaches a security area you did not select, add it to `selection.json` (keep every previous selection, update `rejected`), run `ENGINE run --append`, and continue.
+Read `.security/BATCH_STATUS.md` first:
+- If it says `"No automatable rules (0 batches)"`, skip the batch loop (no `BATCH_k.md` files or `ENGINE record` calls): implement the user's task normally, watch for scope growth below, verify the build/test commands pass, and continue to Phase 7.
+- Otherwise, repeat until `BATCH_STATUS.md` says `"All batches recorded"`:
+  1. Read `.security/BATCH_STATUS.md` and note the current batch k.
+  2. Read only `.security/BATCH_k.md`.
+  3. Implement the user's task together with every rule in this batch that applies to it. Use each Test line as the acceptance criterion.
+     - Provider matching: when a rule lists multiple third-party providers or datastores (e.g., `Stripe`/`Razorpay`, `Supabase`/`Firebase`/`Convex`, `Postgres`/`MongoDB`), apply its universal security invariant using only the branch matching the provider(s) actually used in this repository (`threatSketch.thirdParties` and imports/configs) and ignore clauses for unused providers. If the repository uses a provider not named in the rule, enforce the same underlying invariant using that provider's official equivalent; never mark a rule `NOT_APPLICABLE` merely because the repo's provider is not listed as an example (use `NOT_APPLICABLE` only when the feature itself or the rule's explicit scope does not exist in this repo, e.g., a PostgreSQL-views-only rule in a Firestore-only repo).
+  4. For every rule in BATCH_k.md, set Status, Evidence, and Note following the instructions at the top of that file.
+     - DONE: file:line of the code you wrote.
+     - ALREADY_MET: file:line of the existing code that already satisfies it.
+     - NOT_APPLICABLE: concrete proof (file:line or a `search:` with its exact match count) plus a Note containing "Applies if ...".
+  5. Run `ENGINE record k`. Fix errors until it exits 0.
+Scope growth: if the work reaches a security area you did not select (including during a 0-batch run), add it to `selection.json` (keep every previous selection, update `rejected`), run `ENGINE run --append`, and continue the batch loop for any newly created batches.
 When finished, make sure the user's task is complete and the project's existing build and test commands pass.
 
 ## Phase 7 - Report and clean up

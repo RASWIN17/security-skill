@@ -115,7 +115,11 @@ const IAC_NAME_PATTERNS = [
   new RegExp("^Chart\\.yaml$", SCAN_RE_FLAGS),
   new RegExp("^kustomization\\.ya?ml$", SCAN_RE_FLAGS),
   new RegExp("^Dockerfile$", SCAN_RE_FLAGS),
-  new RegExp("^.+\\.dockerfile$", SCAN_RE_FLAGS),
+  new RegExp("^Dockerfile\\..+(?<!\\.(?:dockerignore|containerignore|md|txt))$", SCAN_RE_FLAGS),
+  new RegExp("^.+\\.[Dd]ockerfile$", SCAN_RE_FLAGS),
+  new RegExp("^Containerfile$", SCAN_RE_FLAGS),
+  new RegExp("^Containerfile\\..+(?<!\\.(?:dockerignore|containerignore|md|txt))$", SCAN_RE_FLAGS),
+  new RegExp("^.+\\.[Cc]ontainerfile$", SCAN_RE_FLAGS),
   new RegExp("^docker-compose.*\\.ya?ml$", SCAN_RE_FLAGS),
   new RegExp("^compose\\.ya?ml$", SCAN_RE_FLAGS),
   new RegExp("^serverless\\.ya?ml$", SCAN_RE_FLAGS),
@@ -133,6 +137,9 @@ const IAC_NAME_PATTERNS = [
 const THREAT_SKETCH_KEYS = ["assets", "entryPoints", "actors", "data", "thirdParties"];
 const PROFILE_INVALID_MSG =
   "Ask the user the tier question (SKILL.md Phase 1) and write .security/profile.json";
+const STATUS_NO_BATCHES =
+  "No automatable rules (0 batches) — complete the task in Phase 6 (see MANUAL_RULES.md and Skipped), then go to Phase 7";
+const STATUS_ALL_RECORDED = "All batches recorded — go to Phase 7";
 
 const COMPANIONS_BEGIN = "<!-- companions:begin -->";
 const COMPANIONS_END = "<!-- companions:end -->";
@@ -1482,9 +1489,9 @@ function renderBatchStatusMd(manifest, sel, { maps }) {
 
   let currentBatchText;
   if (totalBatches === 0) {
-    currentBatchText = "NEXT: no automatable rules — see MANUAL_RULES.md and Skipped";
+    currentBatchText = STATUS_NO_BATCHES;
   } else if (currentBatch === null) {
-    currentBatchText = "All batches recorded — go to Phase 7";
+    currentBatchText = STATUS_ALL_RECORDED;
   } else {
     currentBatchText = `BATCH_${currentBatch.n}.md (${currentBatch.rules.length} rules)`;
   }
@@ -1580,11 +1587,11 @@ function printRunSummary(manifest) {
 
   let nextLine;
   if (manifest.batches.length === 0) {
-    nextLine = "NEXT: no automatable rules — see MANUAL_RULES.md and Skipped";
+    nextLine = `NEXT: ${STATUS_NO_BATCHES}`;
   } else {
     const currentBatch = manifest.batches.find((b) => !b.recorded);
     if (!currentBatch) {
-      nextLine = "NEXT: All batches recorded — go to Phase 7";
+      nextLine = `NEXT: ${STATUS_ALL_RECORDED}`;
     } else {
       nextLine = `NEXT: read .security/BATCH_STATUS.md, then .security/BATCH_${currentBatch.n}.md`;
     }
@@ -2943,7 +2950,7 @@ function cmdRecord(args, ctx) {
   const manifest = loaded.manifest;
   const totalBatches = manifest.batches.length;
   if (totalBatches === 0) {
-    fail(1, ["No batches to record (manifest.json has 0 batches)."]);
+    fail(1, [`No batches to record — ${STATUS_NO_BATCHES}.`]);
   }
   if (k < 1 || k > totalBatches) {
     fail(1, [`Invalid batch number ${k}: must be between 1 and ${totalBatches}`]);
@@ -3127,7 +3134,7 @@ function cmdRecord(args, ctx) {
   const nextBatch = manifest.batches.find((b) => !b.recorded);
   const nextStep = nextBatch
     ? `read .security/BATCH_STATUS.md, then .security/BATCH_${nextBatch.n}.md`
-    : "All batches recorded — go to Phase 7";
+    : STATUS_ALL_RECORDED;
 
   process.stdout.write(
     `Recorded BATCH_${k} (DONE ${doneCount} · ALREADY_MET ${alreadyMetCount} · NOT_APPLICABLE ${notApplicableCount}). NEXT: ${nextStep}\n`
