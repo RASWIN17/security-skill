@@ -1364,13 +1364,13 @@ function renderBatchMd({ batchNumber, totalBatches, ruleIds, prevBatchLastSub, m
     `**Profile:** Tier ${manifest.tier} · CI rules ${ciText} · IaC rules ${iacText} · **Rules in this batch:** ${ruleIds.length}`,
     "",
     "## How to complete this batch",
-    "1. Apply every rule below that fits the change. Use each **Test:** as the acceptance criterion.",
+    "1. Apply every rule below that fits the change.",
     "2. For EVERY rule, replace `PENDING` with `DONE`, `ALREADY_MET`, or `NOT_APPLICABLE`, then fill **Evidence** and **Note** (one line each).",
     "3. Evidence items, separated by `; `:",
     "   - `path/to/file.ext:LINE` or `path/to/file.ext:START-END` (project-relative, forward slashes)",
     "   - `search:\"REGEX\" in path/ -> N matches` (case-insensitive; N = number of matching lines)",
     "4. `DONE` / `ALREADY_MET` need at least one file:line. `NOT_APPLICABLE` needs proof and a Note containing `Applies if …`.",
-    `5. Do not edit Rule or Test text. Then run: \`${engineCmd}\``,
+    `5. Do not edit Rule text. Then run: \`${engineCmd}\``,
     "",
     "---",
   ];
@@ -1395,7 +1395,6 @@ function renderBatchMd({ batchNumber, totalBatches, ruleIds, prevBatchLastSub, m
     lines.push("");
     lines.push(`### ${rule.id} · ${TIER_SHORT[rule.tier]} · ${rule.tag}${viaSuffix}`);
     lines.push(`**Rule:** ${collapseNewlines(rule.rule)}`);
-    lines.push(`**Test:** ${collapseNewlines(rule.test)}`);
     lines.push("**Status:** PENDING");
     lines.push("**Evidence:**");
     lines.push("**Note:**");
@@ -1434,7 +1433,6 @@ function renderManualRulesMd(manifest, { maps }) {
 
     lines.push(`### ${rule.id} · ${TIER_SHORT[rule.tier]} · ${rule.tag}${viaSuffix}`);
     lines.push(`**Rule:** ${collapseNewlines(rule.rule)}`);
-    lines.push(`**Test:** ${collapseNewlines(rule.test)}`);
   }
 
   return `${lines.join("\n")}\n`;
@@ -2449,7 +2447,6 @@ function parseBatchMarkdown(text) {
       currentId = hMatch[1];
       currentBlock = {
         rule: undefined,
-        test: undefined,
         status: undefined,
         evidence: undefined,
         note: undefined,
@@ -2470,12 +2467,6 @@ function parseBatchMarkdown(text) {
         currentBlock.duplicateFields.push("**Rule:**");
       } else {
         currentBlock.rule = line.slice("**Rule:**".length).trim();
-      }
-    } else if (line.startsWith("**Test:**")) {
-      if (currentBlock.test !== undefined) {
-        currentBlock.duplicateFields.push("**Test:**");
-      } else {
-        currentBlock.test = line.slice("**Test:**".length).trim();
       }
     } else if (line.startsWith("**Status:**")) {
       if (currentBlock.status !== undefined) {
@@ -2965,7 +2956,6 @@ function cmdRecord(args, ctx) {
 
     const canonicalRule = ctx.maps.ruleById.get(ruleId);
     const expectedRule = collapseNewlines(canonicalRule.rule);
-    const expectedTest = collapseNewlines(canonicalRule.test);
     const rulesChangedHint =
       typeof manifest.rulesSha256 === "string" && manifest.rulesSha256 !== ctx.rulesSha256
         ? " (SECURITY_RULES_JSON.json changed since run started; use `run --discard` if rules were intentionally upgraded)"
@@ -2976,13 +2966,6 @@ function cmdRecord(args, ctx) {
     } else if (block.rule !== expectedRule) {
       errors.push(
         `${ruleId}: **Rule:** line does not match SECURITY_RULES_JSON.json (do not edit Rule text)${rulesChangedHint}`
-      );
-    }
-    if (block.test === undefined) {
-      errors.push(`${ruleId}: missing **Test:** line`);
-    } else if (block.test !== expectedTest) {
-      errors.push(
-        `${ruleId}: **Test:** line does not match SECURITY_RULES_JSON.json (do not edit Test text)${rulesChangedHint}`
       );
     }
 
