@@ -26,7 +26,7 @@ Output exactly one line: `Security gate: YES - <reason>` or `Security gate: NO -
 - YES: continue to Phase 1.
 
 ## Phase 1 - Profile and run state
-1. If `.security/manifest.json` exists, read the top of `.security/BATCH_STATUS.md`. If it is the same task and unfinished, resume at Phase 6 (following the "If resuming an interrupted run" steps). Otherwise ask the user: "A previous security run exists (<task>, <x>/<N> batches recorded). Resume it or discard it?" Resume means jumping to Phase 6 (following the "If resuming an interrupted run" steps); discard means using `ENGINE run --discard` in Phase 5.
+1. If `.security/manifest.json` exists, read the top of `.security/BATCH_STATUS.md`. If it is the same task and unfinished, resume at Phase 6 (following the "If resuming an interrupted run" steps). Otherwise ask the user: "A previous security run exists (<task>, <x>/<N> batches recorded). Resume it or discard it? (Discard only resets `.security/` tracking; code changes stay on disk.)" Resume means jumping to Phase 6 (following the "If resuming an interrupted run" steps); discard means using `ENGINE run --discard` in Phase 5 (never revert code changes automatically).
 2. If `.security/profile.json` is missing, ask the user exactly this and WAIT for the answer:
    "Which security tier fits this repository? (asked once, saved to .security/profile.json)
    L1 - MVP / prototype: no real users' money or sensitive data yet.
