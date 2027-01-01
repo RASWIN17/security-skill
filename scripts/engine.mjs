@@ -3452,7 +3452,7 @@ function cmdIndex(args, { data, maps }) {
     }
     const txtPath = path.join(SKILL_DIR, RULES_TXT_FILE);
     if (fs.existsSync(txtPath)) {
-      const txtSha = sha256(fs.readFileSync(txtPath));
+      const txtSha = sha256(fs.readFileSync(txtPath, "utf8").replace(/\r\n/g, "\n"));
       if (txtSha !== data.sourceSha256) {
         strictErrors.push(
           `Stale ${RULES_FILE}: ${RULES_TXT_FILE} SHA-256 (${txtSha}) !== sourceSha256 (${data.sourceSha256})`

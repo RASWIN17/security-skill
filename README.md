@@ -54,7 +54,12 @@ Nothing is committed automatically by the agent.
 To update the rule set:
 
 1. Edit `SECURITY_RULES.txt`.
-2. Regenerate `SECURITY_RULES_JSON.json`.
+2. Regenerate `SECURITY_RULES_JSON.json`:
+
+```bash
+node scripts/build-rules.mjs
+```
+
 3. Validate and refresh `categories.md`:
 
 ```bash

@@ -1,7 +1,7 @@
 {
     "schemaVersion": 1,
     "sourceFile": "SECURITY_RULES.txt",
-    "sourceSha256": "81cf2da217f26cbd8324d67f6a0acebdd6ea726124537a154ef752247900a892",
+    "sourceSha256": "6c1a5d625e562f0779aaa8ab6daa195bb31fcde4eea2bd11f3732ed27b7a1096",
     "stats": {
         "totalRules": 1048,
         "pillars": 5,
