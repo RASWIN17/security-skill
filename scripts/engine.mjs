@@ -67,8 +67,11 @@ const REAL_SKILL_REL = toPosix(path.relative(REAL_PROJECT_ROOT, REAL_SKILL_DIR))
 
 const SCAN_MAX_DEPTH = 8;
 const SCAN_MAX_ENTRIES = 50000;
+const SEARCH_MAX_DEPTH = 16;
+const SEARCH_MAX_ENTRIES = 20000;
 const SEARCH_MAX_FILE_BYTES = 1024 * 1024;
 const VALID_OUTCOME_STATUSES = new Set(["DONE", "ALREADY_MET", "NOT_APPLICABLE"]);
+const APPLIES_IF_RE = /\bapplies if(?:\s+|:\s*).*[\p{L}\p{N}]/iu;
 const SCAN_RE_FLAGS = IS_WIN ? "i" : "";
 const SCAN_SKIP_DIRS = new Set([
   ".git",
@@ -2424,6 +2427,42 @@ function splitFileLines(text) {
   return lines;
 }
 
+function hasExactBacktickRun(str, len) {
+  let i = 0;
+  while (i < str.length) {
+    if (str[i] === "`") {
+      let j = i;
+      while (j < str.length && str[j] === "`") j += 1;
+      if (j - i === len) return true;
+      i = j;
+    } else {
+      i += 1;
+    }
+  }
+  return false;
+}
+
+function unwrapBackticks(str, { allowInnerBackticks = false } = {}) {
+  let lead = 0;
+  while (lead < str.length && str[lead] === "`") lead += 1;
+  if (lead === 0) return str;
+
+  let trail = 0;
+  while (trail < str.length && str[str.length - 1 - trail] === "`") trail += 1;
+  if (lead !== trail || lead * 2 >= str.length) return str;
+
+  let inner = str.slice(lead, str.length - trail);
+  if (!allowInnerBackticks) {
+    if (lead === 1 ? inner.includes("`") : hasExactBacktickRun(inner, lead)) {
+      return str;
+    }
+  }
+  if (inner.length >= 2 && inner.startsWith(" ") && inner.endsWith(" ") && /[^ ]/.test(inner)) {
+    inner = inner.slice(1, -1);
+  }
+  return inner;
+}
+
 function parseBatchMarkdown(text) {
   const normalized = stripBom(text).replace(/\r\n/g, "\n").replace(/\r/g, "\n");
   const lines = normalized.split("\n");
@@ -2451,6 +2490,8 @@ function parseBatchMarkdown(text) {
       finishBlock();
       currentId = hMatch[1];
       currentBlock = {
+        rule: undefined,
+        test: undefined,
         status: undefined,
         evidence: undefined,
         note: undefined,
@@ -2466,11 +2507,25 @@ function parseBatchMarkdown(text) {
       continue;
     }
 
-    if (line.startsWith("**Status:**")) {
+    if (line.startsWith("**Rule:**")) {
+      if (currentBlock.rule !== undefined) {
+        currentBlock.duplicateFields.push("**Rule:**");
+      } else {
+        currentBlock.rule = line.slice("**Rule:**".length).trim();
+      }
+    } else if (line.startsWith("**Test:**")) {
+      if (currentBlock.test !== undefined) {
+        currentBlock.duplicateFields.push("**Test:**");
+      } else {
+        currentBlock.test = line.slice("**Test:**".length).trim();
+      }
+    } else if (line.startsWith("**Status:**")) {
       if (currentBlock.status !== undefined) {
         currentBlock.duplicateFields.push("**Status:**");
       } else {
-        currentBlock.status = line.slice("**Status:**".length).trim();
+        currentBlock.status = unwrapBackticks(line.slice("**Status:**".length).trim(), {
+          allowInnerBackticks: false,
+        });
       }
     } else if (line.startsWith("**Evidence:**")) {
       if (currentBlock.evidence !== undefined) {
@@ -2492,21 +2547,29 @@ function parseBatchMarkdown(text) {
 }
 
 function splitEvidenceItems(rawEvidence) {
+  const input = unwrapBackticks(rawEvidence, { allowInnerBackticks: false });
   const items = [];
   let i = 0;
-  const n = rawEvidence.length;
+  const n = input.length;
 
   while (i <= n) {
     const start = i;
-    if (rawEvidence.startsWith('search:"', i)) {
-      let j = i + 8;
+    let bt = 0;
+    while (i + bt < n && input[i + bt] === "`") bt += 1;
+    let searchPos = i + bt;
+    if (bt >= 1 && searchPos < n && input[searchPos] === " ") {
+      searchPos += 1;
+    }
+
+    if (input.startsWith('search:"', searchPos)) {
+      let j = searchPos + 8;
       let closed = false;
       while (j < n) {
-        if (rawEvidence[j] === "\\" && j + 1 < n) {
+        if (input[j] === "\\" && j + 1 < n) {
           j += 2;
           continue;
         }
-        if (rawEvidence[j] === '"') {
+        if (input[j] === '"') {
           closed = true;
           j += 1;
           break;
@@ -2514,23 +2577,23 @@ function splitEvidenceItems(rawEvidence) {
         j += 1;
       }
       if (!closed) {
-        items.push(rawEvidence.slice(start));
+        items.push(input.slice(start));
         break;
       }
-      const sepIdx = rawEvidence.indexOf("; ", j);
+      const sepIdx = input.indexOf("; ", j);
       if (sepIdx === -1) {
-        items.push(rawEvidence.slice(start));
+        items.push(input.slice(start));
         break;
       }
-      items.push(rawEvidence.slice(start, sepIdx));
+      items.push(input.slice(start, sepIdx));
       i = sepIdx + 2;
     } else {
-      const sepIdx = rawEvidence.indexOf("; ", i);
+      const sepIdx = input.indexOf("; ", i);
       if (sepIdx === -1) {
-        items.push(rawEvidence.slice(start));
+        items.push(input.slice(start));
         break;
       }
-      items.push(rawEvidence.slice(start, sepIdx));
+      items.push(input.slice(start, sepIdx));
       i = sepIdx + 2;
     }
   }
@@ -2538,9 +2601,17 @@ function splitEvidenceItems(rawEvidence) {
   return items;
 }
 
-function parseEvidenceItem(itemStr) {
-  if (itemStr.length === 0) {
+function parseEvidenceItem(rawItemStr) {
+  if (rawItemStr.length === 0) {
     return { ok: false, error: 'empty evidence item (check "; " separators)' };
+  }
+
+  let itemStr = rawItemStr;
+  const candAllow = unwrapBackticks(itemStr, { allowInnerBackticks: true });
+  if (candAllow !== itemStr && candAllow.startsWith('search:"')) {
+    itemStr = candAllow;
+  } else {
+    itemStr = unwrapBackticks(itemStr, { allowInnerBackticks: false });
   }
 
   if (itemStr.startsWith('search:"')) {
@@ -2560,27 +2631,34 @@ function parseEvidenceItem(itemStr) {
     if (!closed) {
       return {
         ok: false,
-        error: `malformed search evidence (unclosed quote): ${itemStr}`,
+        error: `malformed search evidence (unclosed quote): ${rawItemStr}`,
       };
     }
     const regexStr = itemStr.slice(8, j);
     const tail = itemStr.slice(j + 1);
-    const tailMatch = /^ in (.+) -> (\d+) matches$/.exec(tail);
+    const tailMatch = /^ in (.+) -> (\d+) match(?:es)?$/.exec(tail);
     if (!tailMatch) {
       return {
         ok: false,
-        error: `malformed search evidence (expected 'search:"REGEX" in path -> N matches'): ${itemStr}`,
+        error: `malformed search evidence (expected 'search:"REGEX" in path -> N matches'): ${rawItemStr}`,
+      };
+    }
+    const rawPath = unwrapBackticks(tailMatch[1], { allowInnerBackticks: false });
+    if (rawPath.includes("`")) {
+      return {
+        ok: false,
+        error: `malformed search evidence (expected 'search:"REGEX" in path -> N matches'): ${rawItemStr}`,
       };
     }
     const claimed = Number(tailMatch[2]);
     if (!Number.isSafeInteger(claimed) || claimed < 0) {
-      return { ok: false, error: `invalid match count in search evidence: ${itemStr}` };
+      return { ok: false, error: `invalid match count in search evidence: ${rawItemStr}` };
     }
     return {
       ok: true,
       kind: "SEARCH",
       regexStr,
-      rawPath: tailMatch[1],
+      rawPath,
       claimed,
     };
   }
@@ -2588,7 +2666,7 @@ function parseEvidenceItem(itemStr) {
   if (itemStr.startsWith("search:")) {
     return {
       ok: false,
-      error: `malformed search evidence (expected 'search:"REGEX" in path -> N matches'): ${itemStr}`,
+      error: `malformed search evidence (expected 'search:"REGEX" in path -> N matches'): ${rawItemStr}`,
     };
   }
 
@@ -2596,20 +2674,22 @@ function parseEvidenceItem(itemStr) {
   if (!fileMatch) {
     return {
       ok: false,
-      error: `invalid evidence item (expected 'path/to/file:LINE[-END]' or 'search:"REGEX" in path -> N matches'): ${itemStr}`,
+      error: `invalid evidence item (expected 'path/to/file:LINE[-END]' or 'search:"REGEX" in path -> N matches'): ${rawItemStr}`,
     };
   }
 
   const startLine = Number(fileMatch[2]);
   const endLine = fileMatch[3] !== undefined ? Number(fileMatch[3]) : startLine;
   if (!Number.isSafeInteger(startLine) || !Number.isSafeInteger(endLine)) {
-    return { ok: false, error: `invalid line number in file reference: ${itemStr}` };
+    return { ok: false, error: `invalid line number in file reference: ${rawItemStr}` };
   }
+
+  const rawPath = unwrapBackticks(fileMatch[1], { allowInnerBackticks: false });
 
   return {
     ok: true,
     kind: "FILEREF",
-    rawPath: fileMatch[1],
+    rawPath,
     startLine,
     endLine,
   };
@@ -2657,17 +2737,21 @@ function countSearchMatches(absTarget, relRealTarget, regex) {
   try {
     stat = fs.statSync(absTarget);
   } catch {
-    return 0;
+    return { ok: true, count: 0 };
   }
 
   if (stat.isFile()) {
-    return countMatchingLinesInFile(absTarget, regex);
+    return { ok: true, count: countMatchingLinesInFile(absTarget, regex) };
   }
-  if (!stat.isDirectory()) return 0;
+  if (!stat.isDirectory()) return { ok: true, count: 0 };
 
   let total = 0;
+  let visited = 0;
+  let abortResult = null;
 
-  function walk(absDir, relPrefix) {
+  function walk(absDir, relPrefix, depth) {
+    if (abortResult) return;
+
     let entries;
     try {
       entries = fs.readdirSync(absDir, { withFileTypes: true });
@@ -2677,6 +2761,19 @@ function countSearchMatches(absTarget, relRealTarget, regex) {
     entries.sort((a, b) => cmpAsc(a.name, b.name));
 
     for (const entry of entries) {
+      if (abortResult) return;
+
+      visited += 1;
+      if (visited > SEARCH_MAX_ENTRIES) {
+        abortResult = {
+          ok: false,
+          reason: "entries",
+          limit: SEARCH_MAX_ENTRIES,
+          atPath: relPrefix || ".",
+        };
+        return;
+      }
+
       const name = entry.name;
       const relPosix = relPrefix ? `${relPrefix}/${name}` : name;
 
@@ -2684,7 +2781,17 @@ function countSearchMatches(absTarget, relRealTarget, regex) {
 
       if (entry.isDirectory()) {
         if (SCAN_SKIP_DIRS.has(IS_WIN ? name.toLowerCase() : name)) continue;
-        walk(path.join(absDir, name), relPosix);
+        if (depth >= SEARCH_MAX_DEPTH) {
+          abortResult = {
+            ok: false,
+            reason: "depth",
+            limit: SEARCH_MAX_DEPTH,
+            atPath: relPosix,
+          };
+          return;
+        }
+        walk(path.join(absDir, name), relPosix, depth + 1);
+        if (abortResult) return;
       } else if (entry.isFile()) {
         total += countMatchingLinesInFile(path.join(absDir, name), regex);
       } else if (entry.isSymbolicLink()) {
@@ -2696,8 +2803,9 @@ function countSearchMatches(absTarget, relRealTarget, regex) {
     }
   }
 
-  walk(absTarget, relRealTarget === "." ? "" : relRealTarget);
-  return total;
+  walk(absTarget, relRealTarget === "." ? "" : relRealTarget, 0);
+  if (abortResult) return abortResult;
+  return { ok: true, count: total };
 }
 
 function getFileLineCount(absPath, lineCountCache) {
@@ -2784,10 +2892,22 @@ function validateEvidenceField(ruleId, status, evidenceStr, lineCountCache, erro
         continue;
       }
 
-      const actual = countSearchMatches(pathCheck.realPath, pathCheck.relReal, regex);
-      if (actual !== parsedItem.claimed) {
+      const searchResult = countSearchMatches(pathCheck.realPath, pathCheck.relReal, regex);
+      if (!searchResult.ok) {
+        if (searchResult.reason === "depth") {
+          errors.push(
+            `${ruleId}: search in ${pathCheck.relPath} exceeded max directory depth (${searchResult.limit}) at "${searchResult.atPath}" — narrow the search path (e.g., src/ instead of .)`
+          );
+        } else {
+          errors.push(
+            `${ruleId}: search in ${pathCheck.relPath} exceeded max scanned entries (${searchResult.limit}) — narrow the search path (e.g., src/ instead of .)`
+          );
+        }
+        continue;
+      }
+      if (searchResult.count !== parsedItem.claimed) {
         errors.push(
-          `${ruleId}: search "${parsedItem.regexStr}" in ${pathCheck.relPath} found ${actual} matches, claimed ${parsedItem.claimed}`
+          `${ruleId}: search "${parsedItem.regexStr}" in ${pathCheck.relPath} found ${searchResult.count} matches, claimed ${parsedItem.claimed}`
         );
       }
     }
@@ -2885,6 +3005,29 @@ function cmdRecord(args, ctx) {
       errors.push(`${ruleId}: duplicate ${dupField} line`);
     }
 
+    const canonicalRule = ctx.maps.ruleById.get(ruleId);
+    const expectedRule = collapseNewlines(canonicalRule.rule);
+    const expectedTest = collapseNewlines(canonicalRule.test);
+    const rulesChangedHint =
+      typeof manifest.rulesSha256 === "string" && manifest.rulesSha256 !== ctx.rulesSha256
+        ? " (SECURITY_RULES_JSON.json changed since run started; use `run --discard` if rules were intentionally upgraded)"
+        : "";
+
+    if (block.rule === undefined) {
+      errors.push(`${ruleId}: missing **Rule:** line`);
+    } else if (block.rule !== expectedRule) {
+      errors.push(
+        `${ruleId}: **Rule:** line does not match SECURITY_RULES_JSON.json (do not edit Rule text)${rulesChangedHint}`
+      );
+    }
+    if (block.test === undefined) {
+      errors.push(`${ruleId}: missing **Test:** line`);
+    } else if (block.test !== expectedTest) {
+      errors.push(
+        `${ruleId}: **Test:** line does not match SECURITY_RULES_JSON.json (do not edit Test text)${rulesChangedHint}`
+      );
+    }
+
     let missingField = false;
     if (block.status === undefined) {
       errors.push(`${ruleId}: missing **Status:** line`);
@@ -2924,8 +3067,8 @@ function cmdRecord(args, ctx) {
           `${ruleId}: NOT_APPLICABLE Note must be at least 40 characters (got ${note.length})`
         );
       }
-      if (!note.includes("Applies if ")) {
-        errors.push(`${ruleId}: NOT_APPLICABLE Note must contain "Applies if "`);
+      if (!APPLIES_IF_RE.test(note.replace(/[`*_]/g, ""))) {
+        errors.push(`${ruleId}: NOT_APPLICABLE Note must contain "Applies if <condition>"`);
       }
     } else if (note.length < 20) {
       errors.push(`${ruleId}: Note must be at least 20 characters (got ${note.length})`);
