@@ -1,6 +1,6 @@
 # security-skill
 
-Mandatory security gate for coding agents that selects applicable security rules for each code change, drafts deterministic batches (up to 40 rules per batch), and tracks implementation with verified evidence.
+Mandatory security gate for coding agents that selects applicable security rules for each code change, drafts deterministic batches (up to 25 rules per batch), and tracks implementation with verified evidence.
 Works with Antigravity, Claude Code, Codex, Cursor, Copilot, and Gemini CLI.
 
 ## Requirements

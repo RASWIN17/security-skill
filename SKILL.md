@@ -1,6 +1,6 @@
 ---
 name: security-skill
-description: Mandatory security gate for every code change. Classifies the request, selects the exact security categories and subcategories with reasons and evidence, generates batched security rules (max 40 per batch) with a deterministic engine, and drives implementation batch by batch with recorded evidence. Use before writing or modifying any code, config, CI, infrastructure, or dependency - especially auth, payments, APIs, databases, uploads, secrets, webhooks, AI/LLM/agent features.
+description: Mandatory security gate for every code change. Classifies the request, selects the exact security categories and subcategories with reasons and evidence, generates batched security rules (max 25 per batch) with a deterministic engine, and drives implementation batch by batch with recorded evidence. Use before writing or modifying any code, config, CI, infrastructure, or dependency - especially auth, payments, APIs, databases, uploads, secrets, webhooks, AI/LLM/agent features.
 ---
 
 # Security Skill (Engine 1)
@@ -20,12 +20,13 @@ description: Mandatory security gate for every code change. Classifies the reque
 ## Phase 0 - Security gate
 The task is security-relevant if it touches ANY of: authentication, sessions, tokens, roles or permissions; user-supplied input (forms, params, headers, files); rendering dynamic or user data in HTML; database, storage, or file access; secrets, keys, env vars; inbound or outbound HTTP, APIs, webhooks, queues, cron; money, billing, credits; email or SMS; dependencies or lockfiles; CI/CD, IaC, Docker, platform config; logging or telemetry of user data; cryptography; LLM, agent, MCP, or model features.
 It is NOT security-relevant only if it is purely: styling, static copy, docs or comments, or a rename/format with no behavior change outside security-sensitive files.
+If the user asks to "continue" or "resume" and `.security/manifest.json` exists, treat the gate as YES and go to Phase 1.
 Output exactly one line: `Security gate: YES - <reason>` or `Security gate: NO - <reason>`.
 - NO: do the task normally. If the work later reaches any trigger above, return to Phase 0.
 - YES: continue to Phase 1.
 
 ## Phase 1 - Profile and run state
-1. If `.security/manifest.json` exists, read the top of `.security/BATCH_STATUS.md`. If it is the same task and unfinished, resume at Phase 6. Otherwise ask the user: "A previous security run exists (<task>, <x>/<N> batches recorded). Resume it or discard it?" Discard means using `ENGINE run --discard` in Phase 5.
+1. If `.security/manifest.json` exists, read the top of `.security/BATCH_STATUS.md`. If it is the same task and unfinished, resume at Phase 6 (following the "If resuming an interrupted run" steps). Otherwise ask the user: "A previous security run exists (<task>, <x>/<N> batches recorded). Resume it or discard it?" Resume means jumping to Phase 6 (following the "If resuming an interrupted run" steps); discard means using `ENGINE run --discard` in Phase 5.
 2. If `.security/profile.json` is missing, ask the user exactly this and WAIT for the answer:
    "Which security tier fits this repository? (asked once, saved to .security/profile.json)
    L1 - MVP / prototype: no real users' money or sensitive data yet.
@@ -57,6 +58,12 @@ d. Show the user a compact table of selected subcategories (id, name, reason), t
 2. Run `ENGINE run` (or `--discard` / `--append` as decided). Fix errors until it exits 0.
 
 ## Phase 6 - Execute, one batch at a time
+If resuming an interrupted run (skipped Phases 2-5 from Phase 1), do this before writing new code:
+1. Read `.security/selection.json` (to recover `threatSketch` and `thirdParties`) and the full `.security/BATCH_STATUS.md` (not just the top, to see everything already completed in earlier batches).
+2. Run `git status` and `git diff` (if this is a Git repo) to inspect any uncommitted or half-finished code left behind by the previous session.
+3. When opening the current `.security/BATCH_k.md`, never blindly trust rules already marked `DONE`, `ALREADY_MET`, or `NOT_APPLICABLE` — verify that the code at each referenced `file:line` is actually complete and line numbers have not shifted.
+4. Finish any incomplete edits and the remaining `PENDING` rules in `BATCH_k.md`, then run `ENGINE record k` as normal.
+
 Read `.security/BATCH_STATUS.md` first:
 - If it says `"No automatable rules (0 batches)"`, skip the batch loop (no `BATCH_k.md` files or `ENGINE record` calls): implement the user's task normally, watch for scope growth below, verify the build/test commands pass, and continue to Phase 7.
 - Otherwise, repeat until `BATCH_STATUS.md` says `"All batches recorded"`:
@@ -64,13 +71,14 @@ Read `.security/BATCH_STATUS.md` first:
   2. Read only `.security/BATCH_k.md`.
   3. Implement the user's task together with every rule in this batch that applies to it. Use each Test line as the acceptance criterion.
      - Provider matching: when a rule lists multiple third-party providers or datastores (e.g., `Stripe`/`Razorpay`, `Supabase`/`Firebase`/`Convex`, `Postgres`/`MongoDB`), apply its universal security invariant using only the branch matching the provider(s) actually used in this repository (`threatSketch.thirdParties` and imports/configs) and ignore clauses for unused providers. If the repository uses a provider not named in the rule, enforce the same underlying invariant using that provider's official equivalent; never mark a rule `NOT_APPLICABLE` merely because the repo's provider is not listed as an example (use `NOT_APPLICABLE` only when the feature itself or the rule's explicit scope does not exist in this repo, e.g., a PostgreSQL-views-only rule in a Firestore-only repo).
-  4. For every rule in BATCH_k.md, set Status, Evidence, and Note following the instructions at the top of that file.
+  4. If this batch modified code or config and the project has fast check commands, run a quick build/typecheck and targeted tests for the changed files so the repo stays working at every batch checkpoint.
+  5. For every rule in BATCH_k.md, set Status, Evidence, and Note following the instructions at the top of that file.
      - DONE: file:line of the code you wrote.
      - ALREADY_MET: file:line of the existing code that already satisfies it.
      - NOT_APPLICABLE: concrete proof (file:line or a `search:` with its exact match count) plus a Note containing "Applies if ...".
-  5. Run `ENGINE record k`. Fix errors until it exits 0.
+  6. Run `ENGINE record k`. Fix errors until it exits 0.
 Scope growth: if the work reaches a security area you did not select (including during a 0-batch run), add it to `selection.json` (keep every previous selection, update `rejected`), run `ENGINE run --append`, and continue the batch loop for any newly created batches.
-When finished, make sure the user's task is complete and the project's existing build and test commands pass.
+When all batches are finished, make sure the user's task is complete and the project's full existing build and test commands pass.
 
 ## Phase 7 - Report and clean up
 1. Report the DONE / ALREADY_MET / NOT_APPLICABLE counts, every manual rule from `MANUAL_RULES.md` (the user must act on these), and the skipped rules.

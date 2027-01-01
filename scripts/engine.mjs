@@ -9,7 +9,7 @@ import process from "node:process";
 // ============================================================================
 
 const ENGINE_VERSION = "1.0.0";
-const BATCH_SIZE = 40;
+const BATCH_SIZE = 25;
 const RULES_FILE = "SECURITY_RULES_JSON.json";
 const RULES_TXT_FILE = "SECURITY_RULES.txt";
 const CATEGORIES_FILE = "categories.md";
