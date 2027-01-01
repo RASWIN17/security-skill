@@ -47,13 +47,13 @@ Use the "Select when" lines and the Companions section.
 ## Phase 4 - Verify the selection (second pass)
 a. For each selected subcategory, name the exact code or flow in this task it governs. If you cannot, reject it.
 b. For each rejected parent or category, name the most plausible attack on this change in that area. If it is plausible, reopen it and select.
-c. For each selected category, apply its Companions line: every listed category must end up selected or rejected with a reason.
+c. For each selected category, apply its Companions line in `categories.md`: every listed companion category must end up either (1) selected, (2) rejected directly in `rejected` (when another category in its parent is selected), or (3) explicitly cited by individual ID (e.g., `C57`, not a range) with a reason inside its rejected parent's `reason` (never add a child category under an already-rejected parent).
 d. Show the user a compact table of selected subcategories (id, name, reason), then continue without waiting.
 
 ## Phase 5 - Draft the batches
 1. Write `.security/selection.json`:
    `{"schemaVersion":1,"task":"<prompt verbatim>","ci":{"repoHas":bool,"evidence":[...],"taskTouches":bool},"iac":{...same...},"threatSketch":{"assets":[...],"entryPoints":[...],"actors":[...],"data":[...],"thirdParties":[...]},"selected":[{"id":"<sub id>","reason":"...","evidence":"..."}],"rejected":[{"id":"<parent|category|sub id>","reason":"..."}]}`
-   `rejected` must contain exactly the decision points you rejected: rejected parents, rejected categories inside relevant parents, and rejected subcategories inside selected categories.
+   `rejected` must contain exactly the decision points you rejected: rejected parents, rejected categories inside relevant parents, and rejected subcategories inside selected categories. When a rejected parent covers triggered companion categories, cite each companion's individual `Cxx` ID with a reason inside that parent's `reason` instead of adding separate category entries.
 2. Run `ENGINE run` (or `--discard` / `--append` as decided). Fix errors until it exits 0.
 
 ## Phase 6 - Execute, one batch at a time

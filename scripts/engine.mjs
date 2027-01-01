@@ -655,10 +655,14 @@ function buildHierarchyMaps(data) {
   }
 
   const categoryToSubs = new Map();
+  const categoryByFullId = new Map();
+  const categoryByShortId = new Map();
   for (const c of data.hierarchy.categories) {
     const fullId = `${c.pillar}-${c.parent}-${c.id}`;
     const entry = { ...c, fullId };
     categoryToSubs.set(fullId, []);
+    categoryByFullId.set(fullId, entry);
+    categoryByShortId.set(c.id, entry);
     parentToCategories.get(c.parent).push(entry);
   }
 
@@ -683,6 +687,8 @@ function buildHierarchyMaps(data) {
     subById,
     parentToCategories,
     categoryToSubs,
+    categoryByFullId,
+    categoryByShortId,
     subToRules,
     ruleById,
   };
@@ -746,7 +752,8 @@ function loadExistingManifest(manifestPath, maps) {
     !Array.isArray(manifest.manual) ||
     !Array.isArray(manifest.skipped) ||
     !isPlainObject(manifest.viaRef) ||
-    !isPlainObject(manifest.outcomes)
+    !isPlainObject(manifest.outcomes) ||
+    (manifest.categoriesSha256 !== undefined && typeof manifest.categoriesSha256 !== "string")
   ) {
     return { ok: false, error: "manifest.json has invalid schema" };
   }
@@ -829,7 +836,16 @@ function getSubIdsForCategory(catFullId, maps) {
   return (maps.categoryToSubs.get(catFullId) || []).map((s) => s.fullId);
 }
 
-function loadAndValidateSelection({ data, maps }) {
+function hasSufficientCompanionProse(reason) {
+  const proseOnly = reason
+    .replace(/[A-E]-P\d{2}-C\d{2}(?:-S\d{2})?/gi, " ")
+    .replace(/\b[PC]\d{2,}\b/gi, " ")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+  return proseOnly.length >= 15;
+}
+
+function loadAndValidateSelection({ data, maps, companions }) {
   const selPath = path.join(SECURITY_DIR, "selection.json");
   if (!fs.existsSync(selPath)) {
     fail(1, ["Missing .security/selection.json — write it per SKILL.md Phase 5 and rerun."]);
@@ -1017,6 +1033,7 @@ function loadAndValidateSelection({ data, maps }) {
 
   // 5. rejected
   const rejectedSet = new Set();
+  const rejectedById = new Map();
 
   if (!Array.isArray(sel.rejected)) {
     errors.push("rejected must be an array");
@@ -1041,6 +1058,7 @@ function loadAndValidateSelection({ data, maps }) {
         errors.push(`rejected[${i}].id "${id}" is a duplicate rejection`);
       } else {
         rejectedSet.add(id);
+        rejectedById.set(id, item);
       }
 
       if (typeof item.reason !== "string" || item.reason.trim().length < 15) {
@@ -1129,7 +1147,85 @@ function loadAndValidateSelection({ data, maps }) {
 
     for (const rId of rejectedSet) {
       if (!conflicted.has(rId) && !validRejectedFrontier.has(rId)) {
-        errors.push(`rejected "${rId}": not a decision point; remove it`);
+        const cat = maps.categoryByFullId.get(rId);
+        if (cat && rejectedSet.has(cat.parent) && !activeParents.has(cat.parent)) {
+          errors.push(
+            `rejected "${rId}": parent ${cat.parent} is already rejected; remove ${rId} (if ${cat.id} is a companion, cite ${cat.id} with a reason inside ${cat.parent}'s rejection reason)`
+          );
+        } else {
+          errors.push(`rejected "${rId}": not a decision point; remove it`);
+        }
+      }
+    }
+
+    // 7. Companions enforcement (1-hop from activeCategories)
+    if (companions && companions.companionsByTrigger) {
+      const requiredCompanions = new Map();
+      for (const triggerCatId of [...activeCategories].sort(cmpAsc)) {
+        const triggered = companions.companionsByTrigger.get(triggerCatId);
+        if (!triggered) continue;
+        for (const compFullId of triggered) {
+          if (!requiredCompanions.has(compFullId)) {
+            requiredCompanions.set(compFullId, new Set());
+          }
+          requiredCompanions.get(compFullId).add(triggerCatId);
+        }
+      }
+
+      const rejectedParentCompanions = new Map();
+
+      for (const compFullId of [...requiredCompanions.keys()].sort(cmpAsc)) {
+        if (activeCategories.has(compFullId)) continue;
+
+        const comp = maps.categoryByFullId.get(compFullId);
+        if (!comp) continue;
+
+        const triggers = [...requiredCompanions.get(compFullId)].sort(cmpAsc).join(", ");
+
+        // Active parent: Step 6 already requires compFullId in rejected; enforce prose check (#6)
+        if (activeParents.has(comp.parent)) {
+          if (rejectedById.has(compFullId) && !conflicted.has(compFullId)) {
+            const catRejection = rejectedById.get(compFullId);
+            if (typeof catRejection.reason === "string" && !hasSufficientCompanionProse(catRejection.reason)) {
+              errors.push(
+                `rejected "${compFullId}": reason must include at least 15 characters of explanation beyond parent/category IDs (triggered companion of ${triggers})`
+              );
+            }
+          }
+          continue;
+        }
+
+        // Missing or conflicted parent: Step 6 already reported it
+        if (!rejectedById.has(comp.parent) || conflicted.has(comp.parent)) continue;
+
+        const parentRejection = rejectedById.get(comp.parent);
+        if (typeof parentRejection.reason !== "string") continue;
+
+        const mentionRe = new RegExp(`\\b${comp.id}\\b`, "i");
+        if (!mentionRe.test(parentRejection.reason)) {
+          errors.push(
+            `Companion ${compFullId} (${comp.name}) triggered by ${triggers}: select a subcategory under ${compFullId}, or explicitly cite ${comp.id} (individually, not as a range) with a reason inside ${comp.parent}'s rejection reason`
+          );
+        }
+
+        if (!rejectedParentCompanions.has(comp.parent)) {
+          rejectedParentCompanions.set(comp.parent, []);
+        }
+        rejectedParentCompanions.get(comp.parent).push(comp);
+      }
+
+      for (const [parentId, comps] of [...rejectedParentCompanions.entries()].sort((a, b) =>
+        cmpAsc(a[0], b[0])
+      )) {
+        const parentRejection = rejectedById.get(parentId);
+        if (!parentRejection || typeof parentRejection.reason !== "string") continue;
+
+        if (!hasSufficientCompanionProse(parentRejection.reason)) {
+          const compIds = comps.map((c) => c.id).join(", ");
+          errors.push(
+            `rejected "${parentId}": reason must include at least 15 characters of explanation beyond parent/category IDs (covers companion(s): ${compIds})`
+          );
+        }
       }
     }
   }
@@ -2100,8 +2196,9 @@ function cmdRun(args, ctx) {
     ]);
   }
 
+  const companions = loadAndVerifyCompanions(ctx);
   const profile = loadAndValidateProfile();
-  const { sel, selectionSha256, selectedIds } = loadAndValidateSelection(ctx);
+  const { sel, selectionSha256, selectedIds } = loadAndValidateSelection({ ...ctx, companions });
 
   const hasCI = sel.ci.repoHas || sel.ci.taskTouches;
   const hasIaC = sel.iac.repoHas || sel.iac.taskTouches;
@@ -2164,7 +2261,8 @@ function cmdRun(args, ctx) {
       existing.hasCI !== hasCI ||
       existing.hasIaC !== hasIaC ||
       existing.task !== sel.task ||
-      existing.selectionSha256 !== selectionSha256;
+      existing.selectionSha256 !== selectionSha256 ||
+      existing.categoriesSha256 !== companions.categoriesSha256;
 
     if (hasNoNewRules && !metadataChanged) {
       process.stdout.write("No new rules\n");
@@ -2184,6 +2282,7 @@ function cmdRun(args, ctx) {
       engineVersion: ENGINE_VERSION,
       rulesSha256: ctx.rulesSha256,
       selectionSha256,
+      categoriesSha256: companions.categoriesSha256,
       skillDir: SKILL_REL,
       task: sel.task,
       tier: profile.tier,
@@ -2258,6 +2357,7 @@ function cmdRun(args, ctx) {
     engineVersion: ENGINE_VERSION,
     rulesSha256: ctx.rulesSha256,
     selectionSha256,
+    categoriesSha256: companions.categoriesSha256,
     skillDir: SKILL_REL,
     task: sel.task,
     tier: profile.tier,
@@ -2997,8 +3097,153 @@ function cmdClean(args, _ctx) {
   process.stdout.write(`security-skill ${ENGINE_VERSION} · clean complete (${removedDesc}${keptDesc})\n`);
 }
 
+function extractCompanionsBlock(normalizedText) {
+  const beginPositions = [];
+  const endPositions = [];
+  let pos = 0;
+  while ((pos = normalizedText.indexOf(COMPANIONS_BEGIN, pos)) !== -1) {
+    beginPositions.push(pos);
+    pos += COMPANIONS_BEGIN.length;
+  }
+  pos = 0;
+  while ((pos = normalizedText.indexOf(COMPANIONS_END, pos)) !== -1) {
+    endPositions.push(pos);
+    pos += COMPANIONS_END.length;
+  }
+
+  if (beginPositions.length === 0 && endPositions.length === 0) {
+    return {
+      ok: false,
+      hasMarkers: false,
+      companionsBlock: "",
+      error: `missing ${COMPANIONS_BEGIN} / ${COMPANIONS_END} markers`,
+    };
+  }
+  if (beginPositions.length !== 1 || endPositions.length !== 1) {
+    return {
+      ok: false,
+      hasMarkers: true,
+      companionsBlock: "",
+      error: `expected 1 ${COMPANIONS_BEGIN} and 1 ${COMPANIONS_END} marker (found ${beginPositions.length} begin, ${endPositions.length} end)`,
+    };
+  }
+  const afterBegin = beginPositions[0] + COMPANIONS_BEGIN.length;
+  const eIdx = endPositions[0];
+  if (eIdx < afterBegin) {
+    return {
+      ok: false,
+      hasMarkers: true,
+      companionsBlock: "",
+      error: `${COMPANIONS_END} appears before ${COMPANIONS_BEGIN}`,
+    };
+  }
+
+  let inner = normalizedText.slice(afterBegin, eIdx);
+  if (inner.startsWith("\n")) inner = inner.slice(1);
+  const companionsBlock = inner.trim().length > 0 ? (inner.endsWith("\n") ? inner : `${inner}\n`) : "";
+  return { ok: true, hasMarkers: true, companionsBlock, error: null };
+}
+
+function expandCompanionIds(sideText, lineNum, sideLabel, maps, errors) {
+  const out = [];
+  const seen = new Set();
+  const re = /\bC(\d{2,})(?:\s*[-–—]\s*C(\d{2,}))?\b/g;
+  for (const m of sideText.matchAll(re)) {
+    const startNum = Number(m[1]);
+    const endNum = m[2] !== undefined ? Number(m[2]) : startNum;
+    if (endNum < startNum) {
+      errors.push(`Companions line ${lineNum} (${sideLabel}): inverted range "${m[0]}"`);
+      continue;
+    }
+    for (let n = startNum; n <= endNum; n += 1) {
+      const shortId = `C${String(n).padStart(m[1].length, "0")}`;
+      const cat = maps.categoryByShortId.get(shortId);
+      if (!cat) {
+        errors.push(`Companions line ${lineNum} (${sideLabel}): unknown category ID "${shortId}"`);
+        continue;
+      }
+      if (!seen.has(cat.fullId)) {
+        seen.add(cat.fullId);
+        out.push(cat.fullId);
+      }
+    }
+  }
+  return out;
+}
+
+function parseCompanionsBlock(companionsBlock, maps) {
+  const errors = [];
+  const companionsByTrigger = new Map();
+
+  if (typeof companionsBlock !== "string" || companionsBlock.trim() === "") {
+    return { ok: false, errors: ["Companions block is empty"], companionsByTrigger };
+  }
+
+  let bulletCount = 0;
+  const lines = companionsBlock.replace(/\r\n/g, "\n").split("\n");
+  for (let i = 0; i < lines.length; i += 1) {
+    const rawLine = lines[i].trim();
+    if (!rawLine.startsWith("- ")) continue;
+    bulletCount += 1;
+    const lineNum = i + 1;
+
+    const parts = rawLine.slice(2).split(/→|->/);
+    if (parts.length !== 2) {
+      errors.push(`Companions line ${lineNum}: expected one "→" separator: ${rawLine}`);
+      continue;
+    }
+
+    const leftIds = expandCompanionIds(parts[0], lineNum, "left", maps, errors);
+    const rightIds = expandCompanionIds(parts[1], lineNum, "right", maps, errors);
+    if (rightIds.length === 0) {
+      errors.push(`Companions line ${lineNum}: right side has no valid category IDs: ${rawLine}`);
+      continue;
+    }
+
+    for (const triggerFullId of leftIds) {
+      if (!companionsByTrigger.has(triggerFullId)) {
+        companionsByTrigger.set(triggerFullId, new Set());
+      }
+      const set = companionsByTrigger.get(triggerFullId);
+      for (const compFullId of rightIds) {
+        set.add(compFullId);
+      }
+    }
+  }
+
+  if (bulletCount === 0) {
+    errors.push("Companions block contains no bullet rules");
+  }
+
+  return { ok: errors.length === 0, errors, companionsByTrigger };
+}
+
+function loadAndVerifyCompanions({ maps }) {
+  const catPath = path.join(SKILL_DIR, CATEGORIES_FILE);
+  let rawBuf;
+  try {
+    rawBuf = fs.readFileSync(catPath);
+  } catch (err) {
+    fail(2, [`Integrity error: cannot read ${CATEGORIES_FILE}: ${err.message}`]);
+  }
+
+  const categoriesSha256 = sha256(rawBuf);
+  const normalized = stripBom(rawBuf.toString("utf8")).replace(/\r\n/g, "\n");
+  const extracted = extractCompanionsBlock(normalized);
+  if (!extracted.ok) {
+    fail(2, [`Integrity check failed for ${CATEGORIES_FILE}:`, extracted.error]);
+  }
+
+  const parsed = parseCompanionsBlock(extracted.companionsBlock, maps);
+  if (!parsed.ok) {
+    fail(2, [`Integrity check failed for ${CATEGORIES_FILE} Companions:`, ...parsed.errors]);
+  }
+
+  return { companionsByTrigger: parsed.companionsByTrigger, categoriesSha256 };
+}
+
 function parseExistingCategoriesMd(text) {
-  const normalized = text.replace(/\r\n/g, "\n");
+  const normalized = stripBom(text).replace(/\r\n/g, "\n");
   const hints = new Map();
 
   for (const line of normalized.split("\n")) {
@@ -3012,21 +3257,13 @@ function parseExistingCategoriesMd(text) {
     }
   }
 
-  let companionsBlock = "";
-  const bIdx = normalized.indexOf(COMPANIONS_BEGIN);
-  if (bIdx !== -1) {
-    const afterBegin = bIdx + COMPANIONS_BEGIN.length;
-    const eIdx = normalized.indexOf(COMPANIONS_END, afterBegin);
-    if (eIdx !== -1) {
-      let inner = normalized.slice(afterBegin, eIdx);
-      if (inner.startsWith("\n")) inner = inner.slice(1);
-      if (inner.trim().length > 0) {
-        companionsBlock = inner.endsWith("\n") ? inner : `${inner}\n`;
-      }
-    }
-  }
-
-  return { hints, companionsBlock };
+  const extracted = extractCompanionsBlock(normalized);
+  return {
+    hints,
+    companionsBlock: extracted.ok ? extracted.companionsBlock : "",
+    companionsMarkerError: extracted.ok ? null : extracted.error,
+    companionsHasCorruptMarkers: !extracted.ok && extracted.hasMarkers,
+  };
 }
 
 function cmdIndex(args, { data, maps }) {
@@ -3042,11 +3279,18 @@ function cmdIndex(args, { data, maps }) {
   const catPath = path.join(SKILL_DIR, CATEGORIES_FILE);
   let existingHints = new Map();
   let companionsBlock = "";
+  let companionsMarkerError = null;
 
   if (fs.existsSync(catPath)) {
     const parsed = parseExistingCategoriesMd(fs.readFileSync(catPath, "utf8"));
+    if (parsed.companionsHasCorruptMarkers) {
+      fail(1, [
+        `Refusing to overwrite ${CATEGORIES_FILE}: ${parsed.companionsMarkerError} (fix markers first to avoid losing the Companions block)`,
+      ]);
+    }
     existingHints = parsed.hints;
     companionsBlock = parsed.companionsBlock;
+    companionsMarkerError = parsed.companionsMarkerError;
 
     for (const oldId of existingHints.keys()) {
       if (!maps.subById.has(oldId)) {
@@ -3097,8 +3341,13 @@ function cmdIndex(args, { data, maps }) {
     for (const id of badHints) {
       strictErrors.push(`${id}: hint is TODO or empty`);
     }
-    if (companionsBlock.trim() === "") {
-      strictErrors.push("Companions block is empty");
+    if (companionsMarkerError) {
+      strictErrors.push(`Companions markers error: ${companionsMarkerError}`);
+    } else {
+      const parsedCompanions = parseCompanionsBlock(companionsBlock, maps);
+      if (!parsedCompanions.ok) {
+        strictErrors.push(...parsedCompanions.errors);
+      }
     }
     const txtPath = path.join(SKILL_DIR, RULES_TXT_FILE);
     if (fs.existsSync(txtPath)) {

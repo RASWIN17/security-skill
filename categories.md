@@ -272,7 +272,7 @@ Parent IDs (`P05`) and category IDs (`B-P05-C46`) are used only in `rejected`.
 
 ## Companions
 <!-- companions:begin -->
-If you selected anything on the left, you MUST decide (select or reject with reason) every category on the right.
+If you selected anything on the left, you MUST decide every category on the right: select it, reject it directly (if its parent is active), or cite its individual `Cxx` ID with a reason inside its rejected parent's reason.
 - Payments, billing, credits (C46, C47, C48) → C40 Authorization · C13 Business Logic · C15 Concurrency · C32 Inbound Webhook · C57 Secrets · C65 Audit Logging · C42 Edge/Rate limiting · C43 Cost
 - Login, signup, password, account recovery (C35, C36, C37) → C38 Tokens · C42 Rate limiting · C44 Email · C45 SMS · C55 Cryptography · C65 Audit Logging
 - OAuth, OIDC, SSO (C39) → C37 Session · C38 Tokens · C22 Web Frontend · C57 Secrets
