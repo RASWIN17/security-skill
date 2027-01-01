@@ -148,7 +148,7 @@ const SELECT_WHEN_SEP = " — Select when: ";
 const BOOTSTRAP_BEGIN_LINE =
   "<!-- security-skill:begin (managed by security-skill init — do not edit) -->";
 const BOOTSTRAP_END_LINE = "<!-- security-skill:end -->";
-const CLAUDE_AGENTS_IMPORT_RE = IS_WIN
+const AGENTS_IMPORT_RE = IS_WIN
   ? /^@(?:\.\/)?agents\.md$/i
   : /^@(?:\.\/)?AGENTS\.md$/;
 
@@ -1710,7 +1710,7 @@ function scanMarkdownLines(body) {
   return lines;
 }
 
-function planManagedMarkdownUpdate(raw, fileName, { allowClaudeImportSkip = false } = {}) {
+function planManagedMarkdownUpdate(raw, fileName, { allowAgentsImportSkip = false } = {}) {
   const hasBom = raw.length > 0 && raw.charCodeAt(0) === 0xfeff;
   const bom = hasBom ? "\uFEFF" : "";
   const body = hasBom ? raw.slice(1) : raw;
@@ -1721,7 +1721,7 @@ function planManagedMarkdownUpdate(raw, fileName, { allowClaudeImportSkip = fals
 
   const beginLines = [];
   const endLines = [];
-  let hasClaudeAgentsImport = false;
+  let hasAgentsImport = false;
 
   for (const line of lines) {
     if (line.inFence) continue;
@@ -1729,8 +1729,8 @@ function planManagedMarkdownUpdate(raw, fileName, { allowClaudeImportSkip = fals
       beginLines.push(line);
     } else if (isBootstrapEndLine(line.text)) {
       endLines.push(line);
-    } else if (allowClaudeImportSkip && CLAUDE_AGENTS_IMPORT_RE.test(line.text.trim())) {
-      hasClaudeAgentsImport = true;
+    } else if (allowAgentsImportSkip && AGENTS_IMPORT_RE.test(line.text.trim())) {
+      hasAgentsImport = true;
     }
   }
 
@@ -1773,7 +1773,7 @@ function planManagedMarkdownUpdate(raw, fileName, { allowClaudeImportSkip = fals
     };
   }
 
-  if (allowClaudeImportSkip && hasClaudeAgentsImport) {
+  if (allowAgentsImportSkip && hasAgentsImport) {
     return {
       ok: true,
       changed: false,
@@ -2021,7 +2021,7 @@ function cmdInit(args, _ctx) {
       errors.push(`Cannot read CLAUDE.md: ${err.message}`);
     }
     if (raw !== undefined) {
-      const plan = planManagedMarkdownUpdate(raw, "CLAUDE.md", { allowClaudeImportSkip: true });
+      const plan = planManagedMarkdownUpdate(raw, "CLAUDE.md", { allowAgentsImportSkip: true });
       if (!plan.ok) {
         errors.push(plan.error);
       } else {
@@ -2036,12 +2036,16 @@ function cmdInit(args, _ctx) {
     }
   }
 
-  // 4. GEMINI.md (only if it exists)
+  // 4. GEMINI.md (insert if exists without @AGENTS.md; otherwise create containing @./AGENTS.md)
   const geminiTarget = resolveInitTargetFile("GEMINI.md");
   if (!geminiTarget.ok) {
     errors.push(geminiTarget.error);
   } else if (!geminiTarget.exists) {
-    summary.push("GEMINI.md: skipped (not present)");
+    writes.push({
+      writePath: geminiTarget.writePath,
+      content: "@./AGENTS.md\n",
+    });
+    summary.push("GEMINI.md: created (@./AGENTS.md)");
   } else if (handledBlockRealPaths.has(normalizeForCompare(geminiTarget.realPath))) {
     summary.push("GEMINI.md: unchanged (shared target)");
   } else {
@@ -2052,7 +2056,7 @@ function cmdInit(args, _ctx) {
       errors.push(`Cannot read GEMINI.md: ${err.message}`);
     }
     if (raw !== undefined) {
-      const plan = planManagedMarkdownUpdate(raw, "GEMINI.md");
+      const plan = planManagedMarkdownUpdate(raw, "GEMINI.md", { allowAgentsImportSkip: true });
       if (!plan.ok) {
         errors.push(plan.error);
       } else {
