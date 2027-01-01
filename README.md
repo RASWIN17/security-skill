@@ -42,6 +42,7 @@ Nothing is committed automatically by the agent.
 | Path | Writer | Kept on clean? |
 |---|---|---|
 | `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` block | `init` | yes |
+| `.gitignore` (`.security/*` rules) | `init` | yes |
 | `.security/profile.json` | agent (after asking the user) | **yes** |
 | `.security/selection.json` | agent | no |
 | `.security/manifest.json` | engine | no |
