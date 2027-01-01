@@ -152,13 +152,13 @@ const AGENTS_IMPORT_RE = IS_WIN
   ? /^@(?:\.\/)?agents\.md$/i
   : /^@(?:\.\/)?AGENTS\.md$/;
 
-const GIT_EXCLUDE_COMMENT = "# security-skill run files (local only)";
-const GIT_EXCLUDE_IGNORE = "/.security/*";
-const GIT_EXCLUDE_UNIGNORE = "!/.security/profile.json";
+const GIT_IGNORE_COMMENT = "# security-skill run files";
+const GIT_IGNORE_RULE = "/.security/*";
+const GIT_UNIGNORE_RULE = "!/.security/profile.json";
 
 const USAGE_LINES = [
   "node <SKILL_DIR>/scripts/engine.mjs <command> [flags]",
-  "  init                 install bootstrap block + .security/ + git exclude",
+  "  init                 install bootstrap block + .security/ + .gitignore",
   "  run [--discard|--append]   validate selection, write batches",
   "  record <k>           validate BATCH_k outcomes, update BATCH_STATUS",
   "  clean [--keep-manual]      delete run files (keeps profile.json)",
@@ -1801,7 +1801,7 @@ function planManagedMarkdownUpdate(raw, fileName, { allowAgentsImportSkip = fals
   };
 }
 
-function planGitExcludeUpdate(raw) {
+function planGitIgnoreUpdate(raw) {
   const hasBom = raw.length > 0 && raw.charCodeAt(0) === 0xfeff;
   const bom = hasBom ? "\uFEFF" : "";
   const body = hasBom ? raw.slice(1) : raw;
@@ -1819,9 +1819,9 @@ function planGitExcludeUpdate(raw) {
 
   for (let i = 0; i < normalizedLines.length; i += 1) {
     const line = normalizedLines[i];
-    if (line === GIT_EXCLUDE_IGNORE) lastIgnoreIdx = i;
-    else if (line === GIT_EXCLUDE_UNIGNORE) lastUnignoreIdx = i;
-    else if (line === GIT_EXCLUDE_COMMENT) hasComment = true;
+    if (line === GIT_IGNORE_RULE) lastIgnoreIdx = i;
+    else if (line === GIT_UNIGNORE_RULE) lastUnignoreIdx = i;
+    else if (line === GIT_IGNORE_COMMENT) hasComment = true;
   }
 
   if (lastIgnoreIdx !== -1 && lastUnignoreIdx > lastIgnoreIdx) {
@@ -1835,10 +1835,10 @@ function planGitExcludeUpdate(raw) {
   let linesToAppend;
   if (lastIgnoreIdx !== -1 && lastUnignoreIdx === -1) {
     linesToAppend = hasComment
-      ? [GIT_EXCLUDE_UNIGNORE]
-      : [GIT_EXCLUDE_COMMENT, GIT_EXCLUDE_UNIGNORE];
+      ? [GIT_UNIGNORE_RULE]
+      : [GIT_IGNORE_COMMENT, GIT_UNIGNORE_RULE];
   } else {
-    linesToAppend = [GIT_EXCLUDE_COMMENT, GIT_EXCLUDE_IGNORE, GIT_EXCLUDE_UNIGNORE];
+    linesToAppend = [GIT_IGNORE_COMMENT, GIT_IGNORE_RULE, GIT_UNIGNORE_RULE];
   }
 
   const block = linesToAppend.join(eol);
@@ -2068,75 +2068,29 @@ function cmdInit(args, _ctx) {
     }
   }
 
-  // 5. .git/info/exclude (only if .git/ directory exists)
-  const dotGitPath = path.join(PROJECT_ROOT, ".git");
-  let needGitInfoDir = false;
-  let gitLstat = null;
-  try {
-    gitLstat = fs.lstatSync(dotGitPath);
-  } catch (err) {
-    if (err.code !== "ENOENT") {
-      errors.push(`Cannot access .git: ${err.message}`);
-    }
-  }
-
-  if (!gitLstat) {
-    summary.push(".git/info/exclude: skipped (no .git/)");
-  } else if (gitLstat.isSymbolicLink()) {
-    errors.push(".git is a symlink; refusing to modify .git/info/exclude through a symlink");
-  } else if (!gitLstat.isDirectory()) {
-    summary.push(".git/info/exclude: skipped (.git is not a directory)");
+  // 5. .gitignore (create if missing; append .security/ run-file ignore rules)
+  const gitignoreTarget = resolveInitTargetFile(".gitignore");
+  if (!gitignoreTarget.ok) {
+    errors.push(gitignoreTarget.error);
+  } else if (gitignoreTarget.isSymlink) {
+    errors.push(".gitignore is a symlink; refusing to modify .gitignore through a symlink");
+  } else if (!gitignoreTarget.exists) {
+    const content = `${[GIT_IGNORE_COMMENT, GIT_IGNORE_RULE, GIT_UNIGNORE_RULE].join("\n")}\n`;
+    writes.push({ writePath: gitignoreTarget.writePath, content });
+    summary.push(".gitignore: created");
   } else {
-    const gitInfoPath = path.join(dotGitPath, "info");
-    let gitInfoOk = true;
+    let raw;
     try {
-      const infoLstat = fs.lstatSync(gitInfoPath);
-      if (infoLstat.isSymbolicLink()) {
-        errors.push(".git/info is a symlink; refusing to modify .git/info/exclude through a symlink");
-        gitInfoOk = false;
-      } else if (!infoLstat.isDirectory()) {
-        errors.push(".git/info exists and is not a directory");
-        gitInfoOk = false;
-      }
+      raw = fs.readFileSync(gitignoreTarget.writePath, "utf8");
     } catch (err) {
-      if (err.code === "ENOENT") {
-        needGitInfoDir = true;
-      } else {
-        errors.push(`Cannot access .git/info: ${err.message}`);
-        gitInfoOk = false;
-      }
+      errors.push(`Cannot read .gitignore: ${err.message}`);
     }
-
-    if (gitInfoOk) {
-      if (needGitInfoDir) {
-        const excludePath = path.join(gitInfoPath, "exclude");
-        const content = `${[GIT_EXCLUDE_COMMENT, GIT_EXCLUDE_IGNORE, GIT_EXCLUDE_UNIGNORE].join("\n")}\n`;
-        writes.push({ writePath: excludePath, content });
-        summary.push(".git/info/exclude: created");
-      } else {
-        const excludeTarget = resolveInitTargetFile(".git/info/exclude");
-        if (!excludeTarget.ok) {
-          errors.push(excludeTarget.error);
-        } else if (!excludeTarget.exists) {
-          const content = `${[GIT_EXCLUDE_COMMENT, GIT_EXCLUDE_IGNORE, GIT_EXCLUDE_UNIGNORE].join("\n")}\n`;
-          writes.push({ writePath: excludeTarget.writePath, content });
-          summary.push(".git/info/exclude: created");
-        } else {
-          let raw;
-          try {
-            raw = fs.readFileSync(excludeTarget.writePath, "utf8");
-          } catch (err) {
-            errors.push(`Cannot read .git/info/exclude: ${err.message}`);
-          }
-          if (raw !== undefined) {
-            const plan = planGitExcludeUpdate(raw);
-            if (plan.changed) {
-              writes.push({ writePath: excludeTarget.writePath, content: plan.content });
-            }
-            summary.push(`.git/info/exclude: ${plan.action}`);
-          }
-        }
+    if (raw !== undefined) {
+      const plan = planGitIgnoreUpdate(raw);
+      if (plan.changed) {
+        writes.push({ writePath: gitignoreTarget.writePath, content: plan.content });
       }
+      summary.push(`.gitignore: ${plan.action}`);
     }
   }
 
@@ -2149,13 +2103,6 @@ function cmdInit(args, _ctx) {
       fs.mkdirSync(SECURITY_DIR, { recursive: true });
     } catch (err) {
       fail(1, [`Cannot create .security/: ${err.message}`]);
-    }
-  }
-  if (needGitInfoDir) {
-    try {
-      fs.mkdirSync(path.join(dotGitPath, "info"), { recursive: true });
-    } catch (err) {
-      fail(1, [`Cannot create .git/info/: ${err.message}`]);
     }
   }
 
