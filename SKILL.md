@@ -35,7 +35,7 @@ Output exactly one line: `Security gate: YES - <reason>` or `Security gate: NO -
    - `"All batches recorded"` and `TEST_STATUS.md` unfinished (neither `"All test batches recorded"` nor `"No tests (0 test batches)"`) → **Phase 7** (Phase 7 resume steps).
    - `"All batches recorded"` and `TEST_STATUS.md` finished (`"All test batches recorded"` or `"No tests (0 test batches)"`) → **Phase 8** (Report and clean up).
    - Same task → jump straight to that phase.
-   - Different task → ask the user: "A previous security run exists (<task>, <x>/<N> batches recorded[; <y>/<M> test batches recorded when `TEST_STATUS.md` or `test-manifest.json` exists]). Resume it or discard it? (Discard only resets `.security/` tracking; code changes stay on disk.)" Resume jumps to whichever phase (6, 7, or 8) the previous run is in (not hardcoded to Phase 6); discard means using `ENGINE run --discard` in Phase 5 (never revert code changes automatically).
+   - Different task → ask the user: "A previous security run exists (<task>, <x>/<N> batches recorded[; <y>/<M> test batches recorded when `TEST_STATUS.md` or `test-manifest.json` exists]). Resume it (recommended) or discard it? (Discard only resets `.security/` tracking; code changes stay on disk.)" Resume jumps to whichever phase (6, 7, or 8) the previous run is in (not hardcoded to Phase 6); discard means using `ENGINE run --discard` in Phase 5 (never revert code changes automatically).
 2. If `.security/profile.json` is missing, ask the user exactly this and WAIT for the answer:
    "Which security tier fits this repository? (asked once, saved to .security/profile.json)
    L1 - MVP / prototype: no real users' money or sensitive data yet.
