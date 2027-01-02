@@ -26,7 +26,7 @@ const PROFILE_TIER_RANK = {
   L3: 3,
 };
 
-const VALID_TAGS = new Set(["code", "ci", "infra", "human"]);
+const VALID_TAGS = new Set(["code", "ci", "infra"]);
 const RULE_ID_RE = /^[A-E]-P\d{2}-C\d{2}-S\d{2}-R\d{2}$/;
 const PARENT_ID_RE = /^P\d{2}$/;
 const CATEGORY_ID_RE = /^[A-E]-P\d{2}-C\d{2}$/;
@@ -138,7 +138,7 @@ const THREAT_SKETCH_KEYS = ["assets", "entryPoints", "actors", "data", "thirdPar
 const PROFILE_INVALID_MSG =
   "Ask the user the tier question (SKILL.md Phase 1) and write .security/profile.json";
 const STATUS_NO_BATCHES =
-  "No automatable rules (0 batches) — complete the task in Phase 6 (see MANUAL_RULES.md and Skipped), then go to Phase 8";
+  "No automatable rules (0 batches) — complete the task in Phase 6 (see Skipped), then go to Phase 8";
 const STATUS_ALL_RECORDED = "All batches recorded — go to Phase 7";
 
 const COMPANIONS_BEGIN = "<!-- companions:begin -->";
@@ -161,7 +161,7 @@ const USAGE_LINES = [
   "  init                 install bootstrap block + .security/ + .gitignore",
   "  run [--discard|--append]   validate selection, write batches",
   "  record <k>           validate BATCH_k outcomes, update BATCH_STATUS",
-  "  clean [--keep-manual] [--keep-test-status]  delete run files (keeps profile.json)",
+  "  clean [--keep-batch-status] [--keep-test-status]  delete run files (keeps profile.json)",
   "  index [--strict]     maintainer: regenerate categories.md",
 ];
 
@@ -440,7 +440,6 @@ function isRunOutputName(name) {
     const low = name.toLowerCase();
     return (
       low === "batch_status.md" ||
-      low === "manual_rules.md" ||
       low === "manifest.json" ||
       low === "test_status.md" ||
       low === "test-manifest.json"
@@ -448,7 +447,6 @@ function isRunOutputName(name) {
   }
   return (
     name === "BATCH_STATUS.md" ||
-    name === "MANUAL_RULES.md" ||
     name === "manifest.json" ||
     name === "TEST_STATUS.md" ||
     name === "test-manifest.json"
@@ -471,31 +469,32 @@ function hasAnyTestFile() {
   });
 }
 
-function isCleanableRunFileName(name, { keepManual = false, keepTestStatus = false } = {}) {
+function isCleanableRunFileName(
+  name,
+  { keepBatchStatus = false, keepTestStatus = false } = {}
+) {
   if (normalizeForCompare(name) === "profile.json") return false;
   if (BATCH_FILE_RE.test(name) || TEST_FILE_RE.test(name)) return true;
   if (IS_WIN) {
     const low = name.toLowerCase();
     if (
-      low === "batch_status.md" ||
       low === "selection.json" ||
       low === "manifest.json" ||
       low === "test-manifest.json"
     ) {
       return true;
     }
-    if (!keepManual && low === "manual_rules.md") return true;
+    if (!keepBatchStatus && low === "batch_status.md") return true;
     return !keepTestStatus && low === "test_status.md";
   }
   if (
-    name === "BATCH_STATUS.md" ||
     name === "selection.json" ||
     name === "manifest.json" ||
     name === "test-manifest.json"
   ) {
     return true;
   }
-  if (!keepManual && name === "MANUAL_RULES.md") return true;
+  if (!keepBatchStatus && name === "BATCH_STATUS.md") return true;
   return !keepTestStatus && name === "TEST_STATUS.md";
 }
 
@@ -800,7 +799,6 @@ function loadExistingManifest(manifestPath, maps) {
     typeof manifest.hasIaC !== "boolean" ||
     !Array.isArray(manifest.selected) ||
     !Array.isArray(manifest.batches) ||
-    !Array.isArray(manifest.manual) ||
     !Array.isArray(manifest.skipped) ||
     !isPlainObject(manifest.viaRef) ||
     !isPlainObject(manifest.outcomes) ||
@@ -829,12 +827,6 @@ function loadExistingManifest(manifestPath, maps) {
       if (typeof rId !== "string" || !maps.ruleById.has(rId)) {
         return { ok: false, error: `manifest.json batch ${b.n} has invalid rule ID: ${JSON.stringify(rId)}` };
       }
-    }
-  }
-
-  for (const rId of manifest.manual) {
-    if (typeof rId !== "string" || !maps.ruleById.has(rId)) {
-      return { ok: false, error: `manifest.json manual has invalid rule ID: ${JSON.stringify(rId)}` };
     }
   }
 
@@ -1294,17 +1286,12 @@ function computeRuleSet({ selectedIds, tier, hasCI, hasIaC }, { data, maps }) {
   const selectedSet = new Set(selectedIds);
 
   const autoSet = new Set();
-  const manualSet = new Set();
   const skippedMap = new Map();
   const viaRefMap = new Map();
   const seen = new Set();
   const queue = [];
 
   function partition(rule) {
-    if (rule.tag === "human") {
-      manualSet.add(rule.id);
-      return true;
-    }
     if (rule.tag === "code") {
       autoSet.add(rule.id);
       return true;
@@ -1361,7 +1348,6 @@ function computeRuleSet({ selectedIds, tier, hasCI, hasIaC }, { data, maps }) {
   }
 
   const auto = [...autoSet].sort(cmpAsc);
-  const manual = [...manualSet].sort(cmpAsc);
   const skipped = [...skippedMap.entries()]
     .sort((a, b) => cmpAsc(a[0], b[0]))
     .map(([id, reason]) => ({ id, reason }));
@@ -1369,7 +1355,7 @@ function computeRuleSet({ selectedIds, tier, hasCI, hasIaC }, { data, maps }) {
     [...viaRefMap.entries()].sort((a, b) => cmpAsc(a[0], b[0]))
   );
 
-  return { auto, manual, skipped, viaRef };
+  return { auto, skipped, viaRef };
 }
 
 function getRuleSubId(rule) {
@@ -1439,41 +1425,6 @@ function renderBatchMd({ batchNumber, totalBatches, ruleIds, prevBatchLastSub, m
     lines.push("**Status:** PENDING");
     lines.push("**Evidence:**");
     lines.push("**Note:**");
-  }
-
-  return `${lines.join("\n")}\n`;
-}
-
-function renderManualRulesMd(manifest, { maps }) {
-  const taskLine = collapseNewlines(manifest.task);
-  const lines = [
-    "# Manual Security Rules — human action required",
-    `**Task:** ${taskLine} · **Tier:** ${manifest.tier} · **Rules:** ${manifest.manual.length}`,
-    "These rules need a person (process, policy, review, vendor setup). The agent does not implement them.",
-  ];
-
-  if (manifest.manual.length === 0) {
-    lines.push("");
-    lines.push("No manual rules for this selection.");
-    return `${lines.join("\n")}\n`;
-  }
-
-  let currentSubId = null;
-  for (const ruleId of manifest.manual) {
-    const rule = maps.ruleById.get(ruleId);
-    const subId = getRuleSubId(rule);
-    if (subId !== currentSubId) {
-      lines.push("");
-      lines.push(`## ${formatSubHeading(rule)}`);
-      currentSubId = subId;
-    }
-
-    const viaSuffix = Object.hasOwn(manifest.viaRef, rule.id)
-      ? ` · via ref from ${manifest.viaRef[rule.id]}`
-      : "";
-
-    lines.push(`### ${rule.id} · ${TIER_SHORT[rule.tier]} · ${rule.tag}${viaSuffix}`);
-    lines.push(`**Rule:** ${collapseNewlines(rule.rule)}`);
   }
 
   return `${lines.join("\n")}\n`;
@@ -1584,7 +1535,6 @@ function renderBatchStatusMd(manifest, sel, { maps }) {
   appendOutcomeSection("## ⛔ NOT_APPLICABLE", notApplicableEntries);
 
   lines.push("");
-  lines.push(`## 🧑 Manual rules (${manifest.manual.length}) → MANUAL_RULES.md`);
   lines.push(`## ⏭️ Skipped by profile (${manifest.skipped.length})`);
   if (manifest.skipped.length === 0) {
     lines.push("- none");
@@ -1640,7 +1590,7 @@ function printRunSummary(manifest) {
     `security-skill ${ENGINE_VERSION} · tier ${manifest.tier} · CI rules ${ciText} · IaC rules ${iacText}\n`
   );
   process.stdout.write(
-    `selected subcategories: ${manifest.selected.length} · auto rules: ${totalAuto} · batches: ${manifest.batches.length} [${batchSizes}] · manual: ${manifest.manual.length} · skipped by profile: ${manifest.skipped.length} · via ref: ${viaRefCount}\n`
+    `selected subcategories: ${manifest.selected.length} · auto rules: ${totalAuto} · batches: ${manifest.batches.length} [${batchSizes}] · skipped by profile: ${manifest.skipped.length} · via ref: ${viaRefCount}\n`
   );
   process.stdout.write(`${nextLine}\n`);
 }
@@ -2209,7 +2159,7 @@ function cmdRun(args, ctx) {
   const hasCI = sel.ci.repoHas || sel.ci.taskTouches;
   const hasIaC = sel.iac.repoHas || sel.iac.taskTouches;
 
-  const { auto, manual, skipped, viaRef } = computeRuleSet(
+  const { auto, skipped, viaRef } = computeRuleSet(
     { selectedIds, tier: profile.tier, hasCI, hasIaC },
     ctx
   );
@@ -2259,7 +2209,6 @@ function cmdRun(args, ctx) {
     const addedAuto = auto.filter((id) => !existingAutoSet.has(id));
     const hasNoNewRules =
       addedAuto.length === 0 &&
-      arraysEqual(manual, existing.manual) &&
       skippedEqual(skipped, existing.skipped);
 
     const metadataChanged =
@@ -2296,7 +2245,6 @@ function cmdRun(args, ctx) {
       hasIaC,
       selected: selectedIds,
       batches: [...existing.batches, ...appendedBatches],
-      manual,
       skipped,
       viaRef: mergedViaRef,
       outcomes: existing.outcomes,
@@ -2304,7 +2252,6 @@ function cmdRun(args, ctx) {
 
     const outputNames = [
       ...appendedBatches.map((b) => `BATCH_${b.n}.md`),
-      "MANUAL_RULES.md",
       "BATCH_STATUS.md",
       "manifest.json",
     ];
@@ -2333,9 +2280,6 @@ function cmdRun(args, ctx) {
       writeAtomic(path.join(SECURITY_DIR, `BATCH_${batch.n}.md`), batchMd);
     }
 
-    if (!hasNoNewRules) {
-      writeAtomic(path.join(SECURITY_DIR, "MANUAL_RULES.md"), renderManualRulesMd(manifest, ctx));
-    }
     writeAtomic(
       path.join(SECURITY_DIR, "BATCH_STATUS.md"),
       renderBatchStatusMd(manifest, sel, ctx)
@@ -2371,7 +2315,6 @@ function cmdRun(args, ctx) {
     hasIaC,
     selected: selectedIds,
     batches,
-    manual,
     skipped,
     viaRef,
     outcomes: {},
@@ -2380,7 +2323,6 @@ function cmdRun(args, ctx) {
   fs.mkdirSync(SECURITY_DIR, { recursive: true });
   assertWritableRunOutputs([
     ...batches.map((b) => `BATCH_${b.n}.md`),
-    "MANUAL_RULES.md",
     "BATCH_STATUS.md",
     "manifest.json",
   ]);
@@ -2409,7 +2351,6 @@ function cmdRun(args, ctx) {
     writeAtomic(path.join(SECURITY_DIR, `BATCH_${batch.n}.md`), batchMd);
   }
 
-  writeAtomic(path.join(SECURITY_DIR, "MANUAL_RULES.md"), renderManualRulesMd(manifest, ctx));
   writeAtomic(
     path.join(SECURITY_DIR, "BATCH_STATUS.md"),
     renderBatchStatusMd(manifest, sel, ctx)
@@ -3129,11 +3070,11 @@ function cmdRecord(args, ctx) {
 }
 
 function cmdClean(args, _ctx) {
-  let keepManual = false;
+  let keepBatchStatus = false;
   let keepTestStatus = false;
   for (const arg of args) {
-    if (arg === "--keep-manual") {
-      keepManual = true;
+    if (arg === "--keep-batch-status") {
+      keepBatchStatus = true;
     } else if (arg === "--keep-test-status") {
       keepTestStatus = true;
     } else {
@@ -3172,7 +3113,7 @@ function cmdClean(args, _ctx) {
   const toDelete = [];
   const errors = [];
   let profileKept = false;
-  let manualKept = false;
+  let batchStatusKept = false;
   let testStatusKept = false;
 
   for (const entry of entries) {
@@ -3183,15 +3124,15 @@ function cmdClean(args, _ctx) {
       profileKept = true;
       continue;
     }
-    if (keepManual && normName === normalizeForCompare("MANUAL_RULES.md")) {
-      manualKept = true;
+    if (keepBatchStatus && normName === normalizeForCompare("BATCH_STATUS.md")) {
+      batchStatusKept = true;
       continue;
     }
     if (keepTestStatus && normName === normalizeForCompare("TEST_STATUS.md")) {
       testStatusKept = true;
       continue;
     }
-    if (!isCleanableRunFileName(name, { keepManual, keepTestStatus })) {
+    if (!isCleanableRunFileName(name, { keepBatchStatus, keepTestStatus })) {
       continue;
     }
 
@@ -3232,7 +3173,7 @@ function cmdClean(args, _ctx) {
 
   const kept = [];
   if (profileKept) kept.push("profile.json");
-  if (manualKept) kept.push("MANUAL_RULES.md");
+  if (batchStatusKept) kept.push("BATCH_STATUS.md");
   if (testStatusKept) kept.push("TEST_STATUS.md");
 
   const removedDesc =

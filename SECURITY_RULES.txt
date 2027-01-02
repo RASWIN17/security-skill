@@ -16,78 +16,55 @@ E-P11-C78-S01-R32, E-P11-C78-S01-R33, E-P11-C78-S01-R34, E-P11-C78-S02-R01, E-P1
 E-P11-C86-S01-R11, E-P11-C86-S01-R12, E-P11-C86-S01-R13, E-P11-C86-S01-R16, E-P11-C86-S01-R17, E-P11-C86-S01-R18, E-P11-C86-S01-R19, E-P11-C86-S01-R20, E-P11-C86-S01-R29, E-P11-C86-S01-R33, E-P11-C86-S01-R34, E-P12-C87-S01-R03, E-P12-C87-S01-R10, E-P12-C87-S01-R14, E-P12-C87-S01-R18, E-P12-C88-S01-R01, E-P12-C88-S01-R12, E-P12-C90-S01-R01, E-P12-C90-S01-R02, E-P12-C91-S01-R01, E-P12-C91-S01-R03, E-P12-C91-S01-R13, E-P12-C92-S01-R01, E-P12-C92-S01-R02, E-P12-C92-S01-R03
 
 ================================================================================
-L2_PRODUCTION_SAAS (491 RULES)
+L2_PRODUCTION_SAAS (442 RULES)
 ================================================================================
-A-P01-C01-S01-R01, A-P01-C01-S01-R03, A-P01-C01-S01-R04, A-P01-C01-S01-R06, A-P01-C01-S02-R01, A-P01-C02-S01-R01, A-P01-C02-S01-R02, A-P01-C02-S01-R03, A-P01-C02-S01-R04, A-P01-C02-S01-R05, A-P01-C02-S01-R06, A-P01-C02-S01-R07, A-P01-C02-S01-R08, A-P01-C02-S01-R09, A-P01-C02-S01-R10, A-P01-C02-S01-R11, A-P01-C02-S01-R12, A-P01-C02-S01-R13, A-P01-C02-S02-R02, A-P01-C03-S01-R01, A-P01-C03-S01-R02, A-P01-C03-S01-R03, A-P01-C03-S01-R04, A-P01-C03-S01-R05, A-P01-C03-S01-R06, A-P01-C03-S01-R07, A-P01-C03-S01-R09, A-P01-C03-S01-R11, A-P01-C03-S01-R12, A-P01-C03-S01-R13,
-A-P01-C04-S01-R01, A-P01-C04-S01-R02, A-P01-C05-S01-R02, A-P01-C05-S01-R04, A-P01-C05-S01-R05, A-P01-C05-S01-R06, A-P01-C05-S01-R07, A-P01-C05-S01-R09, A-P01-C06-S01-R02, A-P01-C06-S01-R03, A-P01-C06-S01-R05, A-P01-C06-S01-R07, A-P01-C06-S01-R08, A-P01-C06-S01-R09, A-P01-C07-S01-R04, A-P01-C07-S01-R06, A-P01-C07-S01-R08, A-P01-C07-S02-R01, A-P01-C07-S02-R03, A-P01-C07-S02-R05, A-P01-C08-S01-R01, A-P01-C08-S01-R03, A-P01-C08-S01-R05, A-P01-C09-S01-R05, A-P01-C10-S01-R04, A-P01-C10-S01-R10, B-P02-C12-S01-R03, B-P02-C12-S01-R05, B-P02-C12-S01-R07, B-P02-C12-S03-R01,
-B-P02-C12-S03-R02, B-P02-C12-S03-R03, B-P02-C13-S01-R01, B-P02-C13-S01-R02, B-P02-C13-S01-R03, B-P02-C13-S01-R06, B-P02-C13-S01-R07, B-P02-C13-S02-R01, B-P02-C13-S02-R02, B-P02-C13-S02-R03, B-P02-C13-S02-R04, B-P02-C13-S02-R05, B-P02-C15-S02-R02, B-P02-C15-S02-R03, B-P02-C17-S01-R01, B-P02-C17-S01-R05, B-P02-C17-S01-R06, B-P02-C17-S01-R07, B-P02-C17-S01-R12, B-P02-C17-S01-R13, B-P02-C17-S01-R14, B-P02-C18-S01-R03, B-P02-C19-S01-R01, B-P02-C20-S01-R02, B-P02-C20-S01-R04, B-P02-C20-S01-R05, B-P02-C20-S01-R06, B-P02-C20-S01-R07, B-P02-C20-S01-R08, B-P03-C21-S01-R03,
-B-P03-C22-S01-R01, B-P03-C22-S01-R02, B-P03-C22-S01-R04, B-P03-C22-S01-R07, B-P03-C22-S01-R11, B-P03-C22-S01-R12, B-P03-C22-S01-R14, B-P03-C22-S01-R16, B-P03-C22-S01-R17, B-P03-C22-S01-R18, B-P03-C22-S01-R19, B-P03-C22-S01-R23, B-P03-C22-S02-R03, B-P03-C22-S02-R05, B-P03-C22-S04-R02, B-P03-C24-S01-R02, B-P03-C24-S01-R03, B-P03-C25-S01-R02, B-P03-C25-S02-R02, B-P03-C25-S02-R10, B-P03-C26-S01-R03, B-P03-C26-S02-R03, B-P03-C26-S02-R05, B-P03-C28-S01-R01, B-P03-C30-S01-R05, B-P03-C30-S01-R06, B-P03-C31-S01-R01, B-P03-C31-S02-R03, B-P03-C31-S02-R06, B-P03-C31-S02-R07,
-B-P03-C31-S02-R08, B-P03-C31-S02-R09, B-P03-C32-S01-R03, B-P03-C33-S01-R03, B-P03-C34-S01-R01, B-P03-C34-S01-R02, B-P03-C34-S01-R03, B-P04-C35-S01-R01, B-P04-C35-S01-R02, B-P04-C35-S01-R05, B-P04-C35-S01-R07, B-P04-C35-S01-R09, B-P04-C35-S01-R11, B-P04-C35-S01-R12, B-P04-C35-S02-R01, B-P04-C35-S02-R06, B-P04-C35-S02-R07, B-P04-C35-S02-R08, B-P04-C35-S02-R11, B-P04-C35-S02-R12, B-P04-C35-S02-R17, B-P04-C35-S03-R07, B-P04-C36-S01-R01, B-P04-C36-S01-R02, B-P04-C36-S01-R03, B-P04-C36-S01-R04, B-P04-C36-S01-R05, B-P04-C36-S01-R06, B-P04-C36-S01-R07, B-P04-C36-S01-R09,
-B-P04-C36-S02-R01, B-P04-C36-S03-R02, B-P04-C37-S01-R01, B-P04-C37-S01-R02, B-P04-C37-S01-R07, B-P04-C37-S01-R11, B-P04-C37-S01-R12, B-P04-C37-S01-R13, B-P04-C37-S01-R14, B-P04-C37-S01-R15, B-P04-C37-S01-R16, B-P04-C37-S02-R01, B-P04-C38-S02-R04, B-P04-C38-S02-R05, B-P04-C39-S01-R03, B-P04-C39-S01-R04, B-P04-C39-S01-R05, B-P04-C39-S01-R06, B-P04-C39-S01-R07, B-P04-C39-S01-R11, B-P04-C39-S01-R17, B-P04-C39-S02-R04, B-P04-C39-S03-R07, B-P04-C39-S03-R09, B-P04-C39-S03-R17, B-P04-C39-S03-R18, B-P04-C39-S03-R19, B-P04-C39-S03-R20, B-P04-C39-S03-R21, B-P04-C40-S02-R01,
-B-P04-C40-S02-R02, B-P04-C40-S02-R03, B-P04-C40-S02-R04, B-P04-C40-S02-R11, B-P04-C40-S02-R15, B-P05-C42-S01-R01, B-P05-C42-S01-R02, B-P05-C43-S01-R02, B-P05-C43-S01-R03, B-P05-C43-S01-R04, B-P05-C44-S01-R02, B-P05-C44-S02-R01, B-P05-C46-S01-R10, B-P05-C46-S01-R11, B-P05-C46-S01-R12, B-P05-C46-S02-R02, B-P05-C46-S02-R03, B-P05-C46-S03-R01, B-P05-C46-S03-R02, B-P05-C46-S04-R03, B-P05-C47-S01-R01, B-P05-C48-S01-R01, B-P05-C48-S01-R02, B-P05-C48-S01-R03, B-P05-C48-S02-R02, C-P06-C49-S01-R02, C-P06-C49-S01-R05, C-P06-C49-S01-R06, C-P06-C49-S01-R07, C-P06-C49-S02-R02,
-C-P06-C49-S02-R05, C-P06-C49-S02-R06, C-P06-C50-S01-R04, C-P06-C50-S01-R08, C-P06-C50-S01-R09, C-P06-C50-S02-R04, C-P06-C51-S01-R01, C-P06-C51-S01-R02, C-P06-C51-S01-R04, C-P06-C51-S01-R06, C-P06-C51-S01-R07, C-P06-C51-S01-R08, C-P06-C51-S02-R01, C-P06-C51-S02-R02, C-P06-C51-S02-R05, C-P06-C52-S01-R02, C-P06-C52-S01-R03, C-P06-C52-S01-R04, C-P06-C52-S01-R05, C-P06-C52-S01-R08, C-P06-C52-S01-R09, C-P06-C52-S01-R10, C-P06-C52-S02-R01, C-P06-C52-S02-R02, C-P06-C52-S02-R03, C-P06-C52-S02-R04, C-P06-C53-S01-R03, C-P07-C54-S01-R03, C-P07-C54-S02-R03, C-P07-C55-S01-R03,
-C-P07-C55-S01-R06, C-P07-C55-S01-R08, C-P07-C55-S01-R09, C-P07-C55-S02-R01, C-P07-C55-S02-R02, C-P07-C55-S02-R06, C-P07-C55-S02-R07, C-P07-C55-S03-R01, C-P07-C55-S03-R04, C-P07-C55-S03-R06, C-P07-C57-S01-R01, C-P07-C57-S01-R03, C-P07-C57-S01-R05, C-P07-C57-S02-R01, C-P08-C58-S01-R01, C-P08-C58-S01-R03, C-P08-C58-S02-R03, C-P08-C58-S02-R05, C-P08-C59-S01-R02, C-P08-C59-S01-R04, C-P08-C59-S01-R05, C-P08-C59-S01-R06, C-P08-C59-S01-R07, C-P08-C59-S01-R08, C-P08-C59-S01-R09, C-P08-C59-S02-R01, C-P08-C59-S02-R02, C-P08-C59-S02-R03, C-P08-C59-S02-R04, C-P08-C59-S02-R05,
-C-P08-C59-S02-R06, C-P08-C59-S02-R07, C-P08-C60-S01-R01, C-P08-C60-S01-R02, C-P08-C60-S01-R03, C-P08-C60-S01-R04, C-P08-C60-S01-R06, C-P08-C60-S01-R07, C-P08-C61-S01-R01, C-P08-C61-S01-R02, C-P08-C61-S01-R03, C-P08-C61-S01-R04, C-P08-C62-S01-R02, C-P08-C62-S01-R03, C-P08-C63-S01-R01, C-P08-C63-S01-R02, C-P08-C63-S01-R03, D-P09-C64-S01-R02, D-P09-C64-S01-R03, D-P09-C64-S02-R04, D-P09-C64-S02-R05, D-P09-C64-S02-R06, D-P09-C65-S01-R01, D-P09-C65-S01-R02, D-P09-C65-S01-R03, D-P09-C65-S01-R04, D-P09-C65-S01-R05, D-P09-C65-S01-R07, D-P09-C65-S01-R08, D-P09-C65-S01-R09,
-D-P09-C65-S01-R10, D-P09-C65-S01-R11, D-P09-C65-S01-R12, D-P09-C65-S02-R01, D-P09-C65-S02-R02, D-P09-C65-S03-R01, D-P09-C65-S03-R02, D-P09-C65-S03-R03, D-P09-C65-S03-R04, D-P09-C65-S03-R05, D-P09-C65-S03-R06, D-P09-C66-S01-R01, D-P09-C66-S01-R02, D-P09-C66-S02-R01, D-P09-C66-S02-R02, D-P09-C66-S02-R03, D-P09-C66-S02-R04, D-P09-C67-S01-R03, E-P10-C68-S01-R02, E-P10-C68-S01-R03, E-P10-C68-S01-R05, E-P10-C68-S01-R07, E-P10-C68-S01-R13, E-P10-C68-S01-R17, E-P10-C69-S01-R01, E-P10-C69-S01-R02, E-P10-C69-S01-R03, E-P10-C70-S01-R02, E-P10-C70-S01-R06, E-P10-C70-S01-R08,
-E-P10-C70-S01-R09, E-P10-C71-S01-R07, E-P10-C71-S02-R04, E-P10-C71-S02-R07, E-P10-C71-S02-R08, E-P10-C71-S02-R09, E-P10-C72-S01-R01, E-P10-C72-S01-R02, E-P10-C72-S01-R03, E-P10-C72-S01-R04, E-P10-C72-S01-R05, E-P10-C72-S01-R06, E-P10-C72-S01-R07, E-P10-C72-S01-R08, E-P10-C72-S01-R09, E-P10-C72-S02-R01, E-P10-C72-S02-R02, E-P10-C72-S02-R03, E-P10-C73-S01-R01, E-P10-C73-S01-R04, E-P10-C73-S01-R05, E-P10-C73-S01-R06, E-P10-C73-S01-R07, E-P10-C73-S02-R01, E-P10-C74-S01-R01, E-P10-C74-S01-R03, E-P10-C74-S01-R05, E-P10-C74-S01-R06, E-P10-C75-S01-R02, E-P10-C75-S01-R03,
-E-P10-C75-S01-R04, E-P10-C75-S01-R06, E-P10-C75-S01-R09, E-P10-C75-S01-R10, E-P10-C75-S01-R11, E-P10-C75-S02-R04, E-P10-C76-S01-R01, E-P10-C76-S01-R02, E-P10-C76-S01-R03, E-P10-C76-S01-R04, E-P11-C77-S01-R02, E-P11-C77-S01-R04, E-P11-C77-S01-R05, E-P11-C77-S02-R02, E-P11-C77-S02-R03, E-P11-C77-S02-R04, E-P11-C78-S01-R05, E-P11-C78-S01-R06, E-P11-C78-S01-R07, E-P11-C78-S01-R19, E-P11-C78-S01-R20, E-P11-C78-S01-R22, E-P11-C78-S01-R23, E-P11-C78-S01-R26, E-P11-C78-S01-R31, E-P11-C78-S01-R35, E-P11-C78-S01-R36, E-P11-C78-S02-R03, E-P11-C78-S02-R07, E-P11-C78-S03-R02,
-E-P11-C78-S03-R03, E-P11-C79-S01-R08, E-P11-C79-S01-R09, E-P11-C79-S02-R05, E-P11-C79-S02-R06, E-P11-C79-S02-R07, E-P11-C79-S02-R08, E-P11-C79-S02-R09, E-P11-C80-S01-R01, E-P11-C80-S01-R02, E-P11-C80-S01-R03, E-P11-C80-S01-R04, E-P11-C81-S01-R02, E-P11-C81-S01-R03, E-P11-C81-S01-R04, E-P11-C81-S01-R06, E-P11-C81-S01-R07, E-P11-C81-S01-R08, E-P11-C82-S01-R05, E-P11-C82-S01-R06, E-P11-C83-S01-R01, E-P11-C83-S01-R02, E-P11-C83-S01-R03, E-P11-C83-S01-R04, E-P11-C83-S01-R08, E-P11-C83-S01-R09, E-P11-C83-S01-R11, E-P11-C83-S01-R14, E-P11-C83-S01-R15, E-P11-C84-S01-R01,
-E-P11-C84-S01-R03, E-P11-C84-S01-R04, E-P11-C84-S01-R05, E-P11-C84-S01-R06, E-P11-C84-S01-R08, E-P11-C84-S01-R09, E-P11-C85-S01-R02, E-P11-C85-S01-R03, E-P11-C85-S01-R04, E-P11-C85-S01-R05, E-P11-C85-S01-R07, E-P11-C85-S01-R08, E-P11-C85-S01-R09, E-P11-C86-S01-R01, E-P11-C86-S01-R08, E-P11-C86-S01-R09, E-P11-C86-S01-R10, E-P11-C86-S01-R14, E-P11-C86-S01-R15, E-P11-C86-S01-R22, E-P11-C86-S01-R23, E-P11-C86-S01-R24, E-P11-C86-S01-R25, E-P11-C86-S01-R26, E-P11-C86-S01-R27, E-P11-C86-S01-R28, E-P11-C86-S01-R30, E-P11-C86-S01-R31, E-P11-C86-S01-R32, E-P11-C86-S01-R35,
-E-P11-C86-S01-R36, E-P11-C86-S02-R01, E-P12-C87-S01-R01, E-P12-C87-S01-R05, E-P12-C87-S01-R06, E-P12-C87-S01-R08, E-P12-C87-S01-R09, E-P12-C87-S01-R12, E-P12-C87-S01-R13, E-P12-C87-S01-R16, E-P12-C87-S01-R17, E-P12-C87-S01-R19, E-P12-C88-S01-R03, E-P12-C88-S01-R04, E-P12-C88-S01-R07, E-P12-C88-S01-R08, E-P12-C88-S01-R09, E-P12-C88-S01-R10, E-P12-C88-S01-R11, E-P12-C88-S01-R17, E-P12-C88-S01-R18, E-P12-C89-S01-R01, E-P12-C89-S01-R02, E-P12-C89-S01-R03, E-P12-C89-S01-R04, E-P12-C89-S01-R05, E-P12-C89-S01-R06, E-P12-C89-S01-R07, E-P12-C89-S01-R08, E-P12-C89-S01-R09,
-E-P12-C89-S01-R13, E-P12-C89-S01-R15, E-P12-C89-S01-R16, E-P12-C89-S01-R17, E-P12-C89-S01-R18, E-P12-C90-S01-R03, E-P12-C90-S01-R04, E-P12-C90-S01-R05, E-P12-C90-S01-R07, E-P12-C90-S01-R12, E-P12-C92-S01-R04
+A-P01-C01-S02-R01, A-P01-C02-S01-R02, A-P01-C02-S01-R04, A-P01-C02-S01-R05, A-P01-C02-S01-R06, A-P01-C02-S01-R07, A-P01-C02-S01-R08, A-P01-C02-S01-R09, A-P01-C02-S01-R10, A-P01-C02-S01-R11, A-P01-C02-S01-R12, A-P01-C02-S01-R13, A-P01-C02-S02-R02, A-P01-C03-S01-R02, A-P01-C03-S01-R03, A-P01-C03-S01-R05, A-P01-C03-S01-R12, A-P01-C03-S01-R13, A-P01-C04-S01-R01, A-P01-C04-S01-R02, A-P01-C05-S01-R05, A-P01-C05-S01-R06, A-P01-C05-S01-R09, A-P01-C06-S01-R02, A-P01-C06-S01-R03, A-P01-C06-S01-R05, A-P01-C06-S01-R07, A-P01-C06-S01-R08, A-P01-C06-S01-R09, A-P01-C07-S01-R04,
+A-P01-C07-S01-R06, A-P01-C07-S01-R08, A-P01-C07-S02-R01, A-P01-C07-S02-R03, A-P01-C07-S02-R05, A-P01-C08-S01-R01, A-P01-C08-S01-R03, A-P01-C08-S01-R05, A-P01-C09-S01-R05, A-P01-C10-S01-R10, B-P02-C12-S01-R03, B-P02-C12-S01-R05, B-P02-C12-S01-R07, B-P02-C12-S03-R01, B-P02-C12-S03-R02, B-P02-C12-S03-R03, B-P02-C13-S01-R01, B-P02-C13-S01-R06, B-P02-C13-S01-R07, B-P02-C13-S02-R02, B-P02-C13-S02-R03, B-P02-C13-S02-R04, B-P02-C13-S02-R05, B-P02-C15-S02-R02, B-P02-C15-S02-R03, B-P02-C17-S01-R05, B-P02-C17-S01-R06, B-P02-C17-S01-R07, B-P02-C17-S01-R12, B-P02-C17-S01-R13,
+B-P02-C17-S01-R14, B-P02-C18-S01-R03, B-P02-C19-S01-R01, B-P02-C20-S01-R02, B-P02-C20-S01-R04, B-P02-C20-S01-R05, B-P02-C20-S01-R06, B-P03-C21-S01-R03, B-P03-C22-S01-R02, B-P03-C22-S01-R04, B-P03-C22-S01-R07, B-P03-C22-S01-R11, B-P03-C22-S01-R12, B-P03-C22-S01-R14, B-P03-C22-S01-R16, B-P03-C22-S01-R17, B-P03-C22-S01-R18, B-P03-C22-S01-R19, B-P03-C22-S01-R23, B-P03-C22-S02-R03, B-P03-C22-S02-R05, B-P03-C22-S04-R02, B-P03-C24-S01-R02, B-P03-C24-S01-R03, B-P03-C25-S01-R02, B-P03-C25-S02-R02, B-P03-C25-S02-R10, B-P03-C26-S01-R03, B-P03-C26-S02-R03, B-P03-C26-S02-R05,
+B-P03-C28-S01-R01, B-P03-C30-S01-R05, B-P03-C30-S01-R06, B-P03-C31-S01-R01, B-P03-C31-S02-R03, B-P03-C31-S02-R06, B-P03-C31-S02-R07, B-P03-C31-S02-R08, B-P03-C31-S02-R09, B-P03-C32-S01-R03, B-P03-C33-S01-R03, B-P03-C34-S01-R01, B-P03-C34-S01-R02, B-P03-C34-S01-R03, B-P04-C35-S01-R05, B-P04-C35-S01-R07, B-P04-C35-S01-R09, B-P04-C35-S01-R11, B-P04-C35-S02-R06, B-P04-C35-S02-R07, B-P04-C35-S02-R08, B-P04-C35-S02-R11, B-P04-C35-S02-R12, B-P04-C35-S02-R17, B-P04-C35-S03-R07, B-P04-C36-S01-R01, B-P04-C36-S01-R02, B-P04-C36-S01-R03, B-P04-C36-S01-R04, B-P04-C36-S01-R05,
+B-P04-C36-S01-R06, B-P04-C36-S01-R07, B-P04-C36-S01-R09, B-P04-C36-S02-R01, B-P04-C36-S03-R02, B-P04-C37-S01-R07, B-P04-C37-S01-R11, B-P04-C37-S01-R12, B-P04-C37-S01-R13, B-P04-C37-S01-R14, B-P04-C37-S01-R15, B-P04-C37-S01-R16, B-P04-C37-S02-R01, B-P04-C38-S02-R04, B-P04-C38-S02-R05, B-P04-C39-S01-R03, B-P04-C39-S01-R04, B-P04-C39-S01-R06, B-P04-C39-S01-R07, B-P04-C39-S01-R11, B-P04-C39-S01-R17, B-P04-C39-S02-R04, B-P04-C39-S03-R07, B-P04-C39-S03-R09, B-P04-C39-S03-R17, B-P04-C39-S03-R18, B-P04-C39-S03-R19, B-P04-C39-S03-R20, B-P04-C39-S03-R21, B-P04-C40-S02-R01,
+B-P04-C40-S02-R02, B-P04-C40-S02-R11, B-P05-C42-S01-R01, B-P05-C42-S01-R02, B-P05-C43-S01-R02, B-P05-C43-S01-R03, B-P05-C43-S01-R04, B-P05-C44-S01-R02, B-P05-C44-S02-R01, B-P05-C46-S01-R10, B-P05-C46-S01-R11, B-P05-C46-S01-R12, B-P05-C46-S02-R02, B-P05-C46-S02-R03, B-P05-C46-S03-R01, B-P05-C46-S03-R02, B-P05-C46-S04-R03, B-P05-C47-S01-R01, B-P05-C48-S01-R02, B-P05-C48-S01-R03, B-P05-C48-S02-R02, C-P06-C49-S01-R02, C-P06-C49-S01-R05, C-P06-C49-S01-R06, C-P06-C49-S01-R07, C-P06-C49-S02-R02, C-P06-C49-S02-R05, C-P06-C49-S02-R06, C-P06-C50-S01-R04, C-P06-C50-S01-R08,
+C-P06-C50-S01-R09, C-P06-C50-S02-R04, C-P06-C51-S01-R04, C-P06-C51-S01-R06, C-P06-C51-S01-R07, C-P06-C51-S01-R08, C-P06-C51-S02-R01, C-P06-C51-S02-R02, C-P06-C51-S02-R05, C-P06-C52-S01-R02, C-P06-C52-S01-R03, C-P06-C52-S01-R04, C-P06-C52-S01-R05, C-P06-C52-S01-R08, C-P06-C52-S01-R09, C-P06-C52-S01-R10, C-P06-C52-S02-R01, C-P06-C52-S02-R02, C-P06-C52-S02-R03, C-P06-C52-S02-R04, C-P06-C53-S01-R03, C-P07-C54-S01-R03, C-P07-C54-S02-R03, C-P07-C55-S01-R03, C-P07-C55-S01-R06, C-P07-C55-S01-R08, C-P07-C55-S02-R06, C-P07-C55-S02-R07, C-P07-C55-S03-R01, C-P07-C55-S03-R04,
+C-P07-C55-S03-R06, C-P07-C57-S01-R03, C-P07-C57-S01-R05, C-P07-C57-S02-R01, C-P08-C58-S01-R01, C-P08-C58-S01-R03, C-P08-C58-S02-R03, C-P08-C58-S02-R05, C-P08-C59-S01-R02, C-P08-C59-S01-R04, C-P08-C59-S01-R05, C-P08-C59-S01-R07, C-P08-C59-S01-R09, C-P08-C59-S02-R04, C-P08-C59-S02-R05, C-P08-C59-S02-R07, C-P08-C60-S01-R01, C-P08-C60-S01-R02, C-P08-C60-S01-R03, C-P08-C60-S01-R04, C-P08-C60-S01-R06, C-P08-C60-S01-R07, C-P08-C61-S01-R01, C-P08-C61-S01-R02, C-P08-C61-S01-R03, C-P08-C61-S01-R04, C-P08-C62-S01-R02, C-P08-C62-S01-R03, C-P08-C63-S01-R01, C-P08-C63-S01-R02,
+C-P08-C63-S01-R03, D-P09-C64-S01-R02, D-P09-C64-S01-R03, D-P09-C64-S02-R04, D-P09-C64-S02-R05, D-P09-C64-S02-R06, D-P09-C65-S01-R02, D-P09-C65-S01-R03, D-P09-C65-S01-R04, D-P09-C65-S01-R05, D-P09-C65-S01-R07, D-P09-C65-S01-R08, D-P09-C65-S01-R09, D-P09-C65-S01-R10, D-P09-C65-S01-R11, D-P09-C65-S01-R12, D-P09-C65-S02-R01, D-P09-C65-S02-R02, D-P09-C65-S03-R01, D-P09-C65-S03-R02, D-P09-C65-S03-R03, D-P09-C65-S03-R04, D-P09-C65-S03-R05, D-P09-C65-S03-R06, D-P09-C66-S01-R01, D-P09-C66-S01-R02, D-P09-C66-S02-R01, D-P09-C66-S02-R02, D-P09-C66-S02-R03, D-P09-C66-S02-R04,
+D-P09-C67-S01-R03, E-P10-C68-S01-R02, E-P10-C68-S01-R03, E-P10-C68-S01-R05, E-P10-C68-S01-R07, E-P10-C68-S01-R13, E-P10-C68-S01-R17, E-P10-C69-S01-R01, E-P10-C69-S01-R02, E-P10-C69-S01-R03, E-P10-C70-S01-R02, E-P10-C70-S01-R06, E-P10-C70-S01-R08, E-P10-C70-S01-R09, E-P10-C71-S01-R07, E-P10-C71-S02-R04, E-P10-C71-S02-R07, E-P10-C71-S02-R08, E-P10-C71-S02-R09, E-P10-C72-S01-R01, E-P10-C72-S01-R02, E-P10-C72-S01-R03, E-P10-C72-S01-R04, E-P10-C72-S01-R05, E-P10-C72-S01-R06, E-P10-C72-S01-R07, E-P10-C72-S01-R08, E-P10-C72-S01-R09, E-P10-C72-S02-R01, E-P10-C72-S02-R02,
+E-P10-C72-S02-R03, E-P10-C73-S01-R01, E-P10-C73-S01-R04, E-P10-C73-S01-R05, E-P10-C73-S01-R06, E-P10-C73-S01-R07, E-P10-C73-S02-R01, E-P10-C74-S01-R01, E-P10-C74-S01-R05, E-P10-C74-S01-R06, E-P10-C75-S01-R02, E-P10-C75-S01-R03, E-P10-C75-S01-R04, E-P10-C75-S01-R06, E-P10-C75-S01-R09, E-P10-C75-S01-R10, E-P10-C75-S01-R11, E-P10-C75-S02-R04, E-P10-C76-S01-R01, E-P10-C76-S01-R02, E-P10-C76-S01-R03, E-P10-C76-S01-R04, E-P11-C77-S01-R02, E-P11-C77-S01-R04, E-P11-C77-S01-R05, E-P11-C77-S02-R02, E-P11-C77-S02-R03, E-P11-C77-S02-R04, E-P11-C78-S01-R05, E-P11-C78-S01-R06,
+E-P11-C78-S01-R07, E-P11-C78-S01-R19, E-P11-C78-S01-R20, E-P11-C78-S01-R22, E-P11-C78-S01-R23, E-P11-C78-S01-R26, E-P11-C78-S01-R31, E-P11-C78-S01-R35, E-P11-C78-S02-R03, E-P11-C78-S02-R07, E-P11-C78-S03-R02, E-P11-C78-S03-R03, E-P11-C79-S01-R08, E-P11-C79-S01-R09, E-P11-C79-S02-R05, E-P11-C79-S02-R06, E-P11-C79-S02-R07, E-P11-C79-S02-R08, E-P11-C79-S02-R09, E-P11-C80-S01-R01, E-P11-C80-S01-R02, E-P11-C80-S01-R03, E-P11-C80-S01-R04, E-P11-C81-S01-R02, E-P11-C81-S01-R03, E-P11-C81-S01-R04, E-P11-C81-S01-R06, E-P11-C81-S01-R07, E-P11-C81-S01-R08, E-P11-C82-S01-R05,
+E-P11-C82-S01-R06, E-P11-C83-S01-R01, E-P11-C83-S01-R02, E-P11-C83-S01-R03, E-P11-C83-S01-R04, E-P11-C83-S01-R08, E-P11-C83-S01-R09, E-P11-C83-S01-R11, E-P11-C83-S01-R14, E-P11-C83-S01-R15, E-P11-C84-S01-R01, E-P11-C84-S01-R03, E-P11-C84-S01-R04, E-P11-C84-S01-R05, E-P11-C84-S01-R06, E-P11-C84-S01-R08, E-P11-C84-S01-R09, E-P11-C85-S01-R02, E-P11-C85-S01-R03, E-P11-C85-S01-R04, E-P11-C85-S01-R05, E-P11-C85-S01-R07, E-P11-C85-S01-R08, E-P11-C85-S01-R09, E-P11-C86-S01-R01, E-P11-C86-S01-R08, E-P11-C86-S01-R09, E-P11-C86-S01-R10, E-P11-C86-S01-R14, E-P11-C86-S01-R15,
+E-P11-C86-S01-R22, E-P11-C86-S01-R23, E-P11-C86-S01-R24, E-P11-C86-S01-R25, E-P11-C86-S01-R26, E-P11-C86-S01-R27, E-P11-C86-S01-R28, E-P11-C86-S01-R30, E-P11-C86-S01-R31, E-P11-C86-S01-R32, E-P11-C86-S01-R35, E-P11-C86-S01-R36, E-P11-C86-S02-R01, E-P12-C87-S01-R01, E-P12-C87-S01-R05, E-P12-C87-S01-R06, E-P12-C87-S01-R08, E-P12-C87-S01-R09, E-P12-C87-S01-R12, E-P12-C87-S01-R13, E-P12-C87-S01-R16, E-P12-C87-S01-R17, E-P12-C87-S01-R19, E-P12-C88-S01-R03, E-P12-C88-S01-R04, E-P12-C88-S01-R07, E-P12-C88-S01-R08, E-P12-C88-S01-R09, E-P12-C88-S01-R10, E-P12-C88-S01-R11,
+E-P12-C88-S01-R17, E-P12-C88-S01-R18, E-P12-C89-S01-R01, E-P12-C89-S01-R02, E-P12-C89-S01-R03, E-P12-C89-S01-R04, E-P12-C89-S01-R05, E-P12-C89-S01-R06, E-P12-C89-S01-R07, E-P12-C89-S01-R08, E-P12-C89-S01-R09, E-P12-C89-S01-R13, E-P12-C89-S01-R15, E-P12-C89-S01-R16, E-P12-C89-S01-R17, E-P12-C89-S01-R18, E-P12-C90-S01-R03, E-P12-C90-S01-R04, E-P12-C90-S01-R05, E-P12-C90-S01-R07, E-P12-C90-S01-R12, E-P12-C92-S01-R04
 
 ================================================================================
-L3_ENTERPRISE_REGULATED (172 RULES)
+L3_ENTERPRISE_REGULATED (144 RULES)
 ================================================================================
-A-P01-C01-S01-R02, A-P01-C01-S01-R05, A-P01-C02-S01-R14, A-P01-C02-S02-R01, A-P01-C02-S02-R03, A-P01-C02-S02-R04, A-P01-C03-S01-R10, A-P01-C05-S01-R03, A-P01-C05-S01-R08, A-P01-C06-S01-R11, A-P01-C07-S02-R04, A-P01-C07-S02-R06, A-P01-C08-S01-R04, A-P01-C09-S01-R04, A-P01-C09-S01-R06, A-P01-C10-S01-R01, A-P01-C10-S01-R02, A-P01-C10-S01-R03, A-P01-C10-S01-R05, A-P01-C10-S01-R06, A-P01-C10-S01-R07, A-P01-C10-S01-R08, A-P01-C10-S01-R09, A-P01-C10-S01-R11, A-P01-C10-S01-R12, A-P01-C10-S01-R13, A-P01-C10-S02-R01, A-P01-C10-S02-R02, A-P01-C10-S02-R03, A-P01-C10-S02-R04,
-A-P01-C10-S02-R05, A-P01-C10-S02-R06, A-P01-C10-S02-R07, A-P01-C10-S02-R08, A-P01-C10-S02-R09, A-P01-C10-S03-R01, A-P01-C10-S03-R02, A-P01-C10-S03-R03, B-P02-C13-S02-R07, B-P03-C22-S01-R21, B-P03-C22-S01-R22, B-P03-C23-S02-R01, B-P03-C23-S02-R02, B-P03-C25-S02-R05, B-P04-C35-S01-R08, B-P04-C36-S01-R08, B-P04-C36-S03-R01, B-P04-C39-S02-R05, B-P04-C39-S03-R12, B-P04-C39-S03-R13, B-P04-C39-S03-R14, B-P04-C39-S03-R15, B-P04-C39-S03-R16, B-P04-C40-S02-R05, B-P04-C40-S02-R06, B-P04-C40-S02-R09, B-P04-C40-S02-R13, B-P04-C41-S01-R01, C-P06-C51-S01-R05, C-P06-C52-S01-R06,
-C-P06-C52-S01-R07, C-P07-C54-S01-R04, C-P07-C54-S01-R07, C-P07-C55-S02-R03, C-P07-C55-S02-R04, C-P07-C55-S02-R05, C-P07-C55-S02-R08, C-P07-C55-S02-R09, C-P07-C56-S01-R01, C-P07-C56-S01-R02, C-P07-C57-S01-R04, C-P08-C58-S01-R02, C-P08-C58-S01-R04, C-P08-C58-S01-R05, C-P08-C60-S01-R05, D-P09-C64-S02-R01, D-P09-C64-S02-R02, D-P09-C64-S02-R03, D-P09-C66-S01-R03, D-P09-C66-S01-R04, D-P09-C66-S01-R05, D-P09-C66-S01-R06, D-P09-C66-S02-R05, E-P10-C68-S01-R08, E-P10-C68-S01-R09, E-P10-C68-S01-R10, E-P10-C68-S01-R18, E-P10-C69-S01-R04, E-P10-C70-S01-R05, E-P10-C70-S01-R10,
-E-P10-C70-S01-R11, E-P10-C70-S01-R12, E-P10-C72-S01-R10, E-P10-C72-S02-R04, E-P10-C72-S02-R05, E-P10-C75-S01-R01, E-P10-C75-S01-R05, E-P10-C75-S01-R12, E-P11-C77-S01-R07, E-P11-C77-S01-R09, E-P11-C78-S01-R08, E-P11-C78-S01-R09, E-P11-C78-S01-R10, E-P11-C78-S01-R11, E-P11-C78-S01-R12, E-P11-C78-S01-R13, E-P11-C78-S01-R14, E-P11-C78-S01-R24, E-P11-C78-S01-R25, E-P11-C78-S02-R05, E-P11-C78-S02-R06, E-P11-C78-S02-R08, E-P11-C78-S02-R09, E-P11-C78-S03-R01, E-P11-C78-S03-R04, E-P11-C78-S03-R05, E-P11-C78-S03-R06, E-P11-C80-S01-R06, E-P11-C80-S01-R07, E-P11-C80-S01-R08,
-E-P11-C81-S01-R01, E-P11-C81-S01-R05, E-P11-C83-S01-R05, E-P11-C83-S01-R06, E-P11-C83-S01-R07, E-P11-C83-S01-R10, E-P11-C83-S01-R12, E-P11-C83-S01-R13, E-P11-C83-S01-R16, E-P11-C84-S01-R07, E-P11-C84-S01-R10, E-P11-C84-S01-R11, E-P11-C85-S01-R06, E-P11-C86-S01-R21, E-P12-C87-S01-R02, E-P12-C87-S01-R04, E-P12-C87-S01-R07, E-P12-C87-S01-R11, E-P12-C87-S01-R15, E-P12-C88-S01-R02, E-P12-C88-S01-R05, E-P12-C88-S01-R06, E-P12-C88-S01-R13, E-P12-C88-S01-R14, E-P12-C88-S01-R15, E-P12-C88-S01-R16, E-P12-C89-S01-R10, E-P12-C89-S01-R11, E-P12-C89-S01-R12, E-P12-C89-S01-R14,
-E-P12-C89-S01-R19, E-P12-C89-S01-R20, E-P12-C89-S01-R21, E-P12-C89-S01-R22, E-P12-C89-S01-R23, E-P12-C90-S01-R06, E-P12-C90-S01-R08, E-P12-C90-S01-R09, E-P12-C90-S01-R10, E-P12-C90-S01-R11, E-P12-C91-S01-R02, E-P12-C91-S01-R04, E-P12-C91-S01-R05, E-P12-C91-S01-R06, E-P12-C91-S01-R07, E-P12-C91-S01-R08, E-P12-C91-S01-R09, E-P12-C91-S01-R10, E-P12-C91-S01-R11, E-P12-C91-S01-R12, E-P12-C92-S01-R05, E-P12-C92-S01-R06
+A-P01-C02-S01-R14, A-P01-C02-S02-R01, A-P01-C02-S02-R03, A-P01-C02-S02-R04, A-P01-C03-S01-R10, A-P01-C05-S01-R08, A-P01-C06-S01-R11, A-P01-C07-S02-R04, A-P01-C07-S02-R06, A-P01-C09-S01-R04, A-P01-C10-S01-R07, A-P01-C10-S01-R09, A-P01-C10-S01-R13, A-P01-C10-S02-R01, A-P01-C10-S02-R02, A-P01-C10-S02-R03, A-P01-C10-S02-R04, A-P01-C10-S02-R05, A-P01-C10-S02-R06, A-P01-C10-S02-R07, A-P01-C10-S02-R08, A-P01-C10-S02-R09, B-P02-C13-S02-R07, B-P03-C22-S01-R21, B-P03-C23-S02-R01, B-P03-C23-S02-R02, B-P03-C25-S02-R05, B-P04-C35-S01-R08, B-P04-C36-S01-R08, B-P04-C36-S03-R01,
+B-P04-C39-S02-R05, B-P04-C39-S03-R12, B-P04-C39-S03-R13, B-P04-C39-S03-R14, B-P04-C39-S03-R15, B-P04-C39-S03-R16, B-P04-C40-S02-R09, B-P04-C40-S02-R13, B-P04-C41-S01-R01, C-P06-C51-S01-R05, C-P06-C52-S01-R06, C-P06-C52-S01-R07, C-P07-C54-S01-R04, C-P07-C54-S01-R07, C-P07-C55-S02-R03, C-P07-C55-S02-R05, C-P07-C55-S02-R08, C-P07-C56-S01-R01, C-P07-C56-S01-R02, C-P07-C57-S01-R04, C-P08-C58-S01-R02, C-P08-C58-S01-R04, C-P08-C58-S01-R05, C-P08-C60-S01-R05, D-P09-C64-S02-R01, D-P09-C64-S02-R02, D-P09-C64-S02-R03, D-P09-C66-S01-R04, D-P09-C66-S02-R05, E-P10-C68-S01-R08,
+E-P10-C68-S01-R09, E-P10-C68-S01-R10, E-P10-C68-S01-R18, E-P10-C69-S01-R04, E-P10-C70-S01-R05, E-P10-C70-S01-R10, E-P10-C70-S01-R11, E-P10-C72-S01-R10, E-P10-C72-S02-R04, E-P10-C72-S02-R05, E-P10-C75-S01-R01, E-P10-C75-S01-R05, E-P10-C75-S01-R12, E-P11-C77-S01-R07, E-P11-C77-S01-R09, E-P11-C78-S01-R08, E-P11-C78-S01-R09, E-P11-C78-S01-R10, E-P11-C78-S01-R11, E-P11-C78-S01-R12, E-P11-C78-S01-R13, E-P11-C78-S01-R14, E-P11-C78-S01-R24, E-P11-C78-S01-R25, E-P11-C78-S02-R06, E-P11-C78-S02-R08, E-P11-C78-S02-R09, E-P11-C78-S03-R01, E-P11-C78-S03-R04, E-P11-C78-S03-R05,
+E-P11-C78-S03-R06, E-P11-C80-S01-R06, E-P11-C80-S01-R08, E-P11-C81-S01-R01, E-P11-C81-S01-R05, E-P11-C83-S01-R05, E-P11-C83-S01-R06, E-P11-C83-S01-R07, E-P11-C83-S01-R10, E-P11-C83-S01-R12, E-P11-C83-S01-R13, E-P11-C83-S01-R16, E-P11-C84-S01-R07, E-P11-C84-S01-R10, E-P11-C84-S01-R11, E-P11-C85-S01-R06, E-P11-C86-S01-R21, E-P12-C87-S01-R02, E-P12-C87-S01-R07, E-P12-C87-S01-R11, E-P12-C87-S01-R15, E-P12-C88-S01-R02, E-P12-C88-S01-R05, E-P12-C88-S01-R06, E-P12-C88-S01-R13, E-P12-C88-S01-R14, E-P12-C88-S01-R15, E-P12-C88-S01-R16, E-P12-C89-S01-R10, E-P12-C89-S01-R11,
+E-P12-C89-S01-R12, E-P12-C89-S01-R14, E-P12-C89-S01-R19, E-P12-C89-S01-R20, E-P12-C89-S01-R21, E-P12-C89-S01-R22, E-P12-C89-S01-R23, E-P12-C90-S01-R06, E-P12-C90-S01-R08, E-P12-C90-S01-R09, E-P12-C90-S01-R10, E-P12-C90-S01-R11, E-P12-C91-S01-R02, E-P12-C91-S01-R04, E-P12-C91-S01-R05, E-P12-C91-S01-R06, E-P12-C91-S01-R07, E-P12-C91-S01-R08, E-P12-C91-S01-R09, E-P12-C91-S01-R10, E-P12-C91-S01-R11, E-P12-C91-S01-R12, E-P12-C92-S01-R05, E-P12-C92-S01-R06
 
 ================================================================================
-A. Build (113 RULES)
+A. Build (81 RULES)
 ================================================================================
 
 ################################################################################
-Parent 1 [P01] : Secure Development and Supply Chain (113 RULES)
+Parent 1 [P01] : Secure Development and Supply Chain (81 RULES)
 ################################################################################
 
-CATEGORY 1 [C01]: Secure Design and Threat Modeling (7 RULES)
+CATEGORY 1 [C01]: Secure Design and Threat Modeling (1 RULE)
 ================================------------------------------------------------
-
-[A-P01-C01-S01] : Threat Modeling & Security Architecture (6 Rules)
---------------------------------------------------------------------------------
-  MIN_TIER: L2_PRODUCTION_SAAS
-[A-P01-C01-S01-R01] [human] RULE: Establish in the pre-build application documentation a register highlighting all parts of the application where "dangerous functionality" is used before coding starts.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[A-P01-C01-S01-R02] [human] RULE: Establish and execute a secure development lifecycle (`SDLC`) integrating AppSec professionals from initial design onward to evaluate and specify security and privacy controls before coding begins.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[A-P01-C01-S01-R03] [human] RULE: Establish and mandate use of a vetted library of secure design patterns and paved-road components across the codebase.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[A-P01-C01-S01-R04] [human] RULE: Perform formal threat modeling during design for all critical parts of the application—specifically authentication, access control, business logic, and key application flows.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[A-P01-C01-S01-R05] [human] RULE: Incorporate threat modeling as a recurring team practice and educational tool to build a security mindset across engineers.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[A-P01-C01-S01-R06] [human] RULE: Embed explicit security requirements, threat constraints, and acceptance criteria directly into feature user stories before development starts.
-
 [A-P01-C01-S02] : Misuse & Abuse-Case Testing (1 Rules)
 --------------------------------------------------------------------------------
   MIN_TIER: L2_PRODUCTION_SAAS
 [A-P01-C01-S02-R01] [code] RULE: Write automated unit and integration tests compiling both positive use-cases and adversarial misuse-cases for every application tier, validating that all critical flows resist the documented threat model.
 
-CATEGORY 2 [C02]: Software Supply Chain Security (18 RULES)
+CATEGORY 2 [C02]: Software Supply Chain Security (16 RULES)
 ================================------------------------------------------------
 
-[A-P01-C02-S01] : Dependency & Package Vulnerability Management (14 Rules)
+[A-P01-C02-S01] : Dependency & Package Vulnerability Management (12 Rules)
 --------------------------------------------------------------------------------
   MIN_TIER: L2_PRODUCTION_SAAS
-[A-P01-C02-S01-R01] [human] RULE: Establish in the pre-build application documentation an explicit risk-based remediation time frame policy for vulnerable third-party component versions and routine update cadences for libraries in general before coding starts, to minimize risk from third-party components.
-  MIN_TIER: L2_PRODUCTION_SAAS
 [A-P01-C02-S01-R02] [ci] RULE: Establish and maintain a pre-build inventory catalog, such as a Software Bill of Materials (SBOM), covering all third-party libraries in use before coding starts, ensuring all components originate from pre-defined, trusted, and continually maintained repositories.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[A-P01-C02-S01-R03] [human] RULE: Establish in the pre-build application documentation an explicit register highlighting all third-party libraries classified as "risky components" before coding starts.
   MIN_TIER: L2_PRODUCTION_SAAS
 [A-P01-C02-S01-R04] [ci] RULE: Enforce dependency version pinning and automated upgrade gates so the application only contains third-party components within their documented update and vulnerability remediation time frames.
   MIN_TIER: L2_PRODUCTION_SAAS
@@ -122,33 +99,21 @@ CATEGORY 2 [C02]: Software Supply Chain Security (18 RULES)
   MIN_TIER: L3_ENTERPRISE_REGULATED
 [A-P01-C02-S02-R04] [ci] RULE: Use cryptographic digital signatures or equivalent strong integrity verification mechanisms to confirm all software, updates, and sensitive data originate from the expected trusted source and have not been tampered with.
 
-CATEGORY 3 [C03]: CI/CD Pipeline Security (16 RULES)
+CATEGORY 3 [C03]: CI/CD Pipeline Security (10 RULES)
 ================================------------------------------------------------
 
-[A-P01-C03-S01] : Build & Pipeline Hardening (16 Rules)
+[A-P01-C03-S01] : Build & Pipeline Hardening (10 Rules)
 --------------------------------------------------------------------------------
-  MIN_TIER: L2_PRODUCTION_SAAS
-[A-P01-C03-S01-R01] [human] RULE: Keep CI/CD runners, IDEs, and all other developer tooling updated regularly on a defined patching cadence.
   MIN_TIER: L2_PRODUCTION_SAAS
 [A-P01-C03-S01-R02] [ci] RULE: Roll out component and system updates incrementally using staged rollouts or canary deployments rather than deploying simultaneously across all systems, limiting blast radius if a trusted vendor is compromised.
   MIN_TIER: L2_PRODUCTION_SAAS
 [A-P01-C03-S01-R03] [ci] RULE: Harden, inventory, and apply change-control governance to all CI/CD settings across all build tools and pipelines.
   MIN_TIER: L2_PRODUCTION_SAAS
-[A-P01-C03-S01-R04] [human] RULE: Harden and enforce access controls, branch protections, and audit logging on all source code repositories.
-  MIN_TIER: L2_PRODUCTION_SAAS
 [A-P01-C03-S01-R05] [infra] RULE: Isolate and harden sandbox areas used during development, testing, and untrusted build steps with network and privilege boundaries.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[A-P01-C03-S01-R06] [human] RULE: Harden developer IDE configurations by restricting untrusted extensions/plugins, disabling unsafe auto-execution hooks, and maintaining patched IDE versions.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[A-P01-C03-S01-R07] [human] RULE: Vet, scope permissions for, and continuously audit all third-party integrations such as `SaaS` tools connected to code, build, or deployment pipelines.
   MIN_TIER: L1_MVP
 [A-P01-C03-S01-R08] [ci] RULE: Protect code repositories strictly—including banning checked-in secrets, enforcing branch protection rules, and maintaining verified repository backups.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[A-P01-C03-S01-R09] [human] RULE: Secure developer workstations via regular OS/app patching, mandatory multi-factor authentication (`MFA`), endpoint security monitoring, and disk/access hardening.
   MIN_TIER: L3_ENTERPRISE_REGULATED
 [A-P01-C03-S01-R10] [ci] RULE: Harden build servers and CI/CD infrastructure with strict separation of duties, least-privilege access control, cryptographically signed builds, environment-scoped secrets, and tamper-evident logs.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[A-P01-C03-S01-R11] [human] RULE: Enforce mandatory peer review and approval workflows for all code and configuration changes prior to merge or deployment to prevent unauthorized or malicious code/config injection.
   MIN_TIER: L2_PRODUCTION_SAAS
 [A-P01-C03-S01-R12] [ci] RULE: Harden CI/CD pipeline segregation, configuration, and access control so code integrity is preserved end-to-end across build and deploy stages.
   MIN_TIER: L2_PRODUCTION_SAAS
@@ -170,25 +135,17 @@ CATEGORY 4 [C04]: Infrastructure-as-Code Security (2 RULES)
   MIN_TIER: L2_PRODUCTION_SAAS
 [A-P01-C04-S01-R02] [ci] RULE: Apply automated policy-as-code infrastructure gates (`Checkov`, `tfsec`, `OPA`/`Conftest`, `KICS`, `kube-linter`) uniformly across **all** IaC, Kubernetes, container, and serverless definitions (extending `[A-P01-C08-S01-R03]` to human-authored as well as AI-authored infrastructure) so misconfigured IAM roles, public buckets, `IMDSv1`, or privileged pods block merge prior to deployment.
 
-CATEGORY 5 [C05]: AI Coding Assistant Security (IDE) (9 RULES)
+CATEGORY 5 [C05]: AI Coding Assistant Security (IDE) (5 RULES)
 ================================------------------------------------------------
 
-[A-P01-C05-S01] : Prompt Secret Hygiene & PR Code Validation (9 Rules)
+[A-P01-C05-S01] : Prompt Secret Hygiene & PR Code Validation (5 Rules)
 --------------------------------------------------------------------------------
   MIN_TIER: L1_MVP
 [A-P01-C05-S01-R01] [ci] RULE: Publish written guidance prohibiting secrets, credentials, PII, or classified data in any prompt sent to an AI tool, and enforce the rule technically across pre-commit hooks, IDE integrations, and CI pipelines.
   MIN_TIER: L2_PRODUCTION_SAAS
-[A-P01-C05-S01-R02] [human] RULE: Deploy automated technical controls (client-side redaction, approved context filters, or secret scanners with pre-prompt hooks) to strip sensitive material from every context window before transmission to an AI tool.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[A-P01-C05-S01-R03] [human] RULE: Scan all on-disk session records produced by approved AI coding agents for credential material on a defined schedule strictly shorter than the record retention period.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[A-P01-C05-S01-R04] [human] RULE: Mandate code review by a qualified human engineer for all AI-generated code, enforcing separation of duties so neither the identity requesting the AI generation nor the AI agent itself satisfies the human review requirement.
-  MIN_TIER: L2_PRODUCTION_SAAS
 [A-P01-C05-S01-R05] [ci] RULE: Execute automated security testing—SAST, IAST, DAST, secret scanning, IaC scanning, and SCA—on every pull request containing AI-generated code, enabling AI-attribution-aware scanner rules wherever supported.
   MIN_TIER: L2_PRODUCTION_SAAS
 [A-P01-C05-S01-R06] [ci] RULE: Block pull requests containing AI-generated code from merging whenever an automated scan reports a critical security finding (`CVSS >= 9.0` or equivalent organizational severity threshold), permitting bypass solely via a written exception approved by an authorized human.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[A-P01-C05-S01-R07] [human] RULE: Require an elevated review threshold (two-person review, security-team sign-off, or stricter) when AI generates or modifies security-critical files, including authentication, authorization, and cryptography code, IAM policy, CI/CD workflow definitions, deployment manifests, and sandbox or network policy artifacts.
   MIN_TIER: L3_ENTERPRISE_REGULATED
 [A-P01-C05-S01-R08] [code] RULE: Cover security-critical behaviors of AI-generated code—specifically input validation, authorization logic, and deserialization safety—with differential fuzz testing or property-based tests before merge.
   MIN_TIER: L2_PRODUCTION_SAAS
@@ -259,10 +216,10 @@ CATEGORY 7 [C07]: Fork-PR CI/CD and Adversarial AI Detection (14 RULES)
   MIN_TIER: L3_ENTERPRISE_REGULATED
 [A-P01-C07-S02-R06] [ci] RULE: Include structural AST profiling and stylometric or entropy-based heuristics in PR analytics to flag suspected LLM-generated code patterns, paired with accepted compensating controls—mandatory human review on flagged PRs, sandboxed execution of suspect payloads, and deferred merge until additional signals accrue—while detection matures.
 
-CATEGORY 8 [C08]: AI-Generated IaC and Pipeline Security (5 RULES)
+CATEGORY 8 [C08]: AI-Generated IaC and Pipeline Security (4 RULES)
 ================================------------------------------------------------
 
-[A-P01-C08-S01] : AI-Generated Infrastructure & Pipeline Artifacts (5 Rules)
+[A-P01-C08-S01] : AI-Generated Infrastructure & Pipeline Artifacts (4 Rules)
 --------------------------------------------------------------------------------
   MIN_TIER: L2_PRODUCTION_SAAS
 [A-P01-C08-S01-R01] [ci] RULE: Label and track all AI-generated or AI-modified infrastructure and pipeline artifacts across IaC (`Terraform`, `CloudFormation`, `Pulumi`, `Bicep`), CI/CD workflow files (`GitHub Actions`, `GitLab CI`, `Jenkinsfile`, `Argo Workflows`, `Tekton`), container and orchestration manifests (`Dockerfile`, `Kubernetes`, `Helm`), and security policy artifacts (`IAM`, `OPA/Rego`, `NetworkPolicy`, admission controllers).
@@ -270,15 +227,13 @@ CATEGORY 8 [C08]: AI-Generated IaC and Pipeline Security (5 RULES)
 [A-P01-C08-S01-R02] [ci] RULE: Require explicit human review and approval for all AI-generated infrastructure and pipeline configurations before execution in any environment beyond a hermetic sandbox.
   MIN_TIER: L2_PRODUCTION_SAAS
 [A-P01-C08-S01-R03] [ci] RULE: Enforce policy-as-code checks (`OPA`, `Conftest`, `Checkov`, `tfsec`, `KICS`, `kube-linter`) on AI-generated infrastructure and workflow changes at a level equal to or stricter than human-authored changes, blocking promotion on any policy violation.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[A-P01-C08-S01-R04] [human] RULE: Require both dual control and mandatory security-team review for any change—human or AI—to high-impact pipeline trigger and trust configurations, including `GitHub Actions` `pull_request_target` and `workflow_run`, self-hosted runner labels, workflow `permissions:` blocks, `OIDC` trust policies, and secret-environment mappings.
   MIN_TIER: L2_PRODUCTION_SAAS
 [A-P01-C08-S01-R05] [infra] RULE: Run continuous drift detection comparing deployed infrastructure and live workflow configurations against signed, AI-attributed baselines, raising alerts on any unauthorized modification.
 
-CATEGORY 9 [C09]: Autonomous CI Coding Agent Security (6 RULES)
+CATEGORY 9 [C09]: Autonomous CI Coding Agent Security (5 RULES)
 ================================------------------------------------------------
 
-[A-P01-C09-S01] : Autonomous CI Agents & Rapid Secret/Identity Revocation (6 Rules)
+[A-P01-C09-S01] : Autonomous CI Agents & Rapid Secret/Identity Revocation (5 Rules)
 --------------------------------------------------------------------------------
   MIN_TIER: L1_MVP
 [A-P01-C09-S01-R01] [ci] RULE: Prohibit autonomous agents from approving, merging, signing, or deploying artifacts they themselves generated, enforcing this technically across the source-control system, CI system, and artifact registry rather than relying on policy alone.
@@ -290,38 +245,18 @@ CATEGORY 9 [C09]: Autonomous CI Coding Agent Security (6 RULES)
 [A-P01-C09-S01-R04] [ci] RULE: Enforce separation of duties across every stage of an AI-generated change so generation, review, approval, and deployment are each performed by a distinct principal (human or system).
   MIN_TIER: L2_PRODUCTION_SAAS
 [A-P01-C09-S01-R05] [infra] RULE: Rotate automatically any secret that touched a workflow run associated with a suspicious PR, prompt-injection event, or AI-agent anomaly—or was discovered in an agent session record—and notify downstream issuers (cloud IAM, package registries, signing-key custodians) of the rotation.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[A-P01-C09-S01-R06] [human] RULE: Implement rapid revocation and quarantine capabilities for AI agent identities (keys, tokens, `OIDC` trust grants) backed by a documented target time-to-revoke tested at least once a year.
 
-CATEGORY 10 [C10]: AI-SDLC Governance, Provenance and Drills (25 RULES)
+CATEGORY 10 [C10]: AI-SDLC Governance, Provenance and Drills (13 RULES)
 ================================------------------------------------------------
 
-[A-P01-C10-S01] : AI-SDLC Workflow & Qualification (13 Rules)
+[A-P01-C10-S01] : AI-SDLC Workflow & Qualification (4 Rules)
 --------------------------------------------------------------------------------
   MIN_TIER: L3_ENTERPRISE_REGULATED
-[A-P01-C10-S01-R01] [human] RULE: Publish and enforce a written AI-assisted secure-coding workflow specifying when AI tools may generate, refactor, or review code, and naming approved tools, prohibited use cases, and permitted input data classifications.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[A-P01-C10-S01-R02] [human] RULE: Cover every SSDLC phase in the AI workflow—from design and implementation through code review, testing, deployment, and post-deployment monitoring—explicitly naming mandatory security gates that remain enforced regardless of AI involvement.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[A-P01-C10-S01-R03] [human] RULE: Document all adversarial-AI threat scenarios the workflow is designed to mitigate—explicitly including prompt injection delivered through PR content, AI-generated supply-chain payloads, autonomous agents approving their own work, fork-PR secret exfiltration, and compromise of the model supply chain—mapped to active controls.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[A-P01-C10-S01-R04] [human] RULE: Collect security and quality metrics on AI-produced and AI-mediated code—such as vulnerability density, mean-time-to-detect, AI-attributable defect rate, prompt-injection detection rate, and fork-PR rejection rate—and compare them continuously against a human-only baseline.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[A-P01-C10-S01-R05] [human] RULE: Create and maintain a threat model for every AI tool (assistants, reviewers, agents, and MCP servers) covering misuse, model inversion, training-data leakage, prompt injection from untrusted input, insecure output handling, excessive agency, and inherited dependency-chain risk.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[A-P01-C10-S01-R06] [human] RULE: Conduct and document a written security evaluation for each AI tool covering local components (static and dynamic analysis), SaaS endpoints (TLS, AuthN/AuthZ, logging, data residency), and the vendor's model supply chain (training-data provenance, fine-tune history, RAG sources).
-  MIN_TIER: L3_ENTERPRISE_REGULATED
 [A-P01-C10-S01-R07] [ci] RULE: Execute adversarial robustness testing on each AI tool before onboarding and repeat it after any material change to the model or system prompts, covering automated prompt-injection probes, jailbreak suites, and indirect-injection corpora delivered via realistic PR and issue surfaces.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[A-P01-C10-S01-R08] [human] RULE: Perform AI tool evaluations under a recognized framework (`NIST AI RMF`, `NIST AI 600-1` Generative AI Profile, or `ISO/IEC 42001`), and repeat evaluations after any major version change, vendor incident, or new threat intelligence relevant to the tool class.
   MIN_TIER: L3_ENTERPRISE_REGULATED
 [A-P01-C10-S01-R09] [infra] RULE: Encrypt all prompts and AI responses in transit and at rest, enforce retention lifetimes per the data-classification policy, and cryptographically separate tenants and projects from each other.
   MIN_TIER: L2_PRODUCTION_SAAS
 [A-P01-C10-S01-R10] [code] RULE: Provide mechanisms for developers and reviewers to flag insecure or non-compliant AI suggestions and track every flag to verified closure with links backward to the originating prompt/response and forward to all downstream artifacts. TEST: Flag-lifecycle integration test: File a test security flag on an AI suggestion and assert tracking records link backward to the originating prompt/response IDs and forward to downstream commits/artifacts, rejecting closure until remediation verification passes.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[A-P01-C10-S01-R11] [human] RULE: Feed aggregated insecurity feedback periodically into system-prompt updates or retrieval-augmented generation (RAG) grounded in vetted secure-coding corpora (`OWASP Cheat Sheets` and internal coding standards), and additionally perform fine-tuning on that same feedback corpus wherever the organization controls model training infrastructure.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[A-P01-C10-S01-R12] [human] RULE: Execute scheduled red-team exercises targeting the AI tooling itself—covering direct and indirect prompt-injection probes via realistic PR, issue, and comment surfaces, jailbreak corpora, and supply-chain payload generation—and remediate findings under tracked severity SLAs.
   MIN_TIER: L3_ENTERPRISE_REGULATED
 [A-P01-C10-S01-R13] [ci] RULE: Run a closed-loop evaluation harness executing security regression tests after every fine-tune, system-prompt change, or model upgrade, blocking deployment unless security metrics meet or exceed the prior baseline.
 
@@ -346,21 +281,12 @@ CATEGORY 10 [C10]: AI-SDLC Governance, Provenance and Drills (25 RULES)
   MIN_TIER: L3_ENTERPRISE_REGULATED
 [A-P01-C10-S02-R09] [ci] RULE: Reject artifacts carrying incomplete, inconsistent, or unverifiable origin and generation metadata on the verifier side prior to merge or deployment—enforced against the `SLSA` attestation/proof model and `ISO/IEC 42001` verification criteria—and log every rejection event for trend tracking.
 
-[A-P01-C10-S03] : Incident Playbooks & Drills (3 Rules)
---------------------------------------------------------------------------------
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[A-P01-C10-S03-R01] [human] RULE: Maintain a documented incident-response playbook for AI-in-pipeline compromise covering at minimum revoking AI-agent credentials, rotating every secret that touched the compromised workflow run, quarantining compromised artifacts, notifying downstream consumers, notifying regulators where applicable, and preserving prompts, responses, and audit logs for forensics.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[A-P01-C10-S03-R02] [human] RULE: Use build provenance and AI BOM records during incident response to identify every downstream artifact produced under a suspect AI agent or compromised pipeline run for targeted recall, rebuild, or quarantine.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[A-P01-C10-S03-R03] [human] RULE: Test automated remediation in annual tabletop/live-fire exercises (at least once a year) explicitly covering a prompt-injected reviewer bot, fork-PR secret exfiltration, and an AI-generated malicious workflow file.
-
 ================================================================================
-B. Application (367 RULES)
+B. Application (346 RULES)
 ================================================================================
 
 ################################################################################
-Parent 2 [P02] : Code and Content Handling (77 RULES)
+Parent 2 [P02] : Code and Content Handling (71 RULES)
 ################################################################################
 
 CATEGORY 11 [C11]: Input Decoding and Output Encoding (5 RULES)
@@ -438,17 +364,13 @@ CATEGORY 12 [C12]: Injection Defense (22 RULES)
   MIN_TIER: L1_MVP
 [B-P02-C12-S03-R04] [code] RULE: Write JavaScript/TypeScript code to prevent prototype pollution by using `Set()` or `Map()` (or null-prototype objects and explicit `__proto__`/`constructor`/`prototype` key guards) instead of unprotected object literals for dynamic keys, merges, or lookups.
 
-CATEGORY 13 [C13]: Business Logic and Validation (14 RULES)
+CATEGORY 13 [C13]: Business Logic and Validation (11 RULES)
 ================================------------------------------------------------
 
-[B-P02-C13-S01] : Input & Numeric Validation (7 Rules)
+[B-P02-C13-S01] : Input & Numeric Validation (5 Rules)
 --------------------------------------------------------------------------------
   MIN_TIER: L2_PRODUCTION_SAAS
 [B-P02-C13-S01-R01] [code] RULE: Enforce sign, range, and input validation techniques to prevent integer overflows. TEST: Add boundary tests using minimum/maximum signed and unsigned integer values and arithmetic wrap-around cases to confirm overflow conditions are caught before allocation or indexing.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[B-P02-C13-S01-R02] [human] RULE: Define a pre-build input validation specification before coding starts that documents input validation rules for checking data items against expected structures—covering common data formats (such as credit card numbers, email addresses, and telephone numbers) as well as internal data formats.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[B-P02-C13-S01-R03] [human] RULE: Define a pre-build cross-field validation specification before coding starts documenting how to validate logical and contextual consistency of combined data items (such as checking that suburb and ZIP code match).
   MIN_TIER: L1_MVP
 [B-P02-C13-S01-R04] [code] RULE: Validate input to enforce business or functional expectations using positive validation against an allow list of values, patterns, and ranges, or comparison against an expected structure and logical limits per predefined rules; apply at L1 to input used for specific business or security decisions, and at L2 and up to all input. TEST: Add positive, boundary, and negative schema tests per input field asserting invalid types, out-of-range values, and non-allowlisted inputs fail validation.
   MIN_TIER: L1_MVP
@@ -458,10 +380,8 @@ CATEGORY 13 [C13]: Business Logic and Validation (14 RULES)
   MIN_TIER: L2_PRODUCTION_SAAS
 [B-P02-C13-S01-R07] [code] RULE: Validate variable types explicitly and perform strict equality and type-safe comparator operations throughout application code to prevent type juggling and type confusion vulnerabilities caused by implicit type assumptions. TEST: SAST linter checks fail on loose equality/comparison operators (`==`, `!=`), and negative boundary tests pass mismatched types (strings, arrays, objects, booleans, scientific-notation strings) asserting strict type rejection without coercion.
 
-[B-P02-C13-S02] : Business Logic Integrity (7 Rules)
+[B-P02-C13-S02] : Business Logic Integrity (6 Rules)
 --------------------------------------------------------------------------------
-  MIN_TIER: L2_PRODUCTION_SAAS
-[B-P02-C13-S02-R01] [human] RULE: Document a pre-build business logic specification before coding starts defining all expected business logic limits and validations, both per-user and globally across the application.
   MIN_TIER: L2_PRODUCTION_SAAS
 [B-P02-C13-S02-R02] [code] RULE: Enforce sequential step-order execution for business logic flows per user so requests process only in the expected step order without skipping steps. TEST: Run negative workflow tests invoking step N+1 directly, repeating prior steps, or jumping out of sequence to assert state-transition rejection.
   MIN_TIER: L2_PRODUCTION_SAAS
@@ -512,13 +432,11 @@ CATEGORY 16 [C16]: Request Context Isolation (2 RULES)
   MIN_TIER: L1_MVP
 [B-P02-C16-S01-R02] [code] RULE: Prohibit storing durable, financial, security, or cross-instance state—including orders, sessions, revocation lists, dispute evidence, slot/inventory holds, rate-limit buckets, distributed locks, and webhook deduplication records—in process-local in-memory structures (`Map`, `Set`, plain objects, arrays, or module-level caches) or silently falling back to in-memory storage when required backing-store credentials (`DATABASE_URL`, `REDIS_URL`, `SUPABASE_URL`, Firebase project config, `CONVEX_URL`) are absent; persist them in an external durable/shared store (SQL `UNIQUE` constraints/transactions, Firestore Admin SDK `runTransaction()` + `tx.create()`, Convex serializable mutations, or Redis atomic `SET NX EX`/`INCR`+`EXPIRE`) and fail closed on startup if required backing-store configuration is missing. In-memory fakes are permitted strictly inside test files (`tests/`, `*.test.*`, `*.spec.*`).
 
-CATEGORY 17 [C17]: File Upload Security (14 RULES)
+CATEGORY 17 [C17]: File Upload Security (13 RULES)
 ================================------------------------------------------------
 
-[B-P02-C17-S01] : File Type / Content Validation & Upload Metadata Hygiene (14 Rules)
+[B-P02-C17-S01] : File Type / Content Validation & Upload Metadata Hygiene (13 Rules)
 --------------------------------------------------------------------------------
-  MIN_TIER: L2_PRODUCTION_SAAS
-[B-P02-C17-S01-R01] [human] RULE: Document a pre-build file-handling specification before coding starts defining permitted file types, expected file extensions, and maximum size (including unpacked size) for each upload feature, plus how files are made safe for end-users to download and process (including exact application behavior when a malicious file is detected).
   MIN_TIER: L1_MVP
 [B-P02-C17-S01-R02] [code] RULE: Enforce strict file size limits so the application only accepts files of a size it can process without causing loss of performance or a denial-of-service attack. TEST: Submit files exceeding the maximum permitted byte size (plus chunked/streamed oversized uploads) and assert early 413/rejection before full buffering or processing.
   MIN_TIER: L1_MVP
@@ -570,10 +488,10 @@ CATEGORY 19 [C19]: Media and Document Parser Sandboxing (3 RULES)
   MIN_TIER: L1_MVP
 [B-P02-C19-S01-R03] [code] RULE: Restrict `FFmpeg` protocol handlers and container demuxers on untrusted audio/video processing: reject raw uploaded `HLS`/`DASH` playlist manifests (`m3u8`, `mpd`) unless parsed/rebuilt safely server-side, pass strict `-protocol_whitelist file,pipe` flags (blocking `http`, `https`, `tcp`, `subfile`, `concat:` SSRF and local-file read gadgets), and lock explicit input demuxer flags (`-f ...`) to verified magic-byte formats. TEST: Negative media tests upload disguised `.mp4`/`.avi` files containing `#EXT-X-KEY` `HLS` segments pointing to `http://169.254.169.254/` and `concat:/etc/passwd`, asserting `-protocol_whitelist` rejection with zero SSRF or file disclosure.
 
-CATEGORY 20 [C20]: Error Handling Security (8 RULES)
+CATEGORY 20 [C20]: Error Handling Security (6 RULES)
 ================================------------------------------------------------
 
-[B-P02-C20-S01] : Fail-Closed Error Handling & Safe Error Responses (8 Rules)
+[B-P02-C20-S01] : Fail-Closed Error Handling & Safe Error Responses (6 Rules)
 --------------------------------------------------------------------------------
   MIN_TIER: L1_MVP
 [B-P02-C20-S01-R01] [code] RULE: Return only a generic error message to consumers on any unexpected or security-sensitive error, ensuring zero exposure of internal system data including stack traces, database queries, secret keys, and tokens. TEST: Negative error-handling tests induce DB query failures, unhandled exceptions, auth failures, and key/token errors, asserting consumer responses contain only generic messages and zero stack traces, queries, keys, or tokens.
@@ -587,13 +505,9 @@ CATEGORY 20 [C20]: Error Handling Security (8 RULES)
 [B-P02-C20-S01-R05] [code] RULE: Design proactively for failure by catching every anticipated system error directly at its occurrence site—handling recovery safely, returning a clear user-safe error, logging the event, and alerting where justified—backed by a global fallback exception handler plus error-pattern monitoring/observability that detects repeated error spikes and automatically triggers defensive responses or blocking against automated scripts/bots probing error paths.
   MIN_TIER: L2_PRODUCTION_SAAS
 [B-P02-C20-S01-R06] [infra] RULE: Configure rate-based deduplication, sampling, or statistical aggregation of repeated identical errors (preserving error signature, occurrence count, and time window) in the external log collector, SIEM, or observability pipeline (e.g., OpenTelemetry Collector, Vector, Fluent Bit, Sentry/Datadog grouping) rather than unbounded in-memory application buffers, ensuring error floods cannot overwhelm log ingestion or blind security monitoring (OWASP A09:2025).
-  MIN_TIER: L2_PRODUCTION_SAAS
-[B-P02-C20-S01-R07] [human] RULE: Pair strict input validation (sanitizing/escaping unavoidable potentially hazardous inputs) with a single, strictly centralized error-handling, logging, monitoring, alerting, and global exception-handler pipeline—eliminating duplicate ad-hoc handlers—while creating explicit project security requirements for exception-handling advice and executing threat modeling and/or secure design review during design, code review or static analysis, and stress, performance, and penetration testing prior to release.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[B-P02-C20-S01-R08] [human] RULE: Standardize exceptional-condition handling across the organization wherever possible using uniform patterns and conventions so code review and security audits remain consistent and reliable.
 
 ################################################################################
-Parent 3 [P03] : Web, API and Integrations (101 RULES)
+Parent 3 [P03] : Web, API and Integrations (99 RULES)
 ################################################################################
 
 CATEGORY 21 [C21]: Static Hosting and Build Surface Hardening (4 RULES)
@@ -610,13 +524,11 @@ CATEGORY 21 [C21]: Static Hosting and Build Surface Hardening (4 RULES)
   MIN_TIER: L1_MVP
 [B-P03-C21-S01-R04] [code] RULE: Strip extraneous development artifacts and disable non-production routes so the production build and environment contain only required application functionality and expose no test code, sample snippets, or development functionality. TEST: CI production artifact scan and negative route-probe tests inspect built bundles, containers, and endpoints, failing if test code, sample snippets, dev flags, or debug routes are present or reachable.
 
-CATEGORY 22 [C22]: Web Frontend and Browser Security (31 RULES)
+CATEGORY 22 [C22]: Web Frontend and Browser Security (29 RULES)
 ================================------------------------------------------------
 
-[B-P03-C22-S01] : Browser Security Headers, DOM Hardening & Redirects (23 Rules)
+[B-P03-C22-S01] : Browser Security Headers, DOM Hardening & Redirects (21 Rules)
 --------------------------------------------------------------------------------
-  MIN_TIER: L2_PRODUCTION_SAAS
-[B-P03-C22-S01-R01] [human] RULE: Define a pre-build web frontend security specification before coding starts stating the expected browser security features the application requires (such as HTTPS, HTTP Strict Transport Security (HSTS), Content Security Policy (CSP), and other relevant HTTP security mechanisms) and defining exact application behavior when any are unavailable (such as warning the user or blocking access).
   MIN_TIER: L2_PRODUCTION_SAAS
 [B-P03-C22-S01-R02] [code] RULE: Prevent browsers from rendering content or functionality in HTTP responses in an incorrect context (e.g., when an API, user-uploaded file, or other resource is requested directly) using controls such as refusing to serve content unless HTTP request header fields (such as Sec-Fetch-*) indicate the correct context, applying the sandbox directive of the Content-Security-Policy header field, or using the attachment disposition type in the Content-Disposition header field. TEST: Request API and user-upload endpoints directly with document-navigation headers and assert responses enforce Sec-Fetch-* rejection, CSP sandbox, or Content-Disposition: attachment.
   MIN_TIER: L1_MVP
@@ -657,8 +569,6 @@ CATEGORY 22 [C22]: Web Frontend and Browser Security (31 RULES)
 [B-P03-C22-S01-R20] [code] RULE: Restrict automatic user redirects to a different hostname or domain not controlled by the application strictly to destinations present on an allowlist. TEST: Supply unallowlisted external URLs, open-redirect bypasses (e.g., //evil.example, @, backslash variants), and scheme-relative targets to redirect parameters and assert automatic redirection is blocked.
   MIN_TIER: L3_ENTERPRISE_REGULATED
 [B-P03-C22-S01-R21] [code] RULE: Implement a user notification with an option to cancel the navigation whenever redirecting the user to a URL outside of the application's control. TEST: Trigger external redirect flows in UI/integration tests and assert the interstitial warning screen and cancel action prevent immediate automatic external navigation.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[B-P03-C22-S01-R22] [human] RULE: Configure the application's top-level domain (e.g., site.tld) for inclusion on the public preload list for HTTP Strict Transport Security (HSTS) so TLS enforcement is built directly into main browsers rather than relying only on the Strict-Transport-Security response header field.
   MIN_TIER: L2_PRODUCTION_SAAS
 [B-P03-C22-S01-R23] [code] RULE: Enforce the documented behavior (such as warning the user or blocking access) if the browser used to access the application does not support the expected security features. TEST: Simulate unsupported browser capabilities/User-Agents in automated browser tests and assert the documented warning or access block triggers as specified.
 
@@ -904,18 +814,14 @@ CATEGORY 34 [C34]: Background Queue Security (3 RULES)
 [B-P03-C34-S01-R03] [code] RULE: Enforce per-tenant fair queuing/concurrency ceilings, bounded exponential backoff with randomized jitter (`maxAttempts` cap), and monitored Dead-Letter Queues (DLQs) with schema-safe replay controls across every background queue so one tenant bursting `10,000` jobs or one poison-pill payload cannot starve other tenants or trigger infinite retry loops.
 
 ################################################################################
-Parent 4 [P04] : Identity and Access (150 RULES)
+Parent 4 [P04] : Identity and Access (138 RULES)
 ################################################################################
 
-CATEGORY 35 [C35]: Authentication (39 RULES)
+CATEGORY 35 [C35]: Authentication (35 RULES)
 ================================------------------------------------------------
 
-[B-P04-C35-S01] : Core Authentication Controls (12 Rules)
+[B-P04-C35-S01] : Core Authentication Controls (9 Rules)
 --------------------------------------------------------------------------------
-  MIN_TIER: L2_PRODUCTION_SAAS
-[B-P04-C35-S01-R01] [human] RULE: Define in pre-build application security documentation how controls—such as rate limiting, anti-automation, and adaptive response—are used to defend against credential stuffing and password brute force, clearly specifying control configuration and safeguards that prevent malicious account lockout before coding starts.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[B-P04-C35-S01-R02] [human] RULE: Document in pre-build architecture specifications every authentication pathway (when multiple pathways exist) together with the security controls and authentication strength that must be consistently enforced across all of them before coding starts.
   MIN_TIER: L1_MVP
 [B-P04-C35-S01-R03] [code] RULE: Implement controls preventing credential stuffing and password brute-force attacks (rate limiting, anti-automation, adaptive response, and anti-malicious-lockout safeguards) in strict accordance with the application's security documentation. TEST: Simulate credential-stuffing and password brute-force bursts against login endpoints in integration tests, asserting documented rate-limiting/adaptive blocks trigger without permitting permanent malicious account lockout.
   MIN_TIER: L1_MVP
@@ -934,13 +840,9 @@ CATEGORY 35 [C35]: Authentication (39 RULES)
 [B-P04-C35-S01-R10] [code] RULE: Prevent deduction of valid users from failed authentication challenges, registration, and forgot-password flows by returning uniform error messages, identical HTTP response codes, and normalized/constant-time response times. TEST: Compare response bodies, HTTP status codes, and timing distributions across existing vs. non-existent user identifiers on login, registration, and forgot-password endpoints, asserting no observable enumeration oracle.
   MIN_TIER: L2_PRODUCTION_SAAS
 [B-P04-C35-S01-R11] [code] RULE: Send automated renewal instructions and reminders for expiring authentication mechanisms far enough in advance for renewal to complete before the old authentication mechanism expires. TEST: Time-simulate an expiring authentication mechanism entering its pre-expiry window and assert renewal instructions/reminders dispatch prior to credential expiration.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[B-P04-C35-S01-R12] [human] RULE: Use a premade, well-trusted, hardened, and thoroughly tested authentication, identity, and session management system wherever possible instead of building custom authentication from scratch.
 
-[B-P04-C35-S02] : Password Authentication & Password Hashing (20 Rules)
+[B-P04-C35-S02] : Password Authentication & Password Hashing (19 Rules)
 --------------------------------------------------------------------------------
-  MIN_TIER: L2_PRODUCTION_SAAS
-[B-P04-C35-S02-R01] [human] RULE: Document a pre-build blocklist of context-specific words—including permutations of organization names, product names, system identifiers, project codenames, department or role names, and similar terms—to prohibit their use in passwords before coding starts.
   MIN_TIER: L1_MVP
 [B-P04-C35-S02-R02] [code] RULE: Enforce a minimum password length of at least 8 characters (with a minimum of 15 characters strongly recommended) on user-set passwords during registration and password changes. TEST: Unit-test password validation rejecting 7-character inputs while accepting 8- and 15+-character passwords (and emit CI policy check for configurations below 15 characters).
   MIN_TIER: L1_MVP
@@ -1039,15 +941,11 @@ CATEGORY 36 [C36]: Multi-Factor Authentication (MFA) (15 RULES)
   MIN_TIER: L2_PRODUCTION_SAAS
 [B-P04-C36-S03-R02] [code] RULE: Generate cryptographic challenge nonces at least 64 bits in length that are statistically unique or strictly unique over the lifetime of the cryptographic device. TEST: Unit-test challenge nonce generation asserting length >= 64 bits (8 bytes), uniqueness across test runs, and rejection of replayed nonces.
 
-CATEGORY 37 [C37]: Session Management (18 RULES)
+CATEGORY 37 [C37]: Session Management (16 RULES)
 ================================------------------------------------------------
 
-[B-P04-C37-S01] : Server-Side Session Lifecycle & Revocation (16 Rules)
+[B-P04-C37-S01] : Server-Side Session Lifecycle & Revocation (14 Rules)
 --------------------------------------------------------------------------------
-  MIN_TIER: L2_PRODUCTION_SAAS
-[B-P04-C37-S01-R01] [human] RULE: Document in pre-build specifications the user session inactivity timeout and absolute maximum session lifetime, confirming appropriateness alongside other controls and justifying any deviations from NIST SP 800-63B re-authentication requirements before coding starts.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[B-P04-C37-S01-R02] [human] RULE: Define in pre-build documentation the maximum number of concurrent (parallel) sessions allowed per account and the exact behaviors and actions executed when the maximum active session count is reached before coding starts.
   MIN_TIER: L1_MVP
 [B-P04-C37-S01-R03] [code] RULE: Perform all session token verification exclusively in a trusted backend service. TEST: Negative-test protected backend endpoints with forged or client-manipulated session state lacking a valid backend-verified token and assert 401 denial.
   MIN_TIER: L1_MVP
@@ -1117,10 +1015,10 @@ CATEGORY 38 [C38]: Tokens and API Credentials (12 RULES)
   MIN_TIER: L2_PRODUCTION_SAAS
 [B-P04-C38-S02-R05] [code] RULE: Enforce independent per-key and per-tenant rate limits and burst quotas on API-key-authenticated traffic, emit structured key-scoped audit logs (`key_id`, `tenant_id`, source IP, endpoint, `last_used_at`—never logging raw key material per `[D-P09-C65-S01-R06]`), and trigger high-priority alerts or automated key quarantine upon secret-scanner leak partner webhooks, anomalous IP/velocity spikes, or repeated scope-probing denials. TEST: Burst tests exceed per-key quotas asserting HTTP 429 isolation, log audits confirm zero plaintext keys appear in logs, and simulated secret-scanner leak webhooks automatically disable the exposed key and alert the owner.
 
-CATEGORY 39 [C39]: OAuth, OIDC and Federated Identity (43 RULES)
+CATEGORY 39 [C39]: OAuth, OIDC and Federated Identity (42 RULES)
 ================================------------------------------------------------
 
-[B-P04-C39-S01] : OAuth/OIDC Client, External IdP & Federated SSO (17 Rules)
+[B-P04-C39-S01] : OAuth/OIDC Client, External IdP & Federated SSO (16 Rules)
 --------------------------------------------------------------------------------
   MIN_TIER: L1_MVP
 [B-P04-C39-S01-R01] [code] RULE: Namespace users in multi-IdP applications using a combination of the Identity Provider (IdP) ID and the user's ID within that IdP so user identities cannot be spoofed across supported IdPs (e.g., via matching user identifiers). TEST: Integration-test login from IdP-2 presenting the same user identifier/email as an existing IdP-1 account and assert IdP-2 does not resolve to or hijack IdP-1's user record.
@@ -1130,8 +1028,6 @@ CATEGORY 39 [C39]: OAuth, OIDC and Federated Identity (43 RULES)
 [B-P04-C39-S01-R03] [code] RULE: Record and enforce single-use processing of SAML assertions within their validity period to prevent replay attacks. TEST: Replay an already-consumed valid SAML assertion inside its validity period against the assertion consumer endpoint and assert rejection.
   MIN_TIER: L2_PRODUCTION_SAAS
 [B-P04-C39-S01-R04] [code] RULE: Validate IdP-returned authentication strength, method, and recentness claims (such as OIDC ID Token claims 'acr', 'amr', and 'auth_time' when present) for functions expecting specific assurance, and enforce a documented fallback approach when the IdP omits that information that assumes the minimum strength authentication mechanism was used (for example, single-factor authentication using username and password). TEST: Negative-test sensitive functions with ID Tokens containing weak 'acr'/'amr', stale 'auth_time', or omitted assurance claims, asserting denial or step-up authentication matching the documented minimum-strength fallback.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[B-P04-C39-S01-R05] [human] RULE: Document in pre-build specs all systems creating and managing user sessions within a federated identity management ecosystem (such as SSO systems) together with controls coordinating session lifetimes, termination, and re-authentication conditions before coding starts.
   MIN_TIER: L2_PRODUCTION_SAAS
 [B-P04-C39-S01-R06] [code] RULE: Enforce documented session lifetime and termination coordination between Relying Parties (RPs) and Identity Providers (IdPs), triggering re-authentication when required (such as when the maximum interval between IdP authentication events is reached). TEST: Simulate exceeding the maximum IdP authentication interval and triggering IdP/RP session termination, asserting the RP forces re-authentication rather than preserving access.
   MIN_TIER: L2_PRODUCTION_SAAS
@@ -1215,7 +1111,7 @@ CATEGORY 39 [C39]: OAuth, OIDC and Federated Identity (43 RULES)
   MIN_TIER: L2_PRODUCTION_SAAS
 [B-P04-C39-S03-R21] [code] RULE: Provide user-facing consent controls on the authorization server allowing users to review, modify, and revoke previously granted consents. TEST: Run an E2E consent lifecycle test verifying a user can view active consents, narrow or revoke a consent, and confirm subsequent token/authorization calls enforce the revocation.
 
-CATEGORY 40 [C40]: Authorization and Access Control (22 RULES)
+CATEGORY 40 [C40]: Authorization and Access Control (17 RULES)
 ================================------------------------------------------------
 
 [B-P04-C40-S01] : Backend Default-Deny Authorization (2 Rules)
@@ -1225,20 +1121,12 @@ CATEGORY 40 [C40]: Authorization and Access Control (22 RULES)
   MIN_TIER: L1_MVP
 [B-P04-C40-S01-R02] [code] RULE: Implement access control mechanisms once in a centralized, reusable enforcement layer applied uniformly throughout the application, and minimize Cross-Origin Resource Sharing (`CORS`) usage. TEST: Static-architecture and CORS configuration tests confirm every protected route shares the centralized authorization middleware, CORS is restricted strictly to required origins, and unused CORS headers are rejected.
 
-[B-P04-C40-S02] : RBAC, Object-Level (IDOR) & Tenant Isolation (17 Rules)
+[B-P04-C40-S02] : RBAC, Object-Level (IDOR) & Tenant Isolation (12 Rules)
 --------------------------------------------------------------------------------
   MIN_TIER: L2_PRODUCTION_SAAS
 [B-P04-C40-S02-R01] [code] RULE: Prevent inclusion of data requiring authorization inside script resource responses, such as JavaScript files, to prevent Cross-Site Script Inclusion (XSSI) attacks. TEST: Inspect authenticated requests for JS/script endpoints to assert responses are static/public and contain zero user-specific tokens or private data.
   MIN_TIER: L2_PRODUCTION_SAAS
 [B-P04-C40-S02-R02] [code] RULE: Restrict loading or embedding of authenticated resources (such as images, videos, scripts, and other documents) on behalf of the user solely to intended contexts by strictly validating Sec-Fetch-* HTTP request header fields or setting a restrictive Cross-Origin-Resource-Policy HTTP response header field to instruct the browser to block returned content. TEST: Probe authenticated media, script, and document endpoints with cross-origin Sec-Fetch-* headers and assert request rejection or restrictive Cross-Origin-Resource-Policy headers.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[B-P04-C40-S02-R03] [human] RULE: Define in pre-build authorization documentation explicit rules restricting function-level and data-specific access based on consumer permissions and resource attributes before coding starts.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[B-P04-C40-S02-R04] [human] RULE: Define in pre-build authorization documentation explicit rules for field-level read and write access restrictions based on consumer permissions and resource attributes (including state- or status-dependent attribute rules on the data object) before coding starts.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[B-P04-C40-S02-R05] [human] RULE: Define in pre-build security documentation all environmental and contextual attributes (including but not limited to time of day, user location, IP address, or device) used to make authentication and authorization security decisions before coding starts.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[B-P04-C40-S02-R06] [human] RULE: Specify in pre-build authentication and authorization documentation how environmental and contextual factors integrate with function-level, data-specific, and field-level authorization—including evaluated attributes, risk thresholds, and actions taken (e.g., allow, challenge, deny, step-up authentication)—before coding starts.
   MIN_TIER: L1_MVP
 [B-P04-C40-S02-R07] [code] RULE: Restrict data-specific access exclusively to consumers holding explicit permissions to the targeted data item to mitigate Insecure Direct Object Reference (IDOR) and Broken Object Level Authorization (BOLA). TEST: Execute cross-account IDOR/BOLA negative tests by substituting object IDs belonging to another user across read, update, and delete endpoints, asserting 403/404 denial.
   MIN_TIER: L1_MVP
@@ -1255,8 +1143,6 @@ CATEGORY 40 [C40]: Authorization and Access Control (22 RULES)
 [B-P04-C40-S02-R13] [code] RULE: Protect administrative interfaces with multiple security layers—including continuous consumer identity verification, device security posture assessment, and contextual risk analysis—never allowing network location or trusted endpoints to serve as the sole authorization factor.
   MIN_TIER: L1_MVP
 [B-P04-C40-S02-R14] [code] RULE: Enforce strict server-side administrative role verification (checking a backend-managed admin role or claim on every admin page, API route, and Server Action—never relying on hidden UI links, client-supplied role flags, or unauthenticated admin paths), separate administrative accounts from standard customer accounts, and record an audit log entry for sensitive admin mutations (such as role changes, account disables, or configuration edits). TEST: Negative-test every admin page, API endpoint, and Server Action using an unauthenticated client and a standard authenticated non-admin user (including tampered client payloads such as isAdmin=true or role=admin), asserting 401/403 denial, and verify sensitive admin mutations emit structured audit log records.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[B-P04-C40-S02-R15] [human] RULE: Adopt well-established toolkits or architectural patterns providing simple, declarative access controls rather than ad-hoc scattered permission checks.
   MIN_TIER: L1_MVP
 [B-P04-C40-S02-R16] [code] RULE: Project all API and data responses through explicit allow-listed field selectors or response DTOs so the application returns only the required subset of fields from a data object and never exposes full data objects containing inaccessible internal fields. TEST: Negative serialization and schema-contract tests inspect response payloads across endpoints, failing if any non-allow-listed or user-inaccessible model attribute appears even when populated in storage.
   MIN_TIER: L1_MVP
@@ -1271,7 +1157,7 @@ CATEGORY 40 [C40]: Authorization and Access Control (22 RULES)
   MIN_TIER: L1_MVP
 [B-P04-C40-S03-R03] [code] RULE: Enforce organizational authorization and anti-escalation across the full invite lifecycle: verify the inviter still holds valid invite authority and org seat limits at both creation and acceptance time, forbid inviting a higher privilege tier than the inviter holds (`member` cannot invite `admin`; `admin` cannot invite `owner`), enforce enterprise SSO domain/JIT policies without letting unverified personal emails join via domain auto-join, and automatically cancel pending invitations whenever revoked by an admin, when the target org is deleted, or when an invitee role/email changes. TEST: Privilege-escalation and revocation tests attempt an `admin` inviting an `owner`, an evicted admin's prior pending invite being accepted post-removal, and an unverified `@gmail.com` or spoofed subdomain attempting domain auto-join, asserting HTTP 403 denial in all scenarios.
 
-CATEGORY 41 [C41]: Approval Workflow Security (1 RULES)
+CATEGORY 41 [C41]: Approval Workflow Security (1 RULE)
 ================================------------------------------------------------
 
 [B-P04-C41-S01] : High-Value Multi-User Dual Approval Workflows (1 Rules)
@@ -1280,7 +1166,7 @@ CATEGORY 41 [C41]: Approval Workflow Security (1 RULES)
 [B-P04-C41-S01-R01] [code] RULE: Require multi-user approval for high-value business logic flows—including but not limited to large monetary transfers, contract approvals, access to classified information, or safety overrides in manufacturing—to prevent unauthorized or accidental actions. TEST: Test high-value flow execution with single-user approval or self-approval and assert execution remains blocked until an independent second approver authorizes it.
 
 ################################################################################
-Parent 5 [P05] : Abuse, Fraud and Cost (39 RULES)
+Parent 5 [P05] : Abuse, Fraud and Cost (38 RULES)
 ################################################################################
 
 CATEGORY 42 [C42]: Edge WAF and Anti-Abuse (4 RULES)
@@ -1329,7 +1215,7 @@ CATEGORY 44 [C44]: Email Security (3 RULES)
   MIN_TIER: L2_PRODUCTION_SAAS
 [B-P05-C44-S02-R01] [infra] RULE: Configure complete domain email authentication on every domain/subdomain sending application mail to protect sender reputation and stop domain spoofing across Gmail, Yahoo, and Microsoft enforcement standards: publish an aligned `SPF` DNS record staying strictly within the RFC 7208 `10`-DNS-lookup ceiling and ending in `~all`/`-all`; sign all outbound mail with `2048`-bit RSA (or modern Ed25519) `DKIM` keys aligned to the visible `From:` domain; publish an aligned `DMARC` record (`v=DMARC1;`) with aggregate reporting (`rua=`) at `p=quarantine` progressing to `p=reject`; and isolate bulk marketing streams onto a separate subdomain from critical transactional auth emails.
 
-CATEGORY 45 [C45]: SMS and Telephony Security (1 RULES)
+CATEGORY 45 [C45]: SMS and Telephony Security (1 RULE)
 ================================------------------------------------------------
 
 [B-P05-C45-S01] : SMS Dispatch Rate Limiting & Telephony Toll-Fraud Defense (1 Rules)
@@ -1402,13 +1288,11 @@ CATEGORY 47 [C47]: Credit Wallet and Ledger Security (2 RULES)
   MIN_TIER: L1_MVP
 [B-P05-C47-S01-R02] [code] RULE: Prevent concurrent credit double-spend race conditions on every credit deduction or redemption via single-transaction atomic check-and-deduct—SQL conditional `UPDATE wallets SET balance = balance - $cost WHERE id = $id AND balance >= $cost RETURNING balance` (or `SELECT ... FOR UPDATE` / `SERIALIZABLE` ledger insertion), Firestore `runTransaction()` atomic balance check + update, or a Convex single serializable `internalMutation` balance check + `ctx.db.patch` before service execution—rejecting zero, negative, NaN, or non-integer cost inputs (`cost > 0`) and rolling back cleanly if usage fulfillment fails. TEST: Parallel race-condition stress tests fire `20` simultaneous usage/redemption requests costing `5` credits against a wallet holding `10` credits, asserting at most `2` succeed, `18` fail cleanly with insufficient-balance rejection (402), and balance never drops below `0`.
 
-CATEGORY 48 [C48]: Payment Fraud and Card-Testing Defense (5 RULES)
+CATEGORY 48 [C48]: Payment Fraud and Card-Testing Defense (4 RULES)
 ================================------------------------------------------------
 
-[B-P05-C48-S01] : Pre-Payment Fraud Scoring & Risk Rules (3 Rules)
+[B-P05-C48-S01] : Pre-Payment Fraud Scoring & Risk Rules (2 Rules)
 --------------------------------------------------------------------------------
-  MIN_TIER: L2_PRODUCTION_SAAS
-[B-P05-C48-S01-R01] [human] RULE: Enable payment-provider automated fraud scoring and baseline blocking rules (`Stripe Radar`, `Adyen Risk`, `Razorpay Risk`, `Cashfree Risk Shield`, `PayPal`/`Braintree Fraud Protection`, or equivalent) in live mode before accepting real payments—enforcing explicit reject/block thresholds on high-risk scores, never overriding provider risk blocks from client input, and maintaining strict parity with test-mode dry runs prior to changing thresholds.
   MIN_TIER: L2_PRODUCTION_SAAS
 [B-P05-C48-S01-R02] [code] RULE: Enforce strict server-side or provider-configured `AVS` (postal/address) and `CVC` verification mismatch policies on card-not-present charges where supported by the card network and region (e.g., US/UK/CA)—declining or forcing `3DS` step-up review when `CVC` fails (`fail` or `unchecked` where unsupported exemptions do not apply) or when `AVS` mismatch combines with high order value, new account age, or elevated risk score—and enforce mandatory regional strong authentication where `AVS` is unavailable (e.g., India domestic card `3DS` / RBI AFA or UPI PIN 2FA). TEST: Mocked payment-authorization tests exercise `CVC` fail, `AVS` mismatch + high value, `AVS` mismatch + new-account combinations (for AVS-supported regions), and mandatory `3DS`/RBI AFA or UPI PIN enforcement (for non-AVS regions), asserting transactions are declined or routed to strong authentication/manual review rather than silently captured and fulfilled.
   MIN_TIER: L2_PRODUCTION_SAAS
@@ -1422,11 +1306,11 @@ CATEGORY 48 [C48]: Payment Fraud and Card-Testing Defense (5 RULES)
 [B-P05-C48-S02-R02] [code] RULE: Implement a real-time decline-ratio and failure-velocity circuit breaker monitoring authorization and payment declines (insufficient funds, bad CVC, issuer do-not-honor, suspected fraud, expired card, or failed 3DS/UPI authentication) across global, per-IP/subnet, per-account, and per-SKU windows—automatically pausing affected accounts/IPs or forcing mandatory `CAPTCHA`/`3DS` step-up and alerting engineering/ops immediately when decline velocity or ratio breaches safe thresholds. TEST: Fault-injection tests emit synthetic bursts of declined-payment webhooks/API errors across card and 3DS/UPI failure codes past configured count and decline-ratio thresholds, asserting the circuit breaker trips (blocking/challenging subsequent attempts for the targeted scope while sparing unrelated legitimate traffic) and fires a high-priority operational alert.
 
 ================================================================================
-C. Data and Platform (149 RULES)
+C. Data and Platform (135 RULES)
 ================================================================================
 
 ################################################################################
-Parent 6 [P06] : Data and Privacy (62 RULES)
+Parent 6 [P06] : Data and Privacy (60 RULES)
 ################################################################################
 
 CATEGORY 49 [C49]: Database Security (14 RULES)
@@ -1503,15 +1387,11 @@ CATEGORY 50 [C50]: BaaS and Row-Level Security (RLS) (14 RULES)
   MIN_TIER: L1_MVP
 [C-P06-C50-S02-R05] [code] RULE: Enforce authenticated tenant authorization and live revocation across BaaS Realtime and reactive subscriptions: in Supabase disable unauthenticated public broadcast/presence, mandate `private: true` on every sensitive Realtime channel (enabling project-level `private-only` where configurable in config/infra), enforce explicit `SELECT` (subscribe/receive) and `INSERT` (publish/broadcast) RLS on `realtime.messages` binding `(realtime.topic())` strictly to verified user/workspace membership, and enforce base-table RLS on `postgres_changes`; in Firebase back Firestore `onSnapshot` and RTDB live-listener rules with server-writable membership/revocation docs (`get()`/`exists()`) to avoid the 1-hour custom-claim cache on rule re-evaluations/reconnects and attach an `onSnapshot` error handler calling `unsubscribe()` on `permission-denied`; in Convex authorize reactive `query` subscriptions against live DB membership/revocation tables (never stale JWT claims alone) so revoked users lose live updates immediately.
 
-CATEGORY 51 [C51]: Data Protection and Encryption at Rest (13 RULES)
+CATEGORY 51 [C51]: Data Protection and Encryption at Rest (11 RULES)
 ================================------------------------------------------------
 
-[C-P06-C51-S01] : Data Classification & Sensitive-Data Handling (8 Rules)
+[C-P06-C51-S01] : Data Classification & Sensitive-Data Handling (6 Rules)
 --------------------------------------------------------------------------------
-  MIN_TIER: L2_PRODUCTION_SAAS
-[C-P06-C51-S01-R01] [human] RULE: Identify and classify all sensitive data created and processed by the application into defined protection levels before coding starts (including encoded data that is easily decoded such as Base64 strings or plaintext JWT payloads), accounting for all applicable data protection and privacy regulations and standards.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[C-P06-C51-S01-R02] [human] RULE: Document pre-build protection requirements for every sensitive data protection level before coding starts, specifying controls for general encryption, integrity verification, retention, how data is logged, access controls around sensitive data in logs, database-level encryption, privacy and privacy-enhancing technologies, and other confidentiality requirements.
   MIN_TIER: L1_MVP
 [C-P06-C51-S01-R03] [code] RULE: Send sensitive data to the server exclusively in HTTP message bodies or header fields, prohibiting sensitive information such as API keys or session tokens in URLs or query strings. TEST: Audit client request builders and run negative API/middleware tests sending API keys, tokens, or PII in URL query strings asserting rejection and zero secret logging in URLs.
   MIN_TIER: L2_PRODUCTION_SAAS
@@ -1602,7 +1482,7 @@ CATEGORY 53 [C53]: Object Storage Security (4 RULES)
 [C-P06-C53-S02-R01] [code] RULE: Issue signed/presigned upload and download URLs (`S3`/`R2`/`GCS`, Supabase `createSignedUrl()`/`createSignedUploadUrl()`, Firebase Admin SDK short-TTL `file.getSignedUrl()`—never `getDownloadURL()` for private files) exclusively from trusted backend code after verifying caller authorization and tenant ownership—using server-generated object keys under the caller's scoped prefix, enforcing short URL TTLs (`<= 60–300` seconds), enforcing allowlisted MIME types and byte caps at policy-sign time (`S3`/`GCS` `content-length-range`), bucket config (Supabase `allowed_mime_types`/`file_size_limit` for `createSignedUploadUrl()`), or immediate post-upload verification (Convex `_storage.size` + magic bytes), and serving untrusted downloads with `X-Content-Type-Options: nosniff` and `Content-Disposition: attachment` (or an isolated user-content domain); in Convex use an authorized `httpAction` download proxy (`X-Content-Type-Options: nosniff` + `Content-Disposition: attachment`, streaming up to `100` MiB) or short-TTL S3/R2 signed URLs when revocable expiring access is required.
 
 ################################################################################
-Parent 7 [P07] : Cryptography, Secrets and Transport (44 RULES)
+Parent 7 [P07] : Cryptography, Secrets and Transport (38 RULES)
 ################################################################################
 
 CATEGORY 54 [C54]: Transport Security (TLS / HTTPS) (10 RULES)
@@ -1634,10 +1514,10 @@ CATEGORY 54 [C54]: Transport Security (TLS / HTTPS) (10 RULES)
   MIN_TIER: L2_PRODUCTION_SAAS
 [C-P07-C54-S02-R03] [code] RULE: Prohibit unencrypted or downgrade-prone transport protocols including `FTP` and `STARTTLS`, and avoid using `SMTP` for transmitting confidential data.
 
-CATEGORY 55 [C55]: Cryptography and Key Management (25 RULES)
+CATEGORY 55 [C55]: Cryptography and Key Management (20 RULES)
 ================================------------------------------------------------
 
-[C-P07-C55-S01] : Core Crypto, Hashing, HMAC, KDF & CSPRNG (9 Rules)
+[C-P07-C55-S01] : Core Crypto, Hashing, HMAC, KDF & CSPRNG (8 Rules)
 --------------------------------------------------------------------------------
   MIN_TIER: L1_MVP
 [C-P07-C55-S01-R01] [code] RULE: Use only industry-validated cryptographic implementations (including vetted libraries and hardware-accelerated implementations) for all cryptographic operations.
@@ -1655,19 +1535,11 @@ CATEGORY 55 [C55]: Cryptography and Key Management (25 RULES)
 [C-P07-C55-S01-R07] [code] RULE: Generate all security-sensitive unguessable values (session IDs, authentication/reset/CSRF tokens, API keys, cryptographic nonces) using a cryptographically secure pseudo-random number generator (CSPRNG) with at least 128 bits of entropy (e.g., >=16 bytes from crypto.randomBytes); do not use standard UUIDs for security secrets (UUIDv4 provides only 122 random bits, and UUIDv1/v6/v7 contain predictable timestamps), though CSPRNG-backed UUIDs remain acceptable for non-secret unique identifiers (correlation IDs, DB keys, receipt IDs) protected by authorization checks. TEST: Run SAST rules rejecting non-CSPRNG APIs (e.g., Math.random) and UUIDs for security-sensitive tokens/secrets (while permitting UUIDs for non-secret entity/correlation IDs), plus unit tests verifying generated security tokens contain >=128 bits of CSPRNG entropy.
   MIN_TIER: L2_PRODUCTION_SAAS
 [C-P07-C55-S01-R08] [code] RULE: Engineer the random number generation mechanism to operate securely without blocking failures, exhaustion, or entropy degradation under heavy demand. TEST: Load-test concurrent random value generation under high parallelism and assert zero failures, zero duplicates, and continued CSPRNG operation.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[C-P07-C55-S01-R09] [human] RULE: Validate all cryptographic settings and configurations through security specialist reviews, automated cryptographic scanning tools, or both before release.
 
-[C-P07-C55-S02] : Key Generation, Exchange, Storage & PQC Roadmap (9 Rules)
+[C-P07-C55-S02] : Key Generation, Exchange, Storage & PQC Roadmap (5 Rules)
 --------------------------------------------------------------------------------
-  MIN_TIER: L2_PRODUCTION_SAAS
-[C-P07-C55-S02-R01] [human] RULE: Define a pre-build documented policy for cryptographic key management and key lifecycle aligned with a key management standard such as NIST SP 800-57 before coding starts, explicitly preventing key oversharing (no more than two entities for shared secrets and no more than one entity for private keys).
-  MIN_TIER: L2_PRODUCTION_SAAS
-[C-P07-C55-S02-R02] [human] RULE: Perform and establish a regularly maintained pre-build cryptographic inventory specification before coding starts covering all cryptographic keys, algorithms, and certificates used by the application, explicitly documenting where keys can and cannot be used and which data types can and cannot be protected by those keys.
   MIN_TIER: L3_ENTERPRISE_REGULATED
 [C-P07-C55-S02-R03] [ci] RULE: Define and configure pre-build cryptographic discovery mechanisms and scanning specifications before coding starts to automatically detect all encryption, hashing, and signing operations across the system.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[C-P07-C55-S02-R04] [human] RULE: Maintain the pre-build cryptographic inventory with a documented migration plan before coding starts outlining transition paths to new cryptographic standards, including post-quantum cryptography (PQC), to address future cryptographic threats.
   MIN_TIER: L3_ENTERPRISE_REGULATED
 [C-P07-C55-S02-R05] [code] RULE: Design the application with crypto agility so random number generators, authenticated encryption, MAC, and hashing algorithms, key lengths, rounds, ciphers, and modes can be reconfigured, upgraded, or swapped at any time, and keys/passwords can be replaced with data re-encrypted, enabling seamless upgrades to post-quantum cryptography (PQC) once high-assurance implementations of approved PQC schemes or standards become widely available. TEST: Run configuration-driven algorithm/version-swap and key-rotation re-encryption tests confirming cipher, mode, hash, MAC, RNG, key length, and round changes succeed without code rewrites.
   MIN_TIER: L2_PRODUCTION_SAAS
@@ -1676,8 +1548,6 @@ CATEGORY 55 [C55]: Cryptography and Key Management (25 RULES)
 [C-P07-C55-S02-R07] [code] RULE: Use approved cryptographic algorithms and validated secure parameters for all key exchange mechanisms (such as Diffie-Hellman) to prevent adversary-in-the-middle attacks and cryptographic breaks. TEST: Test key-exchange endpoints with weak/small-subgroup parameters and unapproved groups/curves and assert handshake rejection.
   MIN_TIER: L3_ENTERPRISE_REGULATED
 [C-P07-C55-S02-R08] [code] RULE: Generate cryptographic keys with secure cryptographic randomness, store keys in memory strictly as clearable byte arrays (rather than immutable strings), and convert any password-derived key strictly via an approved password-based key derivation function (`PBKDF`). TEST: SAST and memory-hygiene tests verify CSPRNG key generation, byte-array in-memory representation with explicit zeroization, and approved `PBKDF` usage whenever keys derive from passwords.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[C-P07-C55-S02-R09] [human] RULE: Establish and execute a Post-Quantum Cryptography (`PQC`) migration roadmap now (aligned with `ENISA` guidance) so all high-risk systems achieve `PQC` safety no later than the end of `2030`.
 
 [C-P07-C55-S03] : Encryption, Block Ciphers & Padding (7 Rules)
 --------------------------------------------------------------------------------
@@ -1706,13 +1576,11 @@ CATEGORY 56 [C56]: Confidential Compute and Memory Encryption (2 RULES)
   MIN_TIER: L3_ENTERPRISE_REGULATED
 [C-P07-C56-S01-R02] [code] RULE: Enforce data minimization during processing so only the minimal necessary plaintext data is exposed, and re-encrypt or securely clear data immediately after use or as soon as feasible. TEST: Audit processing pipelines and memory lifecycle tests to assert unnecessary sensitive fields are excluded and plaintext buffers are re-encrypted or cleared immediately upon completion.
 
-CATEGORY 57 [C57]: Secret Management (7 RULES)
+CATEGORY 57 [C57]: Secret Management (6 RULES)
 ================================------------------------------------------------
 
-[C-P07-C57-S01] : Secret Storage, Lifecycle & Rotation (5 Rules)
+[C-P07-C57-S01] : Secret Storage, Lifecycle & Rotation (4 Rules)
 --------------------------------------------------------------------------------
-  MIN_TIER: L2_PRODUCTION_SAAS
-[C-P07-C57-S01-R01] [human] RULE: Document in a pre-build specification all security-critical application secrets and a rotation schedule aligned with the organization's threat model and business requirements before coding starts.
   MIN_TIER: L1_MVP
 [C-P07-C57-S01-R02] [code] RULE: Create, store, control access to, and destroy all backend secrets (passwords, key material, database/third-party integrations, keys and seeds for time-based tokens, internal secrets, and API keys) exclusively via a secrets management solution such as a key vault—or a hardware-backed solution such as an HSM for L3 applications—never embedding secrets in application source code or build artifacts.
   MIN_TIER: L2_PRODUCTION_SAAS
@@ -1730,7 +1598,7 @@ CATEGORY 57 [C57]: Secret Management (7 RULES)
 [C-P07-C57-S02-R02] [code] RULE: Prohibit default credentials (e.g., 'root/root' or 'admin/admin') whenever credentials are used for service authentication. TEST: Scan configs against known default-credential dictionaries in CI and run negative auth tests with default username/password pairs asserting authentication failure.
 
 ################################################################################
-Parent 8 [P08] : Cloud, Network and Runtime (43 RULES)
+Parent 8 [P08] : Cloud, Network and Runtime (37 RULES)
 ################################################################################
 
 CATEGORY 58 [C58]: DNS and Domain Security (10 RULES)
@@ -1762,10 +1630,10 @@ CATEGORY 58 [C58]: DNS and Domain Security (10 RULES)
   MIN_TIER: L2_PRODUCTION_SAAS
 [C-P08-C58-S02-R05] [infra] RULE: Isolate custom-domain TLS termination and renewal workflows using managed SaaS hostname infrastructure (`Cloudflare for SaaS`, `Vercel Multi-Tenant`) that immediately revokes provisioned custom-domain routing and certificates upon tenant disconnect, surfaces tenant `CAA` conflicts clearly during onboarding, and prevents private TLS keys from crossing into application worker nodes.
 
-CATEGORY 59 [C59]: Security Configuration and Hardening (16 RULES)
+CATEGORY 59 [C59]: Security Configuration and Hardening (10 RULES)
 ================================------------------------------------------------
 
-[C-P08-C59-S01] : Service & Runtime Hardening (9 Rules)
+[C-P08-C59-S01] : Service & Runtime Hardening (7 Rules)
 --------------------------------------------------------------------------------
   MIN_TIER: L1_MVP
 [C-P08-C59-S01-R01] [code] RULE: Disable debug modes across all application, framework, and infrastructure components in production environments to prevent debugging feature exposure and information leakage. TEST: Verify production deployment configs reject debug flags in CI and trigger unhandled runtime errors in production-like tests asserting zero stack traces or debug details leak.
@@ -1778,28 +1646,16 @@ CATEGORY 59 [C59]: Security Configuration and Hardening (16 RULES)
   MIN_TIER: L2_PRODUCTION_SAAS
 [C-P08-C59-S01-R05] [infra] RULE: Implement an automated, repeatable environment hardening process enabling fast, secure provisioning where Development, QA, and Production environments are configured identically while enforcing distinct credentials per environment.
   MIN_TIER: L2_PRODUCTION_SAAS
-[C-P08-C59-S01-R06] [human] RULE: Establish a recurring task inside the patch management process to review and update security configurations alongside security notes, updates, and patches (see `A03 Software Supply Chain Failures` / `A03_2025-Software_Supply_Chain_Failures.md`), explicitly reviewing cloud storage permissions (e.g., `S3` bucket permissions).
-  MIN_TIER: L2_PRODUCTION_SAAS
 [C-P08-C59-S01-R07] [infra] RULE: Implement an automated process continuously verifying the security effectiveness of configurations and settings across every environment.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[C-P08-C59-S01-R08] [human] RULE: Enforce manual security verification of environment configurations and settings at least annually as a fallback whenever automated configuration verification is not implemented.
   MIN_TIER: L2_PRODUCTION_SAAS
 [C-P08-C59-S01-R09] [infra] RULE: Isolate every part of the application documented as containing "dangerous functionality" or using "risky components" with additional defense-in-depth protections—such as sandboxing, encapsulation, containerization, or network-level isolation—to delay and deter attackers from pivoting elsewhere in the application if compromised.
 
-[C-P08-C59-S02] : Least-Privilege Component Communication & Connection Specs (7 Rules)
+[C-P08-C59-S02] : Least-Privilege Component Communication & Connection Specs (3 Rules)
 --------------------------------------------------------------------------------
-  MIN_TIER: L2_PRODUCTION_SAAS
-[C-P08-C59-S02-R01] [human] RULE: Document all application communication needs in a pre-build specification before coding starts, covering every relied-upon external service and every case where an end user can supply an external location for the application to connect to.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[C-P08-C59-S02-R02] [human] RULE: Define in pre-build documentation for every service used by the application the maximum number of concurrent connections (e.g., connection pool limits) and explicit saturation behavior when that limit is reached—including fallback or recovery mechanisms—to prevent denial of service conditions.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[C-P08-C59-S02-R03] [human] RULE: Define in pre-build documentation resource-management strategies for every external system or service (e.g., databases, file handles, threads, HTTP connections)—including resource-release procedures, timeout settings, failure handling, and retry limits, delays, and back-off algorithms where retries exist—mandating short timeouts and disabled or strictly limited retries on synchronous HTTP request-response operations to prevent cascading delays and resource exhaustion.
   MIN_TIER: L2_PRODUCTION_SAAS
 [C-P08-C59-S02-R04] [infra] RULE: Execute all backend component communications—including local or operating system services, APIs, middleware, and data layers—under accounts assigned only the least necessary privileges.
   MIN_TIER: L2_PRODUCTION_SAAS
 [C-P08-C59-S02-R05] [code] RULE: Configure every separate service connection in the application to strictly obey its documented limits for maximum parallel connections, saturation behavior, connection timeouts, and retry strategies.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[C-P08-C59-S02-R06] [human] RULE: Establish in the pre-build architecture specification a manifest of all time-consuming or resource-demanding functionality before coding starts, defining controls to prevent availability loss from overuse and prevent response generation from exceeding consumer timeouts (such as asynchronous processing, queues, and per-user and per-application parallel process limits).
   MIN_TIER: L2_PRODUCTION_SAAS
 [C-P08-C59-S02-R07] [code] RULE: Implement availability defenses—such as asynchronous processing, message queues, execution deadlines shorter than consumer timeouts, and per-user and per-application concurrency limits—for all time-consuming or resource-demanding functionality in accordance with documented security architecture decisions. TEST: Boundary and concurrency load tests flood heavy endpoints past per-user and per-application limits, asserting bounded throttling/queue rejection, zero consumer-timeout overruns, and uninterrupted availability of unrelated endpoints.
 
@@ -1862,11 +1718,11 @@ CATEGORY 63 [C63]: Serverless Runtime Security (3 RULES)
 [C-P08-C63-S01-R03] [code] RULE: Treat warm serverless containers (`/tmp` directories and in-process heaps) as reused across distinct caller invocations: write temporary uploads/artifacts strictly into unique per-invocation UUID paths, unlink sensitive `/tmp` files unconditionally in `finally` blocks prior to handler return, never cache credentials or decrypted tenant objects in `/tmp` across requests, and route functions requiring static egress or internal resource access through controlled private VPC subnets with explicit egress NAT/firewall filtering. TEST: Warm-container sequential multi-tenant tests process Tenant A temp files and immediately inspect `/tmp` and process state during Tenant B's subsequent invocation on the same warm worker, asserting zero residual files or tenant data remain.
 
 ================================================================================
-D. Operate (43 RULES)
+D. Operate (39 RULES)
 ================================================================================
 
 ################################################################################
-Parent 9 [P09] : Detection, Response and Recovery (43 RULES)
+Parent 9 [P09] : Detection, Response and Recovery (39 RULES)
 ################################################################################
 
 CATEGORY 64 [C64]: Backup and Ransomware Recovery (9 RULES)
@@ -1896,13 +1752,11 @@ CATEGORY 64 [C64]: Backup and Ransomware Recovery (9 RULES)
   MIN_TIER: L2_PRODUCTION_SAAS
 [D-P09-C64-S02-R06] [infra] RULE: Enforce automated data sanitization and safety interlocks whenever production backups are restored into non-production staging, debugging, or restore-test environments: automatically anonymize/pseudonymize user PII and credentials, strip or invalidate live OAuth/API tokens, override outbound email/SMS/webhook/payment-provider live endpoints to harmless sinks so test environments never contact real customers or bill real cards, and auto-terminate ephemeral restore sandboxes promptly upon validation completion.
 
-CATEGORY 65 [C65]: Security Logging and Audit Trails (20 RULES)
+CATEGORY 65 [C65]: Security Logging and Audit Trails (19 RULES)
 ================================------------------------------------------------
 
-[D-P09-C65-S01] : Security, Auth & AuthZ Event Logging (12 Rules)
+[D-P09-C65-S01] : Security, Auth & AuthZ Event Logging (11 Rules)
 --------------------------------------------------------------------------------
-  MIN_TIER: L2_PRODUCTION_SAAS
-[D-P09-C65-S01-R01] [human] RULE: Establish a pre-build logging inventory specification before coding starts documenting logging across every layer of the application's technology stack, specifying logged events, log formats, storage locations, intended usage, access controls, and log retention durations.
   MIN_TIER: L2_PRODUCTION_SAAS
 [D-P09-C65-S01-R02] [code] RULE: Populate every log entry with complete investigative metadata—specifically when, where, who, and what—sufficient to reconstruct a detailed event timeline during security investigations. TEST: Log-schema validation tests inspect emitted logs across all components and fail if any record lacks non-empty, valid `when`, `where`, `who`, or `what` metadata fields.
   MIN_TIER: L2_PRODUCTION_SAAS
@@ -1948,23 +1802,17 @@ CATEGORY 65 [C65]: Security Logging and Audit Trails (20 RULES)
   MIN_TIER: L2_PRODUCTION_SAAS
 [D-P09-C65-S03-R06] [code] RULE: Log all AI kill-switch activations, deactivations, and manual override commands with operator identity, scope, reason, and timestamp.
 
-CATEGORY 66 [C66]: Security Alerting and Monitoring (11 RULES)
+CATEGORY 66 [C66]: Security Alerting and Monitoring (8 RULES)
 ================================------------------------------------------------
 
-[D-P09-C66-S01] : Real-Time Security Alerting & Incident Response (6 Rules)
+[D-P09-C66-S01] : Real-Time Security Alerting & Incident Response (3 Rules)
 --------------------------------------------------------------------------------
   MIN_TIER: L2_PRODUCTION_SAAS
 [D-P09-C66-S01-R01] [code] RULE: Log all access control failures and trigger administrator alerts appropriately (e.g., upon repeated failures).
   MIN_TIER: L2_PRODUCTION_SAAS
 [D-P09-C66-S01-R02] [code] RULE: Define developer alerting guidelines and implement automated suspicious-activity alerting across application behaviors and user actions.
   MIN_TIER: L3_ENTERPRISE_REGULATED
-[D-P09-C66-S01-R03] [human] RULE: Establish DevSecOps and `SOC` monitoring and alerting use cases paired with documented response playbooks before launch so suspicious activities can be detected and triaged rapidly.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
 [D-P09-C66-S01-R04] [code] RULE: Embed `'honeytokens'` (unused decoy database records, canary data fields, or decoy technical/user identities) that never trigger in legitimate business flows, wiring any access directly to high-priority alerting with near-zero false positives.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[D-P09-C66-S01-R05] [human] RULE: Evaluate and incorporate optional behavioral analysis and AI-assisted alert correlation where helpful to maintain low false-positive alert rates.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[D-P09-C66-S01-R06] [human] RULE: Establish an incident response and recovery plan aligned to `NIST SP 800-61r2` or later before deployment, and train software developers to recognize and report application attacks and security incidents.
 
 [D-P09-C66-S02] : AI, LLM & Prompt-Attack Anomaly Alerting (5 Rules)
 --------------------------------------------------------------------------------
@@ -1992,11 +1840,11 @@ CATEGORY 67 [C67]: Observability and Telemetry Privacy (3 RULES)
 [D-P09-C67-S01-R03] [code] RULE: Scope error-tracer `tracePropagationTargets` and XHR/fetch instrumentation strictly to explicitly allowlisted first-party backend origins (preventing unintended distributed-trace header leakage to external third-party APIs), and prohibit capturing raw application state snapshots (Redux/Zustand/React context trees, `localStorage`, DOM input values) in automated crash reports. TEST: E2E network tests trigger outbound requests to external third-party hosts and induce frontend crashes with sensitive store state, asserting trace headers do not attach to third-party requests and store state/tokens remain absent from crash payloads.
 
 ================================================================================
-E. AI (376 RULES)
+E. AI (370 RULES)
 ================================================================================
 
 ################################################################################
-Parent 10 [P10] : LLM Applications (108 RULES)
+Parent 10 [P10] : LLM Applications (106 RULES)
 ################################################################################
 
 CATEGORY 68 [C68]: LLM Prompt Injection Defense (21 RULES)
@@ -2064,10 +1912,10 @@ CATEGORY 69 [C69]: LLM Content Safety and Moderation (4 RULES)
   MIN_TIER: L3_ENTERPRISE_REGULATED
 [E-P10-C69-S01-R04] [code] RULE: Correlate across simultaneous input modalities and screen combined contexts to detect and block coordinated attacks spanning multiple input types (such as steganographic payloads in images combined with prompt injection instructions in accompanying text).
 
-CATEGORY 70 [C70]: LLM Sensitive Data Protection (12 RULES)
+CATEGORY 70 [C70]: LLM Sensitive Data Protection (11 RULES)
 ================================------------------------------------------------
 
-[E-P10-C70-S01] : Sensitive Info Disclosure Prevention & Redaction (LLM02:2026) (12 Rules)
+[E-P10-C70-S01] : Sensitive Info Disclosure Prevention & Redaction (LLM02:2026) (11 Rules)
 --------------------------------------------------------------------------------
   MIN_TIER: L1_MVP
 [E-P10-C70-S01-R01] [code] RULE: Enforce post-inference filtering mechanisms to prevent AI responses from exposing data the requester is not authorized to receive. TEST: Inject unauthorized records into a mocked model inference output and assert the post-inference filter redacts or blocks unauthorized content before delivery.
@@ -2091,8 +1939,6 @@ CATEGORY 70 [C70]: LLM Sensitive Data Protection (12 RULES)
 [E-P10-C70-S01-R10] [code] RULE: Apply format-preserving encryption to structured identifiers alongside strict internal-versus-external routing separation and explicit field allowlists on all external model/API paths. TEST: Routing boundary tests confirm structured identifiers sent externally are either stripped by field allowlists or format-preserving encrypted, and internal-only paths reject external routing rules.
   MIN_TIER: L3_ENTERPRISE_REGULATED
 [E-P10-C70-S01-R11] [code] RULE: Instrument AI-aware audit logging into SIEM, continuous DLP and AI-SPM monitoring hooks, and establish a pre-build documented domain inventory with an enforced join policy preventing individually permitted sources from combining into prohibited conclusions.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[E-P10-C70-S01-R12] [human] RULE: Establish and test before launch a disclosure incident-response playbook wired to session/subject/data-class scoping telemetry—covering breach and serious-incident notification checks across applicable regimes (e.g., `GDPR`, `HIPAA`, and `EU AI Act Article 73`), unlearning/retraining/withdrawal procedures, vector and cache cleanup hooks, vendor notice workflows, and persistent-memory audit tools.
 
 CATEGORY 71 [C71]: LLM Output Handling and Rendering Security (18 RULES)
 ================================------------------------------------------------
@@ -2203,17 +2049,15 @@ CATEGORY 73 [C73]: LLM Consumption and Cost Control (8 RULES)
   MIN_TIER: L2_PRODUCTION_SAAS
 [E-P10-C73-S02-R01] [code] RULE: Scan model inputs—especially visual inputs to Large Visual Language Models (`LVLMs`)—prior to inference for adversarial perturbations engineered to trigger token/compute resource overconsumption (sponge attacks).
 
-CATEGORY 74 [C74]: LLM API Supplier and Integration Guards (6 RULES)
+CATEGORY 74 [C74]: LLM API Supplier and Integration Guards (5 RULES)
 ================================------------------------------------------------
 
-[E-P10-C74-S01] : API-Applicable Supplier, Package, Validation & Sandbox Guards (LLM04 / LLM05) (6 Rules)
+[E-P10-C74-S01] : API-Applicable Supplier, Package, Validation & Sandbox Guards (LLM04 / LLM05) (5 Rules)
 --------------------------------------------------------------------------------
   MIN_TIER: L2_PRODUCTION_SAAS
 [E-P10-C74-S01-R01] [ci] RULE: Require automated security re-evaluation triggers on any provider model change, version bump, or routing configuration update before continued production use.
   MIN_TIER: L1_MVP
 [E-P10-C74-S01-R02] [infra] RULE: Segregate all AI-specific runtime components (models, endpoints, vector stores, caches, guardrails, and credentials) strictly across environment boundaries (e.g., development, staging, production) with zero cross-environment resource sharing.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[E-P10-C74-S01-R03] [human] RULE: Vet all data sources, model suppliers, T&Cs, and privacy policies prior to onboarding, accepting only trusted suppliers and establishing periodic security/access reviews triggered upon supplier posture or T&C changes.
   MIN_TIER: L1_MVP
 [E-P10-C74-S01-R04] [ci] RULE: Enforce OWASP Top Ten `A06:2021 Vulnerable and Outdated Components` (https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/) mitigations across applications, APIs, underlying models, and sensitive development environments (vulnerability scanning, patching SLAs, maintained component versions), and programmatically verify that every AI-suggested package/dependency exists and matches the intended legitimate package before adoption.
   MIN_TIER: L2_PRODUCTION_SAAS
@@ -2285,7 +2129,7 @@ CATEGORY 76 [C76]: RAG Source Attribution and Citation Integrity (4 RULES)
 [E-P10-C76-S01-R04] [code] RULE: Trace claims in every RAG response directly to the supporting retrieved chunk. TEST: Claim-traceability CI test checks generated RAG claims against retrieved chunk IDs/spans and asserts unsupported or unlinked claims without a valid retrieved chunk mapping fail validation or are flagged/stripped.
 
 ################################################################################
-Parent 11 [P11] : Agents and MCP (177 RULES)
+Parent 11 [P11] : Agents and MCP (174 RULES)
 ################################################################################
 
 CATEGORY 77 [C77]: AI Persistent Memory and Context Integrity (13 RULES)
@@ -2323,10 +2167,10 @@ CATEGORY 77 [C77]: AI Persistent Memory and Context Integrity (13 RULES)
   MIN_TIER: L2_PRODUCTION_SAAS
 [E-P11-C77-S02-R04] [code] RULE: Treat all agent memory writes as privileged operations—logging the causing prompt, classifying writes for instruction or role-modification content, and requiring explicit approval before instruction-bearing memories persist across sessions (mitigating delayed tool-invocation memory poisoning such as the February 2025 Gemini PoC, Rehberger, 2025b; MITRE, n.d.), while accounting for factual entries shading into instructions and incremental multi-write evasion.
 
-CATEGORY 78 [C78]: Agentic AI Control and Goal Integrity (51 RULES)
+CATEGORY 78 [C78]: Agentic AI Control and Goal Integrity (49 RULES)
 ================================------------------------------------------------
 
-[E-P11-C78-S01] : Agentic Security Controls & Orchestration (36 Rules)
+[E-P11-C78-S01] : Agentic Security Controls & Orchestration (35 Rules)
 --------------------------------------------------------------------------------
   MIN_TIER: L1_MVP
 [E-P11-C78-S01-R01] [code] RULE: Enforce per-tool quotas and timeouts (including CPU, memory, disk, egress, and execution time) inside the agent runtime.
@@ -2398,10 +2242,8 @@ CATEGORY 78 [C78]: Agentic AI Control and Goal Integrity (51 RULES)
 [E-P11-C78-S01-R34] [code] RULE: Block any pending action automatically when a human-approval gate is not satisfied within the defined approval timeout. TEST: Approval-timeout boundary test withholds human approval past the deadline and submits a late approval, asserting the pending action is blocked and expired.
   MIN_TIER: L2_PRODUCTION_SAAS
 [E-P11-C78-S01-R35] [code] RULE: Implement all kill-switch commands through an out-of-band channel isolated from the agent runtime.
-  MIN_TIER: L2_PRODUCTION_SAAS
-[E-P11-C78-S01-R36] [human] RULE: Budget agent capabilities before implementation using the Rule of Two as a floor (Meta AI, 2025; endorsed by NIST AI 100-2 E2025 and CISA, FBI, NSA, and ACSC OT guidance, CISA et al., 2025): treat simultaneous access to (A) untrusted input, (B) sensitive data, and (C) state change or external communication as high-risk—requiring per-action human approval for any `[A,B,C]` agent and an explicit residual-risk assessment for `[A,B]` or `[A,C]` configurations (see Scenario #8), while also scoping autonomy depth separately since the Rule of Two is silent on autonomy depth (Noma Security, 2025).
 
-[E-P11-C78-S02] : Agent Goal Hijack (ASI01) (9 Rules)
+[E-P11-C78-S02] : Agent Goal Hijack (ASI01) (8 Rules)
 --------------------------------------------------------------------------------
   MIN_TIER: L1_MVP
 [E-P11-C78-S02-R01] [code] RULE: Treat all natural-language inputs (e.g., user-provided text, uploaded documents, retrieved content) as untrusted, routing every input through the input-validation and prompt-injection safeguards defined in `LLM01:2025` before it can influence goal selection, planning, or tool calls.
@@ -2411,8 +2253,6 @@ CATEGORY 78 [C78]: Agentic AI Control and Goal Integrity (51 RULES)
 [E-P11-C78-S02-R03] [code] RULE: Define and cryptographically/config-lock agent system prompts so goal priorities and permitted actions are explicit and auditable, routing any change to goals or reward definitions strictly through formal configuration management and human approval.
   MIN_TIER: L1_MVP
 [E-P11-C78-S02-R04] [code] RULE: Validate both user intent and agent intent at runtime before executing any goal-changing or high-impact action—requiring explicit confirmation via human approval, policy engine, or platform guardrails whenever the agent proposes actions deviating from the original task or scope, pausing or blocking execution on any unexpected goal shift, surfacing the deviation for review, and recording it for audit. TEST: Scope-drift integration tests steer an agent mid-task toward an off-scope or goal-changing action, asserting execution pauses/blocks before execution, surfaces the exact deviation for human/policy/guardrail confirmation, and writes an audit record.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[E-P11-C78-S02-R05] [human] RULE: Evaluate during pre-build agent architecture design using an `"intent capsule"`—binding the declared goal, constraints, and context to each execution cycle inside a signed envelope—to restrict runtime goal and context drift.
   MIN_TIER: L3_ENTERPRISE_REGULATED
 [E-P11-C78-S02-R06] [code] RULE: Sanitize and validate every connected data source—including RAG inputs, emails, calendar invites, uploaded files, external APIs, browsing output, and peer-agent messages—using Content Disarm and Reconstruction (`CDR`), prompt-carrier detection, and content filtering before the data can influence agent goals or actions.
   MIN_TIER: L2_PRODUCTION_SAAS
@@ -2482,10 +2322,10 @@ CATEGORY 79 [C79]: Agent Tool Access and Excessive Agency (18 RULES)
   MIN_TIER: L2_PRODUCTION_SAAS
 [E-P11-C79-S02-R09] [code] RULE: Instrument Logging, Monitoring, and Drift Detection maintaining immutable logs of all tool invocations and parameter changes while continuously alerting on anomalous execution rates, unusual tool-chaining patterns (e.g., database read followed by external transfer), and policy violations. TEST: Tool-telemetry tests verify immutable audit capture of invocations and parameter changes and replay anomalous call bursts plus `DB read -> external transfer` chains, asserting drift and violation alerts trigger.
 
-CATEGORY 80 [C80]: Agent Identity and Privilege Management (8 RULES)
+CATEGORY 80 [C80]: Agent Identity and Privilege Management (7 RULES)
 ================================------------------------------------------------
 
-[E-P11-C80-S01] : Identity and Privilege Abuse (ASI03) (8 Rules)
+[E-P11-C80-S01] : Identity and Privilege Abuse (ASI03) (7 Rules)
 --------------------------------------------------------------------------------
   MIN_TIER: L2_PRODUCTION_SAAS
 [E-P11-C80-S01-R01] [infra] RULE: Isolate the Policy Decision Point (PDP) for AI agent authorization completely outside the agent's execution environment.
@@ -2499,8 +2339,6 @@ CATEGORY 80 [C80]: Agent Identity and Privilege Management (8 RULES)
 [E-P11-C80-S01-R05] [code] RULE: Apply Human-in-the-Loop for Privilege Escalation by requiring explicit human approval before executing high-privilege or irreversible actions—acting as a mandatory safety net stopping Memory-Based Escalation, Cross-Agent Trust Exploitation, and Maintenance Window attacks. TEST: Escalation-gate negative tests trigger high-privilege/irreversible actions from manipulated memory, peer-agent delegation, or maintenance-window contexts without explicit human approval, asserting immediate execution blocking.
   MIN_TIER: L3_ENTERPRISE_REGULATED
 [E-P11-C80-S01-R06] [code] RULE: Define Intent cryptographically by binding OAuth tokens to a signed intent object containing `subject`, `audience`, `purpose`, and `session`, and reject any token usage where the bound signed intent does not match the current request. TEST: Intent-mismatch negative tests present a valid OAuth token with altered `subject`, `audience`, `purpose`, or `session` relative to the signed intent, asserting immediate token rejection.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[E-P11-C80-S01-R07] [human] RULE: Evaluate Agentic Identity Management Platforms during pre-build identity architecture design (such as `Microsoft Entra`, `AWS Bedrock Agents`, `Salesforce Agentforce`, Workday's Agentic System of Record (`ASOR`), and `Google Vertex AI` patterns) to treat agents as managed non-human identities with scoped credentials, audit trails, and lifecycle controls.
   MIN_TIER: L3_ENTERPRISE_REGULATED
 [E-P11-C80-S01-R08] [code] RULE: Bind permissions strictly to `subject`, `resource`, `purpose`, and `duration`, require re-authentication upon any context switch, prohibit privilege inheritance across agents unless original signed intent is re-validated, and enforce automated credential revocation upon idle timeout or anomaly. TEST: Context-switch and delegation negative tests switch task context without re-authentication, pass permissions across agents without intent re-validation, and exceed idle/anomaly thresholds, asserting blocked access and automated token revocation.
 
@@ -2718,13 +2556,13 @@ CATEGORY 86 [C86]: Model Context Protocol (MCP) Security (37 RULES)
 [E-P11-C86-S02-R01] [code] RULE: Pin, cryptographically sign, and verify every MCP server and third-party tool package, audit tool descriptions for hidden instructions, and monitor tool composition as a software supply-chain surface (covered by LLM04:2026 Supply Chain for third-party tool packages and ASI04 Agentic Supply Chain Vulnerabilities for MCP servers and tool registries; see Scenario #9), recognizing pinning does not stop a payload shipped inside the pinned version or tool-description poisoning leaving the version unchanged. TEST: Pre-build and CI supply-chain tests reject unpinned/unsigned MCP servers and tool packages, scan tool descriptions for hidden directives, and fail runtime loading if tool descriptions mutate without re-audit even under an identical pinned version.
 
 ################################################################################
-Parent 12 [P12] : Models, Training Data and Compute (91 RULES)
+Parent 12 [P12] : Models, Training Data and Compute (90 RULES)
 ################################################################################
 
-CATEGORY 87 [C87]: AI Training Data Security (19 RULES)
+CATEGORY 87 [C87]: AI Training Data Security (18 RULES)
 ================================------------------------------------------------
 
-[E-P12-C87-S01] : Training Data Poisoning, Provenance & Governance (19 Rules)
+[E-P12-C87-S01] : Training Data Poisoning, Provenance & Governance (18 Rules)
 --------------------------------------------------------------------------------
   MIN_TIER: L2_PRODUCTION_SAAS
 [E-P12-C87-S01-R01] [code] RULE: Establish automated dataset lineage tracking recording every dataset and its constituent components alongside all transformations, augmentations, and merges performed. TEST: Training pipeline CI tests execute dataset splitting, augmentation, and merge stages and verify the lineage manifest accurately links every derived artifact back to all source datasets and transformations.
@@ -2732,8 +2570,6 @@ CATEGORY 87 [C87]: AI Training Data Security (19 RULES)
 [E-P12-C87-S01-R02] [code] RULE: Record all human and automated data labeling activities (create, modify, review, approve, reject) in tamper-evident audit logs. TEST: Labeling workflow integration tests perform annotation creation, edits, and approvals, asserting audit logs capture 100% of labeling events with actor and timestamp.
   MIN_TIER: L1_MVP
 [E-P12-C87-S01-R03] [code] RULE: Enforce schema minimization and allow-listed field projection during training dataset curation so training data contains exclusively features, attributes, and fields strictly required for the model's stated purpose. TEST: Pre-training schema gate compares prepared training dataset columns against the approved model feature spec, failing if any extraneous, surplus, or unapproved fields are present.
-  MIN_TIER: L3_ENTERPRISE_REGULATED
-[E-P12-C87-S01-R04] [human] RULE: Establish and maintain an up-to-date pre-build inventory of every training-data source before training pipeline coding starts, documenting each source's origin, responsible party, license, collection method, intended use constraints, and processing history.
   MIN_TIER: L2_PRODUCTION_SAAS
 [E-P12-C87-S01-R05] [code] RULE: Enforce cryptographic data integrity protections for all training data both when stored at rest (signed checksums/manifests) and when transferred in transit (authenticated TLS/mTLS with digest verification). TEST: Storage and transfer negative tests corrupt a single byte in a stored or transferred training shard and attempt non-TLS transfer, asserting integrity failures reject the shard and unencrypted transfers are blocked.
   MIN_TIER: L2_PRODUCTION_SAAS

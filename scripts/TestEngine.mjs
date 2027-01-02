@@ -24,7 +24,7 @@ const PROFILE_TIER_RANK = {
   L3: 3,
 };
 
-const VALID_TAGS = new Set(["code", "ci", "infra", "human"]);
+const VALID_TAGS = new Set(["code", "ci", "infra"]);
 const RULE_ID_RE = /^[A-E]-P\d{2}-C\d{2}-S\d{2}-R\d{2}$/;
 
 const TIER_SHORT = {
@@ -606,7 +606,6 @@ function loadExistingManifest(manifestPath, maps) {
     typeof manifest.hasIaC !== "boolean" ||
     !Array.isArray(manifest.selected) ||
     !Array.isArray(manifest.batches) ||
-    !Array.isArray(manifest.manual) ||
     !Array.isArray(manifest.skipped) ||
     !isPlainObject(manifest.viaRef) ||
     !isPlainObject(manifest.outcomes) ||
@@ -635,12 +634,6 @@ function loadExistingManifest(manifestPath, maps) {
       if (typeof rId !== "string" || !maps.ruleById.has(rId)) {
         return { ok: false, error: `manifest.json batch ${b.n} has invalid rule ID: ${JSON.stringify(rId)}` };
       }
-    }
-  }
-
-  for (const rId of manifest.manual) {
-    if (typeof rId !== "string" || !maps.ruleById.has(rId)) {
-      return { ok: false, error: `manifest.json manual has invalid rule ID: ${JSON.stringify(rId)}` };
     }
   }
 

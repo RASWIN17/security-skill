@@ -5,7 +5,6 @@ Parent IDs (`P05`) and category IDs (`B-P05-C46`) are used only in `rejected`.
 
 ## P01 · Secure Development and Supply Chain — Pillar A · Build
 ### A-P01-C01 · Secure Design and Threat Modeling
-- `A-P01-C01-S01` Threat Modeling & Security Architecture — Select when: Designs new features or dangerous-API registers; covers SDLC reviews, paved-road patterns, threat specs, user stories
 - `A-P01-C01-S02` Misuse & Abuse-Case Testing — Select when: Adds or changes unit/integration test suites covering adversarial abuse paths alongside positive feature test cases
 ### A-P01-C02 · Software Supply Chain Security
 - `A-P01-C02-S01` Dependency & Package Vulnerability Management — Select when: Adds, upgrades, or pins packages/lockfiles (npm, Maven); touches SBOM, SCA (CVE/NVD/OSV), registries, unused deps
@@ -28,7 +27,6 @@ Parent IDs (`P05`) and category IDs (`B-P05-C46`) are used only in `rejected`.
 ### A-P01-C10 · AI-SDLC Governance, Provenance and Drills
 - `A-P01-C10-S01` AI-SDLC Workflow & Qualification — Select when: Onboards or governs internal AI dev tools; covers NIST AI RMF/ISO 42001 evals, prompt encryption, red-team regression
 - `A-P01-C10-S02` WORM Provenance & SLSA Attestations — Select when: Emits or verifies SLSA/in-toto attestations, AI BOM metadata, prompt-to-commit correlation logs, or WORM audit storage
-- `A-P01-C10-S03` Incident Playbooks & Drills — Select when: Defines or updates AI-pipeline compromise runbooks, AI BOM blast-radius tracing, or annual live-fire response drills
 
 ## P02 · Code and Content Handling — Pillar B · Application
 ### B-P02-C11 · Input Decoding and Output Encoding

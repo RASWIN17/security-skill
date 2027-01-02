@@ -19,7 +19,7 @@ const RE_PARENT = /^Parent (\d+) \[(P\d{2})\] : (.+?) \((\d+) RULES?\)$/;
 const RE_CATEGORY = /^CATEGORY (\d+) \[(C\d{2})\]: (.+?) \((\d+) RULES?\)$/;
 const RE_SUB = /^\[([A-E]-P\d{2}-C\d{2}-S\d{2})\] : (.+?) \((\d+) Rules?\)$/;
 const RE_MIN_TIER = /^\s*MIN_TIER:\s*(L1_MVP|L2_PRODUCTION_SAAS|L3_ENTERPRISE_REGULATED)$/;
-const RE_RULE = /^\[([A-E]-P\d{2}-C\d{2}-S\d{2}-R\d{2})\] \[(code|ci|infra|human)\] RULE: (.+?)(?: TEST: (.+))?$/;
+const RE_RULE = /^\[([A-E]-P\d{2}-C\d{2}-S\d{2}-R\d{2})\] \[(code|ci|infra)\] RULE: (.+?)(?: TEST: (.+))?$/;
 const RE_REF_GLOBAL = /\[([A-E]-P\d{2}-C\d{2}-S\d{2}-R\d{2})\]/g;
 
 function fail(lines) {

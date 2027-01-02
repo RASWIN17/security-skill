@@ -1,17 +1,17 @@
 {
     "schemaVersion": 1,
     "sourceFile": "SECURITY_RULES.txt",
-    "sourceSha256": "85573d5c97f14a2f2126091294f63e7e3fc0e3126515b70ca05fbe1bbbcd9527",
+    "sourceSha256": "5ef16bd56d3f45f4d9cc3677d80af3ce74787ea6f6e7ca303da9bf8bf2061a52",
     "stats": {
-        "totalRules": 1048,
+        "totalRules": 971,
         "pillars": 5,
         "parents": 12,
         "categories": 92,
-        "subcategories": 151,
+        "subcategories": 149,
         "tiers": {
             "L1_MVP": 385,
-            "L2_PRODUCTION_SAAS": 491,
-            "L3_ENTERPRISE_REGULATED": 172
+            "L2_PRODUCTION_SAAS": 442,
+            "L3_ENTERPRISE_REGULATED": 144
         },
         "rulesWithCrossRefs": 31,
         "totalCrossRefs": 52
@@ -21,27 +21,27 @@
             {
                 "id": "A",
                 "name": "Build",
-                "ruleCount": 113
+                "ruleCount": 81
             },
             {
                 "id": "B",
                 "name": "Application",
-                "ruleCount": 367
+                "ruleCount": 346
             },
             {
                 "id": "C",
                 "name": "Data and Platform",
-                "ruleCount": 149
+                "ruleCount": 135
             },
             {
                 "id": "D",
                 "name": "Operate",
-                "ruleCount": 43
+                "ruleCount": 39
             },
             {
                 "id": "E",
                 "name": "AI",
-                "ruleCount": 376
+                "ruleCount": 370
             }
         ],
         "parents": [
@@ -50,84 +50,84 @@
                 "number": 1,
                 "pillar": "A",
                 "name": "Secure Development and Supply Chain",
-                "ruleCount": 113
+                "ruleCount": 81
             },
             {
                 "id": "P02",
                 "number": 2,
                 "pillar": "B",
                 "name": "Code and Content Handling",
-                "ruleCount": 77
+                "ruleCount": 71
             },
             {
                 "id": "P03",
                 "number": 3,
                 "pillar": "B",
                 "name": "Web, API and Integrations",
-                "ruleCount": 101
+                "ruleCount": 99
             },
             {
                 "id": "P04",
                 "number": 4,
                 "pillar": "B",
                 "name": "Identity and Access",
-                "ruleCount": 150
+                "ruleCount": 138
             },
             {
                 "id": "P05",
                 "number": 5,
                 "pillar": "B",
                 "name": "Abuse, Fraud and Cost",
-                "ruleCount": 39
+                "ruleCount": 38
             },
             {
                 "id": "P06",
                 "number": 6,
                 "pillar": "C",
                 "name": "Data and Privacy",
-                "ruleCount": 62
+                "ruleCount": 60
             },
             {
                 "id": "P07",
                 "number": 7,
                 "pillar": "C",
                 "name": "Cryptography, Secrets and Transport",
-                "ruleCount": 44
+                "ruleCount": 38
             },
             {
                 "id": "P08",
                 "number": 8,
                 "pillar": "C",
                 "name": "Cloud, Network and Runtime",
-                "ruleCount": 43
+                "ruleCount": 37
             },
             {
                 "id": "P09",
                 "number": 9,
                 "pillar": "D",
                 "name": "Detection, Response and Recovery",
-                "ruleCount": 43
+                "ruleCount": 39
             },
             {
                 "id": "P10",
                 "number": 10,
                 "pillar": "E",
                 "name": "LLM Applications",
-                "ruleCount": 108
+                "ruleCount": 106
             },
             {
                 "id": "P11",
                 "number": 11,
                 "pillar": "E",
                 "name": "Agents and MCP",
-                "ruleCount": 177
+                "ruleCount": 174
             },
             {
                 "id": "P12",
                 "number": 12,
                 "pillar": "E",
                 "name": "Models, Training Data and Compute",
-                "ruleCount": 91
+                "ruleCount": 90
             }
         ],
         "categories": [
@@ -137,7 +137,7 @@
                 "pillar": "A",
                 "parent": "P01",
                 "name": "Secure Design and Threat Modeling",
-                "ruleCount": 7
+                "ruleCount": 1
             },
             {
                 "id": "C02",
@@ -145,7 +145,7 @@
                 "pillar": "A",
                 "parent": "P01",
                 "name": "Software Supply Chain Security",
-                "ruleCount": 18
+                "ruleCount": 16
             },
             {
                 "id": "C03",
@@ -153,7 +153,7 @@
                 "pillar": "A",
                 "parent": "P01",
                 "name": "CI/CD Pipeline Security",
-                "ruleCount": 16
+                "ruleCount": 10
             },
             {
                 "id": "C04",
@@ -169,7 +169,7 @@
                 "pillar": "A",
                 "parent": "P01",
                 "name": "AI Coding Assistant Security (IDE)",
-                "ruleCount": 9
+                "ruleCount": 5
             },
             {
                 "id": "C06",
@@ -193,7 +193,7 @@
                 "pillar": "A",
                 "parent": "P01",
                 "name": "AI-Generated IaC and Pipeline Security",
-                "ruleCount": 5
+                "ruleCount": 4
             },
             {
                 "id": "C09",
@@ -201,7 +201,7 @@
                 "pillar": "A",
                 "parent": "P01",
                 "name": "Autonomous CI Coding Agent Security",
-                "ruleCount": 6
+                "ruleCount": 5
             },
             {
                 "id": "C10",
@@ -209,7 +209,7 @@
                 "pillar": "A",
                 "parent": "P01",
                 "name": "AI-SDLC Governance, Provenance and Drills",
-                "ruleCount": 25
+                "ruleCount": 13
             },
             {
                 "id": "C11",
@@ -233,7 +233,7 @@
                 "pillar": "B",
                 "parent": "P02",
                 "name": "Business Logic and Validation",
-                "ruleCount": 14
+                "ruleCount": 11
             },
             {
                 "id": "C14",
@@ -265,7 +265,7 @@
                 "pillar": "B",
                 "parent": "P02",
                 "name": "File Upload Security",
-                "ruleCount": 14
+                "ruleCount": 13
             },
             {
                 "id": "C18",
@@ -289,7 +289,7 @@
                 "pillar": "B",
                 "parent": "P02",
                 "name": "Error Handling Security",
-                "ruleCount": 8
+                "ruleCount": 6
             },
             {
                 "id": "C21",
@@ -305,7 +305,7 @@
                 "pillar": "B",
                 "parent": "P03",
                 "name": "Web Frontend and Browser Security",
-                "ruleCount": 31
+                "ruleCount": 29
             },
             {
                 "id": "C23",
@@ -409,7 +409,7 @@
                 "pillar": "B",
                 "parent": "P04",
                 "name": "Authentication",
-                "ruleCount": 39
+                "ruleCount": 35
             },
             {
                 "id": "C36",
@@ -425,7 +425,7 @@
                 "pillar": "B",
                 "parent": "P04",
                 "name": "Session Management",
-                "ruleCount": 18
+                "ruleCount": 16
             },
             {
                 "id": "C38",
@@ -441,7 +441,7 @@
                 "pillar": "B",
                 "parent": "P04",
                 "name": "OAuth, OIDC and Federated Identity",
-                "ruleCount": 43
+                "ruleCount": 42
             },
             {
                 "id": "C40",
@@ -449,7 +449,7 @@
                 "pillar": "B",
                 "parent": "P04",
                 "name": "Authorization and Access Control",
-                "ruleCount": 22
+                "ruleCount": 17
             },
             {
                 "id": "C41",
@@ -513,7 +513,7 @@
                 "pillar": "B",
                 "parent": "P05",
                 "name": "Payment Fraud and Card-Testing Defense",
-                "ruleCount": 5
+                "ruleCount": 4
             },
             {
                 "id": "C49",
@@ -537,7 +537,7 @@
                 "pillar": "C",
                 "parent": "P06",
                 "name": "Data Protection and Encryption at Rest",
-                "ruleCount": 13
+                "ruleCount": 11
             },
             {
                 "id": "C52",
@@ -569,7 +569,7 @@
                 "pillar": "C",
                 "parent": "P07",
                 "name": "Cryptography and Key Management",
-                "ruleCount": 25
+                "ruleCount": 20
             },
             {
                 "id": "C56",
@@ -585,7 +585,7 @@
                 "pillar": "C",
                 "parent": "P07",
                 "name": "Secret Management",
-                "ruleCount": 7
+                "ruleCount": 6
             },
             {
                 "id": "C58",
@@ -601,7 +601,7 @@
                 "pillar": "C",
                 "parent": "P08",
                 "name": "Security Configuration and Hardening",
-                "ruleCount": 16
+                "ruleCount": 10
             },
             {
                 "id": "C60",
@@ -649,7 +649,7 @@
                 "pillar": "D",
                 "parent": "P09",
                 "name": "Security Logging and Audit Trails",
-                "ruleCount": 20
+                "ruleCount": 19
             },
             {
                 "id": "C66",
@@ -657,7 +657,7 @@
                 "pillar": "D",
                 "parent": "P09",
                 "name": "Security Alerting and Monitoring",
-                "ruleCount": 11
+                "ruleCount": 8
             },
             {
                 "id": "C67",
@@ -689,7 +689,7 @@
                 "pillar": "E",
                 "parent": "P10",
                 "name": "LLM Sensitive Data Protection",
-                "ruleCount": 12
+                "ruleCount": 11
             },
             {
                 "id": "C71",
@@ -721,7 +721,7 @@
                 "pillar": "E",
                 "parent": "P10",
                 "name": "LLM API Supplier and Integration Guards",
-                "ruleCount": 6
+                "ruleCount": 5
             },
             {
                 "id": "C75",
@@ -753,7 +753,7 @@
                 "pillar": "E",
                 "parent": "P11",
                 "name": "Agentic AI Control and Goal Integrity",
-                "ruleCount": 51
+                "ruleCount": 49
             },
             {
                 "id": "C79",
@@ -769,7 +769,7 @@
                 "pillar": "E",
                 "parent": "P11",
                 "name": "Agent Identity and Privilege Management",
-                "ruleCount": 8
+                "ruleCount": 7
             },
             {
                 "id": "C81",
@@ -825,7 +825,7 @@
                 "pillar": "E",
                 "parent": "P12",
                 "name": "AI Training Data Security",
-                "ruleCount": 19
+                "ruleCount": 18
             },
             {
                 "id": "C88",
@@ -870,15 +870,6 @@
         ],
         "subcategories": [
             {
-                "fullId": "A-P01-C01-S01",
-                "id": "S01",
-                "pillar": "A",
-                "parent": "P01",
-                "category": "C01",
-                "name": "Threat Modeling & Security Architecture",
-                "ruleCount": 6
-            },
-            {
                 "fullId": "A-P01-C01-S02",
                 "id": "S02",
                 "pillar": "A",
@@ -894,7 +885,7 @@
                 "parent": "P01",
                 "category": "C02",
                 "name": "Dependency & Package Vulnerability Management",
-                "ruleCount": 14
+                "ruleCount": 12
             },
             {
                 "fullId": "A-P01-C02-S02",
@@ -912,7 +903,7 @@
                 "parent": "P01",
                 "category": "C03",
                 "name": "Build & Pipeline Hardening",
-                "ruleCount": 16
+                "ruleCount": 10
             },
             {
                 "fullId": "A-P01-C04-S01",
@@ -930,7 +921,7 @@
                 "parent": "P01",
                 "category": "C05",
                 "name": "Prompt Secret Hygiene & PR Code Validation",
-                "ruleCount": 9
+                "ruleCount": 5
             },
             {
                 "fullId": "A-P01-C06-S01",
@@ -966,7 +957,7 @@
                 "parent": "P01",
                 "category": "C08",
                 "name": "AI-Generated Infrastructure & Pipeline Artifacts",
-                "ruleCount": 5
+                "ruleCount": 4
             },
             {
                 "fullId": "A-P01-C09-S01",
@@ -975,7 +966,7 @@
                 "parent": "P01",
                 "category": "C09",
                 "name": "Autonomous CI Agents & Rapid Secret/Identity Revocation",
-                "ruleCount": 6
+                "ruleCount": 5
             },
             {
                 "fullId": "A-P01-C10-S01",
@@ -984,7 +975,7 @@
                 "parent": "P01",
                 "category": "C10",
                 "name": "AI-SDLC Workflow & Qualification",
-                "ruleCount": 13
+                "ruleCount": 4
             },
             {
                 "fullId": "A-P01-C10-S02",
@@ -994,15 +985,6 @@
                 "category": "C10",
                 "name": "WORM Provenance & SLSA Attestations",
                 "ruleCount": 9
-            },
-            {
-                "fullId": "A-P01-C10-S03",
-                "id": "S03",
-                "pillar": "A",
-                "parent": "P01",
-                "category": "C10",
-                "name": "Incident Playbooks & Drills",
-                "ruleCount": 3
             },
             {
                 "fullId": "B-P02-C11-S01",
@@ -1056,7 +1038,7 @@
                 "parent": "P02",
                 "category": "C13",
                 "name": "Input & Numeric Validation",
-                "ruleCount": 7
+                "ruleCount": 5
             },
             {
                 "fullId": "B-P02-C13-S02",
@@ -1065,7 +1047,7 @@
                 "parent": "P02",
                 "category": "C13",
                 "name": "Business Logic Integrity",
-                "ruleCount": 7
+                "ruleCount": 6
             },
             {
                 "fullId": "B-P02-C14-S01",
@@ -1110,7 +1092,7 @@
                 "parent": "P02",
                 "category": "C17",
                 "name": "File Type / Content Validation & Upload Metadata Hygiene",
-                "ruleCount": 14
+                "ruleCount": 13
             },
             {
                 "fullId": "B-P02-C18-S01",
@@ -1137,7 +1119,7 @@
                 "parent": "P02",
                 "category": "C20",
                 "name": "Fail-Closed Error Handling & Safe Error Responses",
-                "ruleCount": 8
+                "ruleCount": 6
             },
             {
                 "fullId": "B-P03-C21-S01",
@@ -1155,7 +1137,7 @@
                 "parent": "P03",
                 "category": "C22",
                 "name": "Browser Security Headers, DOM Hardening & Redirects",
-                "ruleCount": 23
+                "ruleCount": 21
             },
             {
                 "fullId": "B-P03-C22-S02",
@@ -1335,7 +1317,7 @@
                 "parent": "P04",
                 "category": "C35",
                 "name": "Core Authentication Controls",
-                "ruleCount": 12
+                "ruleCount": 9
             },
             {
                 "fullId": "B-P04-C35-S02",
@@ -1344,7 +1326,7 @@
                 "parent": "P04",
                 "category": "C35",
                 "name": "Password Authentication & Password Hashing",
-                "ruleCount": 20
+                "ruleCount": 19
             },
             {
                 "fullId": "B-P04-C35-S03",
@@ -1389,7 +1371,7 @@
                 "parent": "P04",
                 "category": "C37",
                 "name": "Server-Side Session Lifecycle & Revocation",
-                "ruleCount": 16
+                "ruleCount": 14
             },
             {
                 "fullId": "B-P04-C37-S02",
@@ -1425,7 +1407,7 @@
                 "parent": "P04",
                 "category": "C39",
                 "name": "OAuth/OIDC Client, External IdP & Federated SSO",
-                "ruleCount": 17
+                "ruleCount": 16
             },
             {
                 "fullId": "B-P04-C39-S02",
@@ -1461,7 +1443,7 @@
                 "parent": "P04",
                 "category": "C40",
                 "name": "RBAC, Object-Level (IDOR) & Tenant Isolation",
-                "ruleCount": 17
+                "ruleCount": 12
             },
             {
                 "fullId": "B-P04-C40-S03",
@@ -1587,7 +1569,7 @@
                 "parent": "P05",
                 "category": "C48",
                 "name": "Pre-Payment Fraud Scoring & Risk Rules",
-                "ruleCount": 3
+                "ruleCount": 2
             },
             {
                 "fullId": "B-P05-C48-S02",
@@ -1641,7 +1623,7 @@
                 "parent": "P06",
                 "category": "C51",
                 "name": "Data Classification & Sensitive-Data Handling",
-                "ruleCount": 8
+                "ruleCount": 6
             },
             {
                 "fullId": "C-P06-C51-S02",
@@ -1722,7 +1704,7 @@
                 "parent": "P07",
                 "category": "C55",
                 "name": "Core Crypto, Hashing, HMAC, KDF & CSPRNG",
-                "ruleCount": 9
+                "ruleCount": 8
             },
             {
                 "fullId": "C-P07-C55-S02",
@@ -1731,7 +1713,7 @@
                 "parent": "P07",
                 "category": "C55",
                 "name": "Key Generation, Exchange, Storage & PQC Roadmap",
-                "ruleCount": 9
+                "ruleCount": 5
             },
             {
                 "fullId": "C-P07-C55-S03",
@@ -1758,7 +1740,7 @@
                 "parent": "P07",
                 "category": "C57",
                 "name": "Secret Storage, Lifecycle & Rotation",
-                "ruleCount": 5
+                "ruleCount": 4
             },
             {
                 "fullId": "C-P07-C57-S02",
@@ -1794,7 +1776,7 @@
                 "parent": "P08",
                 "category": "C59",
                 "name": "Service & Runtime Hardening",
-                "ruleCount": 9
+                "ruleCount": 7
             },
             {
                 "fullId": "C-P08-C59-S02",
@@ -1803,7 +1785,7 @@
                 "parent": "P08",
                 "category": "C59",
                 "name": "Least-Privilege Component Communication & Connection Specs",
-                "ruleCount": 7
+                "ruleCount": 3
             },
             {
                 "fullId": "C-P08-C60-S01",
@@ -1866,7 +1848,7 @@
                 "parent": "P09",
                 "category": "C65",
                 "name": "Security, Auth & AuthZ Event Logging",
-                "ruleCount": 12
+                "ruleCount": 11
             },
             {
                 "fullId": "D-P09-C65-S02",
@@ -1893,7 +1875,7 @@
                 "parent": "P09",
                 "category": "C66",
                 "name": "Real-Time Security Alerting & Incident Response",
-                "ruleCount": 6
+                "ruleCount": 3
             },
             {
                 "fullId": "D-P09-C66-S02",
@@ -1947,7 +1929,7 @@
                 "parent": "P10",
                 "category": "C70",
                 "name": "Sensitive Info Disclosure Prevention & Redaction (LLM02:2026)",
-                "ruleCount": 12
+                "ruleCount": 11
             },
             {
                 "fullId": "E-P10-C71-S01",
@@ -2010,7 +1992,7 @@
                 "parent": "P10",
                 "category": "C74",
                 "name": "API-Applicable Supplier, Package, Validation & Sandbox Guards (LLM04 / LLM05)",
-                "ruleCount": 6
+                "ruleCount": 5
             },
             {
                 "fullId": "E-P10-C75-S01",
@@ -2064,7 +2046,7 @@
                 "parent": "P11",
                 "category": "C78",
                 "name": "Agentic Security Controls & Orchestration",
-                "ruleCount": 36
+                "ruleCount": 35
             },
             {
                 "fullId": "E-P11-C78-S02",
@@ -2073,7 +2055,7 @@
                 "parent": "P11",
                 "category": "C78",
                 "name": "Agent Goal Hijack (ASI01)",
-                "ruleCount": 9
+                "ruleCount": 8
             },
             {
                 "fullId": "E-P11-C78-S03",
@@ -2109,7 +2091,7 @@
                 "parent": "P11",
                 "category": "C80",
                 "name": "Identity and Privilege Abuse (ASI03)",
-                "ruleCount": 8
+                "ruleCount": 7
             },
             {
                 "fullId": "E-P11-C81-S01",
@@ -2181,7 +2163,7 @@
                 "parent": "P12",
                 "category": "C87",
                 "name": "Training Data Poisoning, Provenance & Governance",
-                "ruleCount": 19
+                "ruleCount": 18
             },
             {
                 "fullId": "E-P12-C88-S01",
@@ -2232,96 +2214,6 @@
     },
     "rules": [
         {
-            "id": "A-P01-C01-S01-R01",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C01",
-            "categoryName": "Secure Design and Threat Modeling",
-            "sub": "S01",
-            "subName": "Threat Modeling & Security Architecture",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Establish in the pre-build application documentation a register highlighting all parts of the application where \"dangerous functionality\" is used before coding starts.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C01-S01-R02",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C01",
-            "categoryName": "Secure Design and Threat Modeling",
-            "sub": "S01",
-            "subName": "Threat Modeling & Security Architecture",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Establish and execute a secure development lifecycle (`SDLC`) integrating AppSec professionals from initial design onward to evaluate and specify security and privacy controls before coding begins.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C01-S01-R03",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C01",
-            "categoryName": "Secure Design and Threat Modeling",
-            "sub": "S01",
-            "subName": "Threat Modeling & Security Architecture",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Establish and mandate use of a vetted library of secure design patterns and paved-road components across the codebase.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C01-S01-R04",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C01",
-            "categoryName": "Secure Design and Threat Modeling",
-            "sub": "S01",
-            "subName": "Threat Modeling & Security Architecture",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Perform formal threat modeling during design for all critical parts of the application—specifically authentication, access control, business logic, and key application flows.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C01-S01-R05",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C01",
-            "categoryName": "Secure Design and Threat Modeling",
-            "sub": "S01",
-            "subName": "Threat Modeling & Security Architecture",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Incorporate threat modeling as a recurring team practice and educational tool to build a security mindset across engineers.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C01-S01-R06",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C01",
-            "categoryName": "Secure Design and Threat Modeling",
-            "sub": "S01",
-            "subName": "Threat Modeling & Security Architecture",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Embed explicit security requirements, threat constraints, and acceptance criteria directly into feature user stories before development starts.",
-            "refs": []
-        },
-        {
             "id": "A-P01-C01-S02-R01",
             "pillar": "A",
             "pillarName": "Build",
@@ -2337,21 +2229,6 @@
             "refs": []
         },
         {
-            "id": "A-P01-C02-S01-R01",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C02",
-            "categoryName": "Software Supply Chain Security",
-            "sub": "S01",
-            "subName": "Dependency & Package Vulnerability Management",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Establish in the pre-build application documentation an explicit risk-based remediation time frame policy for vulnerable third-party component versions and routine update cadences for libraries in general before coding starts, to minimize risk from third-party components.",
-            "refs": []
-        },
-        {
             "id": "A-P01-C02-S01-R02",
             "pillar": "A",
             "pillarName": "Build",
@@ -2364,21 +2241,6 @@
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "ci",
             "rule": "Establish and maintain a pre-build inventory catalog, such as a Software Bill of Materials (SBOM), covering all third-party libraries in use before coding starts, ensuring all components originate from pre-defined, trusted, and continually maintained repositories.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C02-S01-R03",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C02",
-            "categoryName": "Software Supply Chain Security",
-            "sub": "S01",
-            "subName": "Dependency & Package Vulnerability Management",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Establish in the pre-build application documentation an explicit register highlighting all third-party libraries classified as \"risky components\" before coding starts.",
             "refs": []
         },
         {
@@ -2608,21 +2470,6 @@
             "refs": []
         },
         {
-            "id": "A-P01-C03-S01-R01",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C03",
-            "categoryName": "CI/CD Pipeline Security",
-            "sub": "S01",
-            "subName": "Build & Pipeline Hardening",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Keep CI/CD runners, IDEs, and all other developer tooling updated regularly on a defined patching cadence.",
-            "refs": []
-        },
-        {
             "id": "A-P01-C03-S01-R02",
             "pillar": "A",
             "pillarName": "Build",
@@ -2653,21 +2500,6 @@
             "refs": []
         },
         {
-            "id": "A-P01-C03-S01-R04",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C03",
-            "categoryName": "CI/CD Pipeline Security",
-            "sub": "S01",
-            "subName": "Build & Pipeline Hardening",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Harden and enforce access controls, branch protections, and audit logging on all source code repositories.",
-            "refs": []
-        },
-        {
             "id": "A-P01-C03-S01-R05",
             "pillar": "A",
             "pillarName": "Build",
@@ -2680,36 +2512,6 @@
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "infra",
             "rule": "Isolate and harden sandbox areas used during development, testing, and untrusted build steps with network and privilege boundaries.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C03-S01-R06",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C03",
-            "categoryName": "CI/CD Pipeline Security",
-            "sub": "S01",
-            "subName": "Build & Pipeline Hardening",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Harden developer IDE configurations by restricting untrusted extensions/plugins, disabling unsafe auto-execution hooks, and maintaining patched IDE versions.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C03-S01-R07",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C03",
-            "categoryName": "CI/CD Pipeline Security",
-            "sub": "S01",
-            "subName": "Build & Pipeline Hardening",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Vet, scope permissions for, and continuously audit all third-party integrations such as `SaaS` tools connected to code, build, or deployment pipelines.",
             "refs": []
         },
         {
@@ -2728,21 +2530,6 @@
             "refs": []
         },
         {
-            "id": "A-P01-C03-S01-R09",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C03",
-            "categoryName": "CI/CD Pipeline Security",
-            "sub": "S01",
-            "subName": "Build & Pipeline Hardening",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Secure developer workstations via regular OS/app patching, mandatory multi-factor authentication (`MFA`), endpoint security monitoring, and disk/access hardening.",
-            "refs": []
-        },
-        {
             "id": "A-P01-C03-S01-R10",
             "pillar": "A",
             "pillarName": "Build",
@@ -2755,21 +2542,6 @@
             "tier": "L3_ENTERPRISE_REGULATED",
             "tag": "ci",
             "rule": "Harden build servers and CI/CD infrastructure with strict separation of duties, least-privilege access control, cryptographically signed builds, environment-scoped secrets, and tamper-evident logs.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C03-S01-R11",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C03",
-            "categoryName": "CI/CD Pipeline Security",
-            "sub": "S01",
-            "subName": "Build & Pipeline Hardening",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Enforce mandatory peer review and approval workflows for all code and configuration changes prior to merge or deployment to prevent unauthorized or malicious code/config injection.",
             "refs": []
         },
         {
@@ -2899,51 +2671,6 @@
             "refs": []
         },
         {
-            "id": "A-P01-C05-S01-R02",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C05",
-            "categoryName": "AI Coding Assistant Security (IDE)",
-            "sub": "S01",
-            "subName": "Prompt Secret Hygiene & PR Code Validation",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Deploy automated technical controls (client-side redaction, approved context filters, or secret scanners with pre-prompt hooks) to strip sensitive material from every context window before transmission to an AI tool.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C05-S01-R03",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C05",
-            "categoryName": "AI Coding Assistant Security (IDE)",
-            "sub": "S01",
-            "subName": "Prompt Secret Hygiene & PR Code Validation",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Scan all on-disk session records produced by approved AI coding agents for credential material on a defined schedule strictly shorter than the record retention period.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C05-S01-R04",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C05",
-            "categoryName": "AI Coding Assistant Security (IDE)",
-            "sub": "S01",
-            "subName": "Prompt Secret Hygiene & PR Code Validation",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Mandate code review by a qualified human engineer for all AI-generated code, enforcing separation of duties so neither the identity requesting the AI generation nor the AI agent itself satisfies the human review requirement.",
-            "refs": []
-        },
-        {
             "id": "A-P01-C05-S01-R05",
             "pillar": "A",
             "pillarName": "Build",
@@ -2971,21 +2698,6 @@
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "ci",
             "rule": "Block pull requests containing AI-generated code from merging whenever an automated scan reports a critical security finding (`CVSS >= 9.0` or equivalent organizational severity threshold), permitting bypass solely via a written exception approved by an authorized human.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C05-S01-R07",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C05",
-            "categoryName": "AI Coding Assistant Security (IDE)",
-            "sub": "S01",
-            "subName": "Prompt Secret Hygiene & PR Code Validation",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Require an elevated review threshold (two-person review, security-team sign-off, or stricter) when AI generates or modifies security-critical files, including authentication, authorization, and cryptography code, IAM policy, CI/CD workflow definitions, deployment manifests, and sandbox or network policy artifacts.",
             "refs": []
         },
         {
@@ -3448,21 +3160,6 @@
             "refs": []
         },
         {
-            "id": "A-P01-C08-S01-R04",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C08",
-            "categoryName": "AI-Generated IaC and Pipeline Security",
-            "sub": "S01",
-            "subName": "AI-Generated Infrastructure & Pipeline Artifacts",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Require both dual control and mandatory security-team review for any change—human or AI—to high-impact pipeline trigger and trust configurations, including `GitHub Actions` `pull_request_target` and `workflow_run`, self-hosted runner labels, workflow `permissions:` blocks, `OIDC` trust policies, and secret-environment mappings.",
-            "refs": []
-        },
-        {
             "id": "A-P01-C08-S01-R05",
             "pillar": "A",
             "pillarName": "Build",
@@ -3553,111 +3250,6 @@
             "refs": []
         },
         {
-            "id": "A-P01-C09-S01-R06",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C09",
-            "categoryName": "Autonomous CI Coding Agent Security",
-            "sub": "S01",
-            "subName": "Autonomous CI Agents & Rapid Secret/Identity Revocation",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Implement rapid revocation and quarantine capabilities for AI agent identities (keys, tokens, `OIDC` trust grants) backed by a documented target time-to-revoke tested at least once a year.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C10-S01-R01",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C10",
-            "categoryName": "AI-SDLC Governance, Provenance and Drills",
-            "sub": "S01",
-            "subName": "AI-SDLC Workflow & Qualification",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Publish and enforce a written AI-assisted secure-coding workflow specifying when AI tools may generate, refactor, or review code, and naming approved tools, prohibited use cases, and permitted input data classifications.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C10-S01-R02",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C10",
-            "categoryName": "AI-SDLC Governance, Provenance and Drills",
-            "sub": "S01",
-            "subName": "AI-SDLC Workflow & Qualification",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Cover every SSDLC phase in the AI workflow—from design and implementation through code review, testing, deployment, and post-deployment monitoring—explicitly naming mandatory security gates that remain enforced regardless of AI involvement.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C10-S01-R03",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C10",
-            "categoryName": "AI-SDLC Governance, Provenance and Drills",
-            "sub": "S01",
-            "subName": "AI-SDLC Workflow & Qualification",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Document all adversarial-AI threat scenarios the workflow is designed to mitigate—explicitly including prompt injection delivered through PR content, AI-generated supply-chain payloads, autonomous agents approving their own work, fork-PR secret exfiltration, and compromise of the model supply chain—mapped to active controls.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C10-S01-R04",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C10",
-            "categoryName": "AI-SDLC Governance, Provenance and Drills",
-            "sub": "S01",
-            "subName": "AI-SDLC Workflow & Qualification",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Collect security and quality metrics on AI-produced and AI-mediated code—such as vulnerability density, mean-time-to-detect, AI-attributable defect rate, prompt-injection detection rate, and fork-PR rejection rate—and compare them continuously against a human-only baseline.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C10-S01-R05",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C10",
-            "categoryName": "AI-SDLC Governance, Provenance and Drills",
-            "sub": "S01",
-            "subName": "AI-SDLC Workflow & Qualification",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Create and maintain a threat model for every AI tool (assistants, reviewers, agents, and MCP servers) covering misuse, model inversion, training-data leakage, prompt injection from untrusted input, insecure output handling, excessive agency, and inherited dependency-chain risk.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C10-S01-R06",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C10",
-            "categoryName": "AI-SDLC Governance, Provenance and Drills",
-            "sub": "S01",
-            "subName": "AI-SDLC Workflow & Qualification",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Conduct and document a written security evaluation for each AI tool covering local components (static and dynamic analysis), SaaS endpoints (TLS, AuthN/AuthZ, logging, data residency), and the vendor's model supply chain (training-data provenance, fine-tune history, RAG sources).",
-            "refs": []
-        },
-        {
             "id": "A-P01-C10-S01-R07",
             "pillar": "A",
             "pillarName": "Build",
@@ -3670,21 +3262,6 @@
             "tier": "L3_ENTERPRISE_REGULATED",
             "tag": "ci",
             "rule": "Execute adversarial robustness testing on each AI tool before onboarding and repeat it after any material change to the model or system prompts, covering automated prompt-injection probes, jailbreak suites, and indirect-injection corpora delivered via realistic PR and issue surfaces.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C10-S01-R08",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C10",
-            "categoryName": "AI-SDLC Governance, Provenance and Drills",
-            "sub": "S01",
-            "subName": "AI-SDLC Workflow & Qualification",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Perform AI tool evaluations under a recognized framework (`NIST AI RMF`, `NIST AI 600-1` Generative AI Profile, or `ISO/IEC 42001`), and repeat evaluations after any major version change, vendor incident, or new threat intelligence relevant to the tool class.",
             "refs": []
         },
         {
@@ -3716,36 +3293,6 @@
             "tag": "code",
             "rule": "Provide mechanisms for developers and reviewers to flag insecure or non-compliant AI suggestions and track every flag to verified closure with links backward to the originating prompt/response and forward to all downstream artifacts.",
             "test": "Flag-lifecycle integration test: File a test security flag on an AI suggestion and assert tracking records link backward to the originating prompt/response IDs and forward to downstream commits/artifacts, rejecting closure until remediation verification passes.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C10-S01-R11",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C10",
-            "categoryName": "AI-SDLC Governance, Provenance and Drills",
-            "sub": "S01",
-            "subName": "AI-SDLC Workflow & Qualification",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Feed aggregated insecurity feedback periodically into system-prompt updates or retrieval-augmented generation (RAG) grounded in vetted secure-coding corpora (`OWASP Cheat Sheets` and internal coding standards), and additionally perform fine-tuning on that same feedback corpus wherever the organization controls model training infrastructure.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C10-S01-R12",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C10",
-            "categoryName": "AI-SDLC Governance, Provenance and Drills",
-            "sub": "S01",
-            "subName": "AI-SDLC Workflow & Qualification",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Execute scheduled red-team exercises targeting the AI tooling itself—covering direct and indirect prompt-injection probes via realistic PR, issue, and comment surfaces, jailbreak corpora, and supply-chain payload generation—and remediate findings under tracked severity SLAs.",
             "refs": []
         },
         {
@@ -3898,51 +3445,6 @@
             "tier": "L3_ENTERPRISE_REGULATED",
             "tag": "ci",
             "rule": "Reject artifacts carrying incomplete, inconsistent, or unverifiable origin and generation metadata on the verifier side prior to merge or deployment—enforced against the `SLSA` attestation/proof model and `ISO/IEC 42001` verification criteria—and log every rejection event for trend tracking.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C10-S03-R01",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C10",
-            "categoryName": "AI-SDLC Governance, Provenance and Drills",
-            "sub": "S03",
-            "subName": "Incident Playbooks & Drills",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Maintain a documented incident-response playbook for AI-in-pipeline compromise covering at minimum revoking AI-agent credentials, rotating every secret that touched the compromised workflow run, quarantining compromised artifacts, notifying downstream consumers, notifying regulators where applicable, and preserving prompts, responses, and audit logs for forensics.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C10-S03-R02",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C10",
-            "categoryName": "AI-SDLC Governance, Provenance and Drills",
-            "sub": "S03",
-            "subName": "Incident Playbooks & Drills",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Use build provenance and AI BOM records during incident response to identify every downstream artifact produced under a suspect AI agent or compromised pipeline run for targeted recall, rebuild, or quarantine.",
-            "refs": []
-        },
-        {
-            "id": "A-P01-C10-S03-R03",
-            "pillar": "A",
-            "pillarName": "Build",
-            "parent": "P01",
-            "parentName": "Secure Development and Supply Chain",
-            "category": "C10",
-            "categoryName": "AI-SDLC Governance, Provenance and Drills",
-            "sub": "S03",
-            "subName": "Incident Playbooks & Drills",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Test automated remediation in annual tabletop/live-fire exercises (at least once a year) explicitly covering a prompt-injected reviewer bot, fork-PR secret exfiltration, and an AI-generated malicious workflow file.",
             "refs": []
         },
         {
@@ -4392,36 +3894,6 @@
             "refs": []
         },
         {
-            "id": "B-P02-C13-S01-R02",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P02",
-            "parentName": "Code and Content Handling",
-            "category": "C13",
-            "categoryName": "Business Logic and Validation",
-            "sub": "S01",
-            "subName": "Input & Numeric Validation",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Define a pre-build input validation specification before coding starts that documents input validation rules for checking data items against expected structures—covering common data formats (such as credit card numbers, email addresses, and telephone numbers) as well as internal data formats.",
-            "refs": []
-        },
-        {
-            "id": "B-P02-C13-S01-R03",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P02",
-            "parentName": "Code and Content Handling",
-            "category": "C13",
-            "categoryName": "Business Logic and Validation",
-            "sub": "S01",
-            "subName": "Input & Numeric Validation",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Define a pre-build cross-field validation specification before coding starts documenting how to validate logical and contextual consistency of combined data items (such as checking that suburb and ZIP code match).",
-            "refs": []
-        },
-        {
             "id": "B-P02-C13-S01-R04",
             "pillar": "B",
             "pillarName": "Application",
@@ -4483,21 +3955,6 @@
             "tag": "code",
             "rule": "Validate variable types explicitly and perform strict equality and type-safe comparator operations throughout application code to prevent type juggling and type confusion vulnerabilities caused by implicit type assumptions.",
             "test": "SAST linter checks fail on loose equality/comparison operators (`==`, `!=`), and negative boundary tests pass mismatched types (strings, arrays, objects, booleans, scientific-notation strings) asserting strict type rejection without coercion.",
-            "refs": []
-        },
-        {
-            "id": "B-P02-C13-S02-R01",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P02",
-            "parentName": "Code and Content Handling",
-            "category": "C13",
-            "categoryName": "Business Logic and Validation",
-            "sub": "S02",
-            "subName": "Business Logic Integrity",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Document a pre-build business logic specification before coding starts defining all expected business logic limits and validations, both per-user and globally across the application.",
             "refs": []
         },
         {
@@ -4721,21 +4178,6 @@
             "tier": "L1_MVP",
             "tag": "code",
             "rule": "Prohibit storing durable, financial, security, or cross-instance state—including orders, sessions, revocation lists, dispute evidence, slot/inventory holds, rate-limit buckets, distributed locks, and webhook deduplication records—in process-local in-memory structures (`Map`, `Set`, plain objects, arrays, or module-level caches) or silently falling back to in-memory storage when required backing-store credentials (`DATABASE_URL`, `REDIS_URL`, `SUPABASE_URL`, Firebase project config, `CONVEX_URL`) are absent; persist them in an external durable/shared store (SQL `UNIQUE` constraints/transactions, Firestore Admin SDK `runTransaction()` + `tx.create()`, Convex serializable mutations, or Redis atomic `SET NX EX`/`INCR`+`EXPIRE`) and fail closed on startup if required backing-store configuration is missing. In-memory fakes are permitted strictly inside test files (`tests/`, `*.test.*`, `*.spec.*`).",
-            "refs": []
-        },
-        {
-            "id": "B-P02-C17-S01-R01",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P02",
-            "parentName": "Code and Content Handling",
-            "category": "C17",
-            "categoryName": "File Upload Security",
-            "sub": "S01",
-            "subName": "File Type / Content Validation & Upload Metadata Hygiene",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Document a pre-build file-handling specification before coding starts defining permitted file types, expected file extensions, and maximum size (including unpacked size) for each upload feature, plus how files are made safe for end-users to download and process (including exact application behavior when a malicious file is detected).",
             "refs": []
         },
         {
@@ -5139,36 +4581,6 @@
             "refs": []
         },
         {
-            "id": "B-P02-C20-S01-R07",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P02",
-            "parentName": "Code and Content Handling",
-            "category": "C20",
-            "categoryName": "Error Handling Security",
-            "sub": "S01",
-            "subName": "Fail-Closed Error Handling & Safe Error Responses",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Pair strict input validation (sanitizing/escaping unavoidable potentially hazardous inputs) with a single, strictly centralized error-handling, logging, monitoring, alerting, and global exception-handler pipeline—eliminating duplicate ad-hoc handlers—while creating explicit project security requirements for exception-handling advice and executing threat modeling and/or secure design review during design, code review or static analysis, and stress, performance, and penetration testing prior to release.",
-            "refs": []
-        },
-        {
-            "id": "B-P02-C20-S01-R08",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P02",
-            "parentName": "Code and Content Handling",
-            "category": "C20",
-            "categoryName": "Error Handling Security",
-            "sub": "S01",
-            "subName": "Fail-Closed Error Handling & Safe Error Responses",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Standardize exceptional-condition handling across the organization wherever possible using uniform patterns and conventions so code review and security audits remain consistent and reliable.",
-            "refs": []
-        },
-        {
             "id": "B-P03-C21-S01-R01",
             "pillar": "B",
             "pillarName": "Application",
@@ -5227,21 +4639,6 @@
             "tag": "code",
             "rule": "Strip extraneous development artifacts and disable non-production routes so the production build and environment contain only required application functionality and expose no test code, sample snippets, or development functionality.",
             "test": "CI production artifact scan and negative route-probe tests inspect built bundles, containers, and endpoints, failing if test code, sample snippets, dev flags, or debug routes are present or reachable.",
-            "refs": []
-        },
-        {
-            "id": "B-P03-C22-S01-R01",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P03",
-            "parentName": "Web, API and Integrations",
-            "category": "C22",
-            "categoryName": "Web Frontend and Browser Security",
-            "sub": "S01",
-            "subName": "Browser Security Headers, DOM Hardening & Redirects",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Define a pre-build web frontend security specification before coding starts stating the expected browser security features the application requires (such as HTTPS, HTTP Strict Transport Security (HSTS), Content Security Policy (CSP), and other relevant HTTP security mechanisms) and defining exact application behavior when any are unavailable (such as warning the user or blocking access).",
             "refs": []
         },
         {
@@ -5561,21 +4958,6 @@
             "tag": "code",
             "rule": "Implement a user notification with an option to cancel the navigation whenever redirecting the user to a URL outside of the application's control.",
             "test": "Trigger external redirect flows in UI/integration tests and assert the interstitial warning screen and cancel action prevent immediate automatic external navigation.",
-            "refs": []
-        },
-        {
-            "id": "B-P03-C22-S01-R22",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P03",
-            "parentName": "Web, API and Integrations",
-            "category": "C22",
-            "categoryName": "Web Frontend and Browser Security",
-            "sub": "S01",
-            "subName": "Browser Security Headers, DOM Hardening & Redirects",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Configure the application's top-level domain (e.g., site.tld) for inclusion on the public preload list for HTTP Strict Transport Security (HSTS) so TLS enforcement is built directly into main browsers rather than relying only on the Strict-Transport-Security response header field.",
             "refs": []
         },
         {
@@ -6764,36 +6146,6 @@
             "refs": []
         },
         {
-            "id": "B-P04-C35-S01-R01",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P04",
-            "parentName": "Identity and Access",
-            "category": "C35",
-            "categoryName": "Authentication",
-            "sub": "S01",
-            "subName": "Core Authentication Controls",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Define in pre-build application security documentation how controls—such as rate limiting, anti-automation, and adaptive response—are used to defend against credential stuffing and password brute force, clearly specifying control configuration and safeguards that prevent malicious account lockout before coding starts.",
-            "refs": []
-        },
-        {
-            "id": "B-P04-C35-S01-R02",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P04",
-            "parentName": "Identity and Access",
-            "category": "C35",
-            "categoryName": "Authentication",
-            "sub": "S01",
-            "subName": "Core Authentication Controls",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Document in pre-build architecture specifications every authentication pathway (when multiple pathways exist) together with the security controls and authentication strength that must be consistently enforced across all of them before coding starts.",
-            "refs": []
-        },
-        {
             "id": "B-P04-C35-S01-R03",
             "pillar": "B",
             "pillarName": "Application",
@@ -6934,36 +6286,6 @@
             "tag": "code",
             "rule": "Send automated renewal instructions and reminders for expiring authentication mechanisms far enough in advance for renewal to complete before the old authentication mechanism expires.",
             "test": "Time-simulate an expiring authentication mechanism entering its pre-expiry window and assert renewal instructions/reminders dispatch prior to credential expiration.",
-            "refs": []
-        },
-        {
-            "id": "B-P04-C35-S01-R12",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P04",
-            "parentName": "Identity and Access",
-            "category": "C35",
-            "categoryName": "Authentication",
-            "sub": "S01",
-            "subName": "Core Authentication Controls",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Use a premade, well-trusted, hardened, and thoroughly tested authentication, identity, and session management system wherever possible instead of building custom authentication from scratch.",
-            "refs": []
-        },
-        {
-            "id": "B-P04-C35-S02-R01",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P04",
-            "parentName": "Identity and Access",
-            "category": "C35",
-            "categoryName": "Authentication",
-            "sub": "S02",
-            "subName": "Password Authentication & Password Hashing",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Document a pre-build blocklist of context-specific words—including permutations of organization names, product names, system identifiers, project codenames, department or role names, and similar terms—to prohibit their use in passwords before coding starts.",
             "refs": []
         },
         {
@@ -7627,36 +6949,6 @@
             "refs": []
         },
         {
-            "id": "B-P04-C37-S01-R01",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P04",
-            "parentName": "Identity and Access",
-            "category": "C37",
-            "categoryName": "Session Management",
-            "sub": "S01",
-            "subName": "Server-Side Session Lifecycle & Revocation",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Document in pre-build specifications the user session inactivity timeout and absolute maximum session lifetime, confirming appropriateness alongside other controls and justifying any deviations from NIST SP 800-63B re-authentication requirements before coding starts.",
-            "refs": []
-        },
-        {
-            "id": "B-P04-C37-S01-R02",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P04",
-            "parentName": "Identity and Access",
-            "category": "C37",
-            "categoryName": "Session Management",
-            "sub": "S01",
-            "subName": "Server-Side Session Lifecycle & Revocation",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Define in pre-build documentation the maximum number of concurrent (parallel) sessions allowed per account and the exact behaviors and actions executed when the maximum active session count is reached before coding starts.",
-            "refs": []
-        },
-        {
             "id": "B-P04-C37-S01-R03",
             "pillar": "B",
             "pillarName": "Application",
@@ -8170,21 +7462,6 @@
             "tag": "code",
             "rule": "Validate IdP-returned authentication strength, method, and recentness claims (such as OIDC ID Token claims 'acr', 'amr', and 'auth_time' when present) for functions expecting specific assurance, and enforce a documented fallback approach when the IdP omits that information that assumes the minimum strength authentication mechanism was used (for example, single-factor authentication using username and password).",
             "test": "Negative-test sensitive functions with ID Tokens containing weak 'acr'/'amr', stale 'auth_time', or omitted assurance claims, asserting denial or step-up authentication matching the documented minimum-strength fallback.",
-            "refs": []
-        },
-        {
-            "id": "B-P04-C39-S01-R05",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P04",
-            "parentName": "Identity and Access",
-            "category": "C39",
-            "categoryName": "OAuth, OIDC and Federated Identity",
-            "sub": "S01",
-            "subName": "OAuth/OIDC Client, External IdP & Federated SSO",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Document in pre-build specs all systems creating and managing user sessions within a federated identity management ecosystem (such as SSO systems) together with controls coordinating session lifetimes, termination, and re-authentication conditions before coding starts.",
             "refs": []
         },
         {
@@ -8860,66 +8137,6 @@
             "refs": []
         },
         {
-            "id": "B-P04-C40-S02-R03",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P04",
-            "parentName": "Identity and Access",
-            "category": "C40",
-            "categoryName": "Authorization and Access Control",
-            "sub": "S02",
-            "subName": "RBAC, Object-Level (IDOR) & Tenant Isolation",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Define in pre-build authorization documentation explicit rules restricting function-level and data-specific access based on consumer permissions and resource attributes before coding starts.",
-            "refs": []
-        },
-        {
-            "id": "B-P04-C40-S02-R04",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P04",
-            "parentName": "Identity and Access",
-            "category": "C40",
-            "categoryName": "Authorization and Access Control",
-            "sub": "S02",
-            "subName": "RBAC, Object-Level (IDOR) & Tenant Isolation",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Define in pre-build authorization documentation explicit rules for field-level read and write access restrictions based on consumer permissions and resource attributes (including state- or status-dependent attribute rules on the data object) before coding starts.",
-            "refs": []
-        },
-        {
-            "id": "B-P04-C40-S02-R05",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P04",
-            "parentName": "Identity and Access",
-            "category": "C40",
-            "categoryName": "Authorization and Access Control",
-            "sub": "S02",
-            "subName": "RBAC, Object-Level (IDOR) & Tenant Isolation",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Define in pre-build security documentation all environmental and contextual attributes (including but not limited to time of day, user location, IP address, or device) used to make authentication and authorization security decisions before coding starts.",
-            "refs": []
-        },
-        {
-            "id": "B-P04-C40-S02-R06",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P04",
-            "parentName": "Identity and Access",
-            "category": "C40",
-            "categoryName": "Authorization and Access Control",
-            "sub": "S02",
-            "subName": "RBAC, Object-Level (IDOR) & Tenant Isolation",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Specify in pre-build authentication and authorization documentation how environmental and contextual factors integrate with function-level, data-specific, and field-level authorization—including evaluated attributes, risk thresholds, and actions taken (e.g., allow, challenge, deny, step-up authentication)—before coding starts.",
-            "refs": []
-        },
-        {
             "id": "B-P04-C40-S02-R07",
             "pillar": "B",
             "pillarName": "Application",
@@ -9044,21 +8261,6 @@
             "tag": "code",
             "rule": "Enforce strict server-side administrative role verification (checking a backend-managed admin role or claim on every admin page, API route, and Server Action—never relying on hidden UI links, client-supplied role flags, or unauthenticated admin paths), separate administrative accounts from standard customer accounts, and record an audit log entry for sensitive admin mutations (such as role changes, account disables, or configuration edits).",
             "test": "Negative-test every admin page, API endpoint, and Server Action using an unauthenticated client and a standard authenticated non-admin user (including tampered client payloads such as isAdmin=true or role=admin), asserting 401/403 denial, and verify sensitive admin mutations emit structured audit log records.",
-            "refs": []
-        },
-        {
-            "id": "B-P04-C40-S02-R15",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P04",
-            "parentName": "Identity and Access",
-            "category": "C40",
-            "categoryName": "Authorization and Access Control",
-            "sub": "S02",
-            "subName": "RBAC, Object-Level (IDOR) & Tenant Isolation",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Adopt well-established toolkits or architectural patterns providing simple, declarative access controls rather than ad-hoc scattered permission checks.",
             "refs": []
         },
         {
@@ -9709,21 +8911,6 @@
             "refs": []
         },
         {
-            "id": "B-P05-C48-S01-R01",
-            "pillar": "B",
-            "pillarName": "Application",
-            "parent": "P05",
-            "parentName": "Abuse, Fraud and Cost",
-            "category": "C48",
-            "categoryName": "Payment Fraud and Card-Testing Defense",
-            "sub": "S01",
-            "subName": "Pre-Payment Fraud Scoring & Risk Rules",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Enable payment-provider automated fraud scoring and baseline blocking rules (`Stripe Radar`, `Adyen Risk`, `Razorpay Risk`, `Cashfree Risk Shield`, `PayPal`/`Braintree Fraud Protection`, or equivalent) in live mode before accepting real payments—enforcing explicit reject/block thresholds on high-risk scores, never overriding provider risk blocks from client input, and maintaining strict parity with test-mode dry runs prior to changing thresholds.",
-            "refs": []
-        },
-        {
             "id": "B-P05-C48-S01-R02",
             "pillar": "B",
             "pillarName": "Application",
@@ -10220,36 +9407,6 @@
             "tier": "L1_MVP",
             "tag": "code",
             "rule": "Enforce authenticated tenant authorization and live revocation across BaaS Realtime and reactive subscriptions: in Supabase disable unauthenticated public broadcast/presence, mandate `private: true` on every sensitive Realtime channel (enabling project-level `private-only` where configurable in config/infra), enforce explicit `SELECT` (subscribe/receive) and `INSERT` (publish/broadcast) RLS on `realtime.messages` binding `(realtime.topic())` strictly to verified user/workspace membership, and enforce base-table RLS on `postgres_changes`; in Firebase back Firestore `onSnapshot` and RTDB live-listener rules with server-writable membership/revocation docs (`get()`/`exists()`) to avoid the 1-hour custom-claim cache on rule re-evaluations/reconnects and attach an `onSnapshot` error handler calling `unsubscribe()` on `permission-denied`; in Convex authorize reactive `query` subscriptions against live DB membership/revocation tables (never stale JWT claims alone) so revoked users lose live updates immediately.",
-            "refs": []
-        },
-        {
-            "id": "C-P06-C51-S01-R01",
-            "pillar": "C",
-            "pillarName": "Data and Platform",
-            "parent": "P06",
-            "parentName": "Data and Privacy",
-            "category": "C51",
-            "categoryName": "Data Protection and Encryption at Rest",
-            "sub": "S01",
-            "subName": "Data Classification & Sensitive-Data Handling",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Identify and classify all sensitive data created and processed by the application into defined protection levels before coding starts (including encoded data that is easily decoded such as Base64 strings or plaintext JWT payloads), accounting for all applicable data protection and privacy regulations and standards.",
-            "refs": []
-        },
-        {
-            "id": "C-P06-C51-S01-R02",
-            "pillar": "C",
-            "pillarName": "Data and Platform",
-            "parent": "P06",
-            "parentName": "Data and Privacy",
-            "category": "C51",
-            "categoryName": "Data Protection and Encryption at Rest",
-            "sub": "S01",
-            "subName": "Data Classification & Sensitive-Data Handling",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Document pre-build protection requirements for every sensitive data protection level before coding starts, specifying controls for general encryption, integrity verification, retention, how data is logged, access controls around sensitive data in logs, database-level encryption, privacy and privacy-enhancing technologies, and other confidentiality requirements.",
             "refs": []
         },
         {
@@ -11039,51 +10196,6 @@
             "refs": []
         },
         {
-            "id": "C-P07-C55-S01-R09",
-            "pillar": "C",
-            "pillarName": "Data and Platform",
-            "parent": "P07",
-            "parentName": "Cryptography, Secrets and Transport",
-            "category": "C55",
-            "categoryName": "Cryptography and Key Management",
-            "sub": "S01",
-            "subName": "Core Crypto, Hashing, HMAC, KDF & CSPRNG",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Validate all cryptographic settings and configurations through security specialist reviews, automated cryptographic scanning tools, or both before release.",
-            "refs": []
-        },
-        {
-            "id": "C-P07-C55-S02-R01",
-            "pillar": "C",
-            "pillarName": "Data and Platform",
-            "parent": "P07",
-            "parentName": "Cryptography, Secrets and Transport",
-            "category": "C55",
-            "categoryName": "Cryptography and Key Management",
-            "sub": "S02",
-            "subName": "Key Generation, Exchange, Storage & PQC Roadmap",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Define a pre-build documented policy for cryptographic key management and key lifecycle aligned with a key management standard such as NIST SP 800-57 before coding starts, explicitly preventing key oversharing (no more than two entities for shared secrets and no more than one entity for private keys).",
-            "refs": []
-        },
-        {
-            "id": "C-P07-C55-S02-R02",
-            "pillar": "C",
-            "pillarName": "Data and Platform",
-            "parent": "P07",
-            "parentName": "Cryptography, Secrets and Transport",
-            "category": "C55",
-            "categoryName": "Cryptography and Key Management",
-            "sub": "S02",
-            "subName": "Key Generation, Exchange, Storage & PQC Roadmap",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Perform and establish a regularly maintained pre-build cryptographic inventory specification before coding starts covering all cryptographic keys, algorithms, and certificates used by the application, explicitly documenting where keys can and cannot be used and which data types can and cannot be protected by those keys.",
-            "refs": []
-        },
-        {
             "id": "C-P07-C55-S02-R03",
             "pillar": "C",
             "pillarName": "Data and Platform",
@@ -11096,21 +10208,6 @@
             "tier": "L3_ENTERPRISE_REGULATED",
             "tag": "ci",
             "rule": "Define and configure pre-build cryptographic discovery mechanisms and scanning specifications before coding starts to automatically detect all encryption, hashing, and signing operations across the system.",
-            "refs": []
-        },
-        {
-            "id": "C-P07-C55-S02-R04",
-            "pillar": "C",
-            "pillarName": "Data and Platform",
-            "parent": "P07",
-            "parentName": "Cryptography, Secrets and Transport",
-            "category": "C55",
-            "categoryName": "Cryptography and Key Management",
-            "sub": "S02",
-            "subName": "Key Generation, Exchange, Storage & PQC Roadmap",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Maintain the pre-build cryptographic inventory with a documented migration plan before coding starts outlining transition paths to new cryptographic standards, including post-quantum cryptography (PQC), to address future cryptographic threats.",
             "refs": []
         },
         {
@@ -11175,21 +10272,6 @@
             "tag": "code",
             "rule": "Generate cryptographic keys with secure cryptographic randomness, store keys in memory strictly as clearable byte arrays (rather than immutable strings), and convert any password-derived key strictly via an approved password-based key derivation function (`PBKDF`).",
             "test": "SAST and memory-hygiene tests verify CSPRNG key generation, byte-array in-memory representation with explicit zeroization, and approved `PBKDF` usage whenever keys derive from passwords.",
-            "refs": []
-        },
-        {
-            "id": "C-P07-C55-S02-R09",
-            "pillar": "C",
-            "pillarName": "Data and Platform",
-            "parent": "P07",
-            "parentName": "Cryptography, Secrets and Transport",
-            "category": "C55",
-            "categoryName": "Cryptography and Key Management",
-            "sub": "S02",
-            "subName": "Key Generation, Exchange, Storage & PQC Roadmap",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Establish and execute a Post-Quantum Cryptography (`PQC`) migration roadmap now (aligned with `ENISA` guidance) so all high-risk systems achieve `PQC` safety no later than the end of `2030`.",
             "refs": []
         },
         {
@@ -11339,21 +10421,6 @@
             "tag": "code",
             "rule": "Enforce data minimization during processing so only the minimal necessary plaintext data is exposed, and re-encrypt or securely clear data immediately after use or as soon as feasible.",
             "test": "Audit processing pipelines and memory lifecycle tests to assert unnecessary sensitive fields are excluded and plaintext buffers are re-encrypted or cleared immediately upon completion.",
-            "refs": []
-        },
-        {
-            "id": "C-P07-C57-S01-R01",
-            "pillar": "C",
-            "pillarName": "Data and Platform",
-            "parent": "P07",
-            "parentName": "Cryptography, Secrets and Transport",
-            "category": "C57",
-            "categoryName": "Secret Management",
-            "sub": "S01",
-            "subName": "Secret Storage, Lifecycle & Rotation",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Document in a pre-build specification all security-critical application secrets and a rotation schedule aligned with the organization's threat model and business requirements before coding starts.",
             "refs": []
         },
         {
@@ -11683,21 +10750,6 @@
             "refs": []
         },
         {
-            "id": "C-P08-C59-S01-R06",
-            "pillar": "C",
-            "pillarName": "Data and Platform",
-            "parent": "P08",
-            "parentName": "Cloud, Network and Runtime",
-            "category": "C59",
-            "categoryName": "Security Configuration and Hardening",
-            "sub": "S01",
-            "subName": "Service & Runtime Hardening",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Establish a recurring task inside the patch management process to review and update security configurations alongside security notes, updates, and patches (see `A03 Software Supply Chain Failures` / `A03_2025-Software_Supply_Chain_Failures.md`), explicitly reviewing cloud storage permissions (e.g., `S3` bucket permissions).",
-            "refs": []
-        },
-        {
             "id": "C-P08-C59-S01-R07",
             "pillar": "C",
             "pillarName": "Data and Platform",
@@ -11713,21 +10765,6 @@
             "refs": []
         },
         {
-            "id": "C-P08-C59-S01-R08",
-            "pillar": "C",
-            "pillarName": "Data and Platform",
-            "parent": "P08",
-            "parentName": "Cloud, Network and Runtime",
-            "category": "C59",
-            "categoryName": "Security Configuration and Hardening",
-            "sub": "S01",
-            "subName": "Service & Runtime Hardening",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Enforce manual security verification of environment configurations and settings at least annually as a fallback whenever automated configuration verification is not implemented.",
-            "refs": []
-        },
-        {
             "id": "C-P08-C59-S01-R09",
             "pillar": "C",
             "pillarName": "Data and Platform",
@@ -11740,51 +10777,6 @@
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "infra",
             "rule": "Isolate every part of the application documented as containing \"dangerous functionality\" or using \"risky components\" with additional defense-in-depth protections—such as sandboxing, encapsulation, containerization, or network-level isolation—to delay and deter attackers from pivoting elsewhere in the application if compromised.",
-            "refs": []
-        },
-        {
-            "id": "C-P08-C59-S02-R01",
-            "pillar": "C",
-            "pillarName": "Data and Platform",
-            "parent": "P08",
-            "parentName": "Cloud, Network and Runtime",
-            "category": "C59",
-            "categoryName": "Security Configuration and Hardening",
-            "sub": "S02",
-            "subName": "Least-Privilege Component Communication & Connection Specs",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Document all application communication needs in a pre-build specification before coding starts, covering every relied-upon external service and every case where an end user can supply an external location for the application to connect to.",
-            "refs": []
-        },
-        {
-            "id": "C-P08-C59-S02-R02",
-            "pillar": "C",
-            "pillarName": "Data and Platform",
-            "parent": "P08",
-            "parentName": "Cloud, Network and Runtime",
-            "category": "C59",
-            "categoryName": "Security Configuration and Hardening",
-            "sub": "S02",
-            "subName": "Least-Privilege Component Communication & Connection Specs",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Define in pre-build documentation for every service used by the application the maximum number of concurrent connections (e.g., connection pool limits) and explicit saturation behavior when that limit is reached—including fallback or recovery mechanisms—to prevent denial of service conditions.",
-            "refs": []
-        },
-        {
-            "id": "C-P08-C59-S02-R03",
-            "pillar": "C",
-            "pillarName": "Data and Platform",
-            "parent": "P08",
-            "parentName": "Cloud, Network and Runtime",
-            "category": "C59",
-            "categoryName": "Security Configuration and Hardening",
-            "sub": "S02",
-            "subName": "Least-Privilege Component Communication & Connection Specs",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Define in pre-build documentation resource-management strategies for every external system or service (e.g., databases, file handles, threads, HTTP connections)—including resource-release procedures, timeout settings, failure handling, and retry limits, delays, and back-off algorithms where retries exist—mandating short timeouts and disabled or strictly limited retries on synchronous HTTP request-response operations to prevent cascading delays and resource exhaustion.",
             "refs": []
         },
         {
@@ -11815,21 +10807,6 @@
             "tier": "L2_PRODUCTION_SAAS",
             "tag": "code",
             "rule": "Configure every separate service connection in the application to strictly obey its documented limits for maximum parallel connections, saturation behavior, connection timeouts, and retry strategies.",
-            "refs": []
-        },
-        {
-            "id": "C-P08-C59-S02-R06",
-            "pillar": "C",
-            "pillarName": "Data and Platform",
-            "parent": "P08",
-            "parentName": "Cloud, Network and Runtime",
-            "category": "C59",
-            "categoryName": "Security Configuration and Hardening",
-            "sub": "S02",
-            "subName": "Least-Privilege Component Communication & Connection Specs",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Establish in the pre-build architecture specification a manifest of all time-consuming or resource-demanding functionality before coding starts, defining controls to prevent availability loss from overuse and prevent response generation from exceeding consumer timeouts (such as asynchronous processing, queues, and per-user and per-application parallel process limits).",
             "refs": []
         },
         {
@@ -12243,21 +11220,6 @@
             "refs": []
         },
         {
-            "id": "D-P09-C65-S01-R01",
-            "pillar": "D",
-            "pillarName": "Operate",
-            "parent": "P09",
-            "parentName": "Detection, Response and Recovery",
-            "category": "C65",
-            "categoryName": "Security Logging and Audit Trails",
-            "sub": "S01",
-            "subName": "Security, Auth & AuthZ Event Logging",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Establish a pre-build logging inventory specification before coding starts documenting logging across every layer of the application's technology stack, specifying logged events, log formats, storage locations, intended usage, access controls, and log retention durations.",
-            "refs": []
-        },
-        {
             "id": "D-P09-C65-S01-R02",
             "pillar": "D",
             "pillarName": "Operate",
@@ -12592,21 +11554,6 @@
             "refs": []
         },
         {
-            "id": "D-P09-C66-S01-R03",
-            "pillar": "D",
-            "pillarName": "Operate",
-            "parent": "P09",
-            "parentName": "Detection, Response and Recovery",
-            "category": "C66",
-            "categoryName": "Security Alerting and Monitoring",
-            "sub": "S01",
-            "subName": "Real-Time Security Alerting & Incident Response",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Establish DevSecOps and `SOC` monitoring and alerting use cases paired with documented response playbooks before launch so suspicious activities can be detected and triaged rapidly.",
-            "refs": []
-        },
-        {
             "id": "D-P09-C66-S01-R04",
             "pillar": "D",
             "pillarName": "Operate",
@@ -12619,36 +11566,6 @@
             "tier": "L3_ENTERPRISE_REGULATED",
             "tag": "code",
             "rule": "Embed `'honeytokens'` (unused decoy database records, canary data fields, or decoy technical/user identities) that never trigger in legitimate business flows, wiring any access directly to high-priority alerting with near-zero false positives.",
-            "refs": []
-        },
-        {
-            "id": "D-P09-C66-S01-R05",
-            "pillar": "D",
-            "pillarName": "Operate",
-            "parent": "P09",
-            "parentName": "Detection, Response and Recovery",
-            "category": "C66",
-            "categoryName": "Security Alerting and Monitoring",
-            "sub": "S01",
-            "subName": "Real-Time Security Alerting & Incident Response",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Evaluate and incorporate optional behavioral analysis and AI-assisted alert correlation where helpful to maintain low false-positive alert rates.",
-            "refs": []
-        },
-        {
-            "id": "D-P09-C66-S01-R06",
-            "pillar": "D",
-            "pillarName": "Operate",
-            "parent": "P09",
-            "parentName": "Detection, Response and Recovery",
-            "category": "C66",
-            "categoryName": "Security Alerting and Monitoring",
-            "sub": "S01",
-            "subName": "Real-Time Security Alerting & Incident Response",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Establish an incident response and recovery plan aligned to `NIST SP 800-61r2` or later before deployment, and train software developers to recognize and report application attacks and security incidents.",
             "refs": []
         },
         {
@@ -13344,21 +12261,6 @@
             "refs": []
         },
         {
-            "id": "E-P10-C70-S01-R12",
-            "pillar": "E",
-            "pillarName": "AI",
-            "parent": "P10",
-            "parentName": "LLM Applications",
-            "category": "C70",
-            "categoryName": "LLM Sensitive Data Protection",
-            "sub": "S01",
-            "subName": "Sensitive Info Disclosure Prevention & Redaction (LLM02:2026)",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Establish and test before launch a disclosure incident-response playbook wired to session/subject/data-class scoping telemetry—covering breach and serious-incident notification checks across applicable regimes (e.g., `GDPR`, `HIPAA`, and `EU AI Act Article 73`), unlearning/retraining/withdrawal procedures, vector and cache cleanup hooks, vendor notice workflows, and persistent-memory audit tools.",
-            "refs": []
-        },
-        {
             "id": "E-P10-C71-S01-R01",
             "pillar": "E",
             "pillarName": "AI",
@@ -14030,21 +12932,6 @@
             "tier": "L1_MVP",
             "tag": "infra",
             "rule": "Segregate all AI-specific runtime components (models, endpoints, vector stores, caches, guardrails, and credentials) strictly across environment boundaries (e.g., development, staging, production) with zero cross-environment resource sharing.",
-            "refs": []
-        },
-        {
-            "id": "E-P10-C74-S01-R03",
-            "pillar": "E",
-            "pillarName": "AI",
-            "parent": "P10",
-            "parentName": "LLM Applications",
-            "category": "C74",
-            "categoryName": "LLM API Supplier and Integration Guards",
-            "sub": "S01",
-            "subName": "API-Applicable Supplier, Package, Validation & Sandbox Guards (LLM04 / LLM05)",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Vet all data sources, model suppliers, T&Cs, and privacy policies prior to onboarding, accepting only trusted suppliers and establishing periodic security/access reviews triggered upon supplier posture or T&C changes.",
             "refs": []
         },
         {
@@ -15231,21 +14118,6 @@
             "refs": []
         },
         {
-            "id": "E-P11-C78-S01-R36",
-            "pillar": "E",
-            "pillarName": "AI",
-            "parent": "P11",
-            "parentName": "Agents and MCP",
-            "category": "C78",
-            "categoryName": "Agentic AI Control and Goal Integrity",
-            "sub": "S01",
-            "subName": "Agentic Security Controls & Orchestration",
-            "tier": "L2_PRODUCTION_SAAS",
-            "tag": "human",
-            "rule": "Budget agent capabilities before implementation using the Rule of Two as a floor (Meta AI, 2025; endorsed by NIST AI 100-2 E2025 and CISA, FBI, NSA, and ACSC OT guidance, CISA et al., 2025): treat simultaneous access to (A) untrusted input, (B) sensitive data, and (C) state change or external communication as high-risk—requiring per-action human approval for any `[A,B,C]` agent and an explicit residual-risk assessment for `[A,B]` or `[A,C]` configurations (see Scenario #8), while also scoping autonomy depth separately since the Rule of Two is silent on autonomy depth (Noma Security, 2025).",
-            "refs": []
-        },
-        {
             "id": "E-P11-C78-S02-R01",
             "pillar": "E",
             "pillarName": "AI",
@@ -15305,21 +14177,6 @@
             "tag": "code",
             "rule": "Validate both user intent and agent intent at runtime before executing any goal-changing or high-impact action—requiring explicit confirmation via human approval, policy engine, or platform guardrails whenever the agent proposes actions deviating from the original task or scope, pausing or blocking execution on any unexpected goal shift, surfacing the deviation for review, and recording it for audit.",
             "test": "Scope-drift integration tests steer an agent mid-task toward an off-scope or goal-changing action, asserting execution pauses/blocks before execution, surfaces the exact deviation for human/policy/guardrail confirmation, and writes an audit record.",
-            "refs": []
-        },
-        {
-            "id": "E-P11-C78-S02-R05",
-            "pillar": "E",
-            "pillarName": "AI",
-            "parent": "P11",
-            "parentName": "Agents and MCP",
-            "category": "C78",
-            "categoryName": "Agentic AI Control and Goal Integrity",
-            "sub": "S02",
-            "subName": "Agent Goal Hijack (ASI01)",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Evaluate during pre-build agent architecture design using an `\"intent capsule\"`—binding the declared goal, constraints, and context to each execution cycle inside a signed envelope—to restrict runtime goal and context drift.",
             "refs": []
         },
         {
@@ -15851,21 +14708,6 @@
             "tag": "code",
             "rule": "Define Intent cryptographically by binding OAuth tokens to a signed intent object containing `subject`, `audience`, `purpose`, and `session`, and reject any token usage where the bound signed intent does not match the current request.",
             "test": "Intent-mismatch negative tests present a valid OAuth token with altered `subject`, `audience`, `purpose`, or `session` relative to the signed intent, asserting immediate token rejection.",
-            "refs": []
-        },
-        {
-            "id": "E-P11-C80-S01-R07",
-            "pillar": "E",
-            "pillarName": "AI",
-            "parent": "P11",
-            "parentName": "Agents and MCP",
-            "category": "C80",
-            "categoryName": "Agent Identity and Privilege Management",
-            "sub": "S01",
-            "subName": "Identity and Privilege Abuse (ASI03)",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Evaluate Agentic Identity Management Platforms during pre-build identity architecture design (such as `Microsoft Entra`, `AWS Bedrock Agents`, `Salesforce Agentforce`, Workday's Agentic System of Record (`ASOR`), and `Google Vertex AI` patterns) to treat agents as managed non-human identities with scoped credentials, audit trails, and lifecycle controls.",
             "refs": []
         },
         {
@@ -17300,21 +16142,6 @@
             "tag": "code",
             "rule": "Enforce schema minimization and allow-listed field projection during training dataset curation so training data contains exclusively features, attributes, and fields strictly required for the model's stated purpose.",
             "test": "Pre-training schema gate compares prepared training dataset columns against the approved model feature spec, failing if any extraneous, surplus, or unapproved fields are present.",
-            "refs": []
-        },
-        {
-            "id": "E-P12-C87-S01-R04",
-            "pillar": "E",
-            "pillarName": "AI",
-            "parent": "P12",
-            "parentName": "Models, Training Data and Compute",
-            "category": "C87",
-            "categoryName": "AI Training Data Security",
-            "sub": "S01",
-            "subName": "Training Data Poisoning, Provenance & Governance",
-            "tier": "L3_ENTERPRISE_REGULATED",
-            "tag": "human",
-            "rule": "Establish and maintain an up-to-date pre-build inventory of every training-data source before training pipeline coding starts, documenting each source's origin, responsible party, license, collection method, intended use constraints, and processing history.",
             "refs": []
         },
         {
