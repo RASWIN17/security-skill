@@ -2,7 +2,7 @@
 
 # security-skill
 
-**Prevent vulnerabilities while coding, not after scanning.**
+### Prevent vulnerabilities while coding, not after scanning.
 
 **`security-skill`** turns your coding agent into a security-aware engineer that checks, implements, proves, and tests the right security rules on every code change.
 
