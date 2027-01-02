@@ -2,9 +2,9 @@
 
 # security-skill
 
-**A deterministic, evidence-backed security gate for AI coding agents.**
+**Prevent vulnerabilities while coding, not after scanning.**
 
-Selects only the security rules relevant to your change, batches them into manageable steps (max 25 rules/batch), requires `file:line` proof for every rule, and verifies fixes with automated tests.
+**`security-skill`** turns your coding agent into a security-aware engineer that checks, implements, proves, and tests the right security rules on every code change.
 
 ![Node.js 18+](https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=node.js&logoColor=white)
 ![Zero Dependencies](https://img.shields.io/badge/dependencies-zero-2ea44f?style=flat-square)
