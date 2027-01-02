@@ -19,7 +19,7 @@ const RE_PARENT = /^Parent (\d+) \[(P\d{2})\] : (.+?) \((\d+) RULES?\)$/;
 const RE_CATEGORY = /^CATEGORY (\d+) \[(C\d{2})\]: (.+?) \((\d+) RULES?\)$/;
 const RE_SUB = /^\[([A-E]-P\d{2}-C\d{2}-S\d{2})\] : (.+?) \((\d+) Rules?\)$/;
 const RE_MIN_TIER = /^\s*MIN_TIER:\s*(L1_MVP|L2_PRODUCTION_SAAS|L3_ENTERPRISE_REGULATED)$/;
-const RE_RULE = /^\[([A-E]-P\d{2}-C\d{2}-S\d{2}-R\d{2})\] \[(code|ci|infra|human)\] RULE: (.+?) TEST: (.+)$/;
+const RE_RULE = /^\[([A-E]-P\d{2}-C\d{2}-S\d{2}-R\d{2})\] \[(code|ci|infra|human)\] RULE: (.+?)(?: TEST: (.+))?$/;
 const RE_REF_GLOBAL = /\[([A-E]-P\d{2}-C\d{2}-S\d{2}-R\d{2})\]/g;
 
 function fail(lines) {
@@ -271,6 +271,13 @@ function parseRulesTxt(rawBuf) {
         errors.push(`Line ${lineNum}: duplicate rule ID ${id}`);
         continue;
       }
+      if (
+        /(?:^|\s)TEST:(?:\s|$)/.test(ruleText) ||
+        (testText !== undefined && testText.trim().length === 0)
+      ) {
+        errors.push(`Line ${lineNum}: rule ${id} has an empty or malformed TEST: clause`);
+        continue;
+      }
       seenRules.add(id);
 
       const idPrefix = id.slice(0, id.lastIndexOf("-"));
@@ -280,7 +287,7 @@ function parseRulesTxt(rawBuf) {
 
       const refs = [];
       const seenRefs = new Set();
-      for (const match of `${ruleText} ${testText}`.matchAll(RE_REF_GLOBAL)) {
+      for (const match of `${ruleText} ${testText ?? ""}`.matchAll(RE_REF_GLOBAL)) {
         const refId = match[1];
         if (refId !== id && !seenRefs.has(refId)) {
           seenRefs.add(refId);
@@ -301,7 +308,7 @@ function parseRulesTxt(rawBuf) {
         tier,
         tag,
         rule: ruleText,
-        test: testText,
+        ...(testText !== undefined ? { test: testText } : {}),
         refs,
       });
 

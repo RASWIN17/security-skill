@@ -138,7 +138,7 @@ const THREAT_SKETCH_KEYS = ["assets", "entryPoints", "actors", "data", "thirdPar
 const PROFILE_INVALID_MSG =
   "Ask the user the tier question (SKILL.md Phase 1) and write .security/profile.json";
 const STATUS_NO_BATCHES =
-  "No automatable rules (0 batches) — complete the task in Phase 6 (see MANUAL_RULES.md and Skipped), then go to Phase 7";
+  "No automatable rules (0 batches) — complete the task in Phase 6 (see MANUAL_RULES.md and Skipped), then go to Phase 8";
 const STATUS_ALL_RECORDED = "All batches recorded — go to Phase 7";
 
 const COMPANIONS_BEGIN = "<!-- companions:begin -->";
@@ -161,7 +161,7 @@ const USAGE_LINES = [
   "  init                 install bootstrap block + .security/ + .gitignore",
   "  run [--discard|--append]   validate selection, write batches",
   "  record <k>           validate BATCH_k outcomes, update BATCH_STATUS",
-  "  clean [--keep-manual]      delete run files (keeps profile.json)",
+  "  clean [--keep-manual] [--keep-test-status]  delete run files (keeps profile.json)",
   "  index [--strict]     maintainer: regenerate categories.md",
 ];
 
@@ -432,30 +432,55 @@ function skippedEqual(a, b) {
 }
 
 const BATCH_FILE_RE = IS_WIN ? /^BATCH_\d+\.md$/i : /^BATCH_\d+\.md$/;
+const TEST_FILE_RE = IS_WIN ? /^TEST_\d+\.md$/i : /^TEST_\d+\.md$/;
 
 function isRunOutputName(name) {
-  if (BATCH_FILE_RE.test(name)) return true;
+  if (BATCH_FILE_RE.test(name) || TEST_FILE_RE.test(name)) return true;
   if (IS_WIN) {
     const low = name.toLowerCase();
-    return low === "batch_status.md" || low === "manual_rules.md" || low === "manifest.json";
+    return (
+      low === "batch_status.md" ||
+      low === "manual_rules.md" ||
+      low === "manifest.json" ||
+      low === "test_status.md" ||
+      low === "test-manifest.json"
+    );
   }
-  return name === "BATCH_STATUS.md" || name === "MANUAL_RULES.md" || name === "manifest.json";
+  return (
+    name === "BATCH_STATUS.md" ||
+    name === "MANUAL_RULES.md" ||
+    name === "manifest.json" ||
+    name === "TEST_STATUS.md" ||
+    name === "test-manifest.json"
+  );
 }
 
-function isCleanableRunFileName(name, { keepManual = false } = {}) {
+function isCleanableRunFileName(name, { keepManual = false, keepTestStatus = false } = {}) {
   if (normalizeForCompare(name) === "profile.json") return false;
-  if (BATCH_FILE_RE.test(name)) return true;
+  if (BATCH_FILE_RE.test(name) || TEST_FILE_RE.test(name)) return true;
   if (IS_WIN) {
     const low = name.toLowerCase();
-    if (low === "batch_status.md" || low === "selection.json" || low === "manifest.json") {
+    if (
+      low === "batch_status.md" ||
+      low === "selection.json" ||
+      low === "manifest.json" ||
+      low === "test-manifest.json"
+    ) {
       return true;
     }
-    return !keepManual && low === "manual_rules.md";
+    if (!keepManual && low === "manual_rules.md") return true;
+    return !keepTestStatus && low === "test_status.md";
   }
-  if (name === "BATCH_STATUS.md" || name === "selection.json" || name === "manifest.json") {
+  if (
+    name === "BATCH_STATUS.md" ||
+    name === "selection.json" ||
+    name === "manifest.json" ||
+    name === "test-manifest.json"
+  ) {
     return true;
   }
-  return !keepManual && name === "MANUAL_RULES.md";
+  if (!keepManual && name === "MANUAL_RULES.md") return true;
+  return !keepTestStatus && name === "TEST_STATUS.md";
 }
 
 function assertWritableRunOutputs(outputNames) {
@@ -2155,6 +2180,24 @@ function cmdRun(args, ctx) {
     ]);
   }
 
+  if (append) {
+    let secEntries;
+    try {
+      secEntries = fs.readdirSync(SECURITY_DIR);
+    } catch (err) {
+      fail(1, [`Cannot read .security/: ${err.message}`]);
+    }
+    const testManifestNorm = normalizeForCompare("test-manifest.json");
+    const hasTestFiles = secEntries.some(
+      (name) => normalizeForCompare(name) === testManifestNorm || TEST_FILE_RE.test(name)
+    );
+    if (hasTestFiles) {
+      fail(1, [
+        "Cannot use --append after test files have been created (.security/test-manifest.json or TEST_*.md exists). Scope is locked once Phase 7 testing starts — do not add categories or subcategories.",
+      ]);
+    }
+  }
+
   const companions = loadAndVerifyCompanions(ctx);
   const profile = loadAndValidateProfile();
   const { sel, selectionSha256, selectedIds } = loadAndValidateSelection({ ...ctx, companions });
@@ -3077,9 +3120,12 @@ function cmdRecord(args, ctx) {
 
 function cmdClean(args, _ctx) {
   let keepManual = false;
+  let keepTestStatus = false;
   for (const arg of args) {
     if (arg === "--keep-manual") {
       keepManual = true;
+    } else if (arg === "--keep-test-status") {
+      keepTestStatus = true;
     } else {
       fail(1, [`Unknown flag for clean: ${arg}`, ...USAGE_LINES]);
     }
@@ -3117,6 +3163,7 @@ function cmdClean(args, _ctx) {
   const errors = [];
   let profileKept = false;
   let manualKept = false;
+  let testStatusKept = false;
 
   for (const entry of entries) {
     const name = entry.name;
@@ -3130,7 +3177,11 @@ function cmdClean(args, _ctx) {
       manualKept = true;
       continue;
     }
-    if (!isCleanableRunFileName(name, { keepManual })) {
+    if (keepTestStatus && normName === normalizeForCompare("TEST_STATUS.md")) {
+      testStatusKept = true;
+      continue;
+    }
+    if (!isCleanableRunFileName(name, { keepManual, keepTestStatus })) {
       continue;
     }
 
@@ -3172,6 +3223,7 @@ function cmdClean(args, _ctx) {
   const kept = [];
   if (profileKept) kept.push("profile.json");
   if (manualKept) kept.push("MANUAL_RULES.md");
+  if (testStatusKept) kept.push("TEST_STATUS.md");
 
   const removedDesc =
     removed.length > 0
