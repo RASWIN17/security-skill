@@ -19,10 +19,10 @@ description: Mandatory security gate for every code change. Classifies the reque
 
 ## Phase 0 - Security gate
 Unless excluded below, the task is security-relevant if it touches ANY of: authentication, sessions, tokens, roles or permissions; user-supplied input (forms, params, headers, files); rendering dynamic or user data in HTML; database, storage, or file access; secrets, keys, env vars; inbound or outbound HTTP, APIs, webhooks, queues, cron; money, billing, credits; email or SMS; dependencies or lockfiles; CI/CD, IaC, Docker, platform config; logging or telemetry of user data; cryptography; LLM, agent, MCP, or model features.
-It is NOT security-relevant only if it is purely: styling, static copy, docs or comments, a rename/format with no behavior change outside security-sensitive files, or completely removing an existing feature or module when no remaining code, routes, data, or secrets are left exposed or orphaned.
+It is NOT security-relevant only if it is purely: styling, static copy, docs or comments, a rename/format with no behavior change outside security-sensitive files, or completely removing or deleting an existing feature, flow, or module with no replacement or new functionality added (if remaining routes, APIs, or data become public, briefly note that and confirm before deleting — do not enter Phase 1).
 If the user asks to "continue" or "resume" and `.security/manifest.json` exists, treat the gate as YES and go to Phase 1.
 Output exactly one line: `Security gate: YES - <reason>` or `Security gate: NO - <reason>`.
-- NO: do the task normally. If the work later reaches any trigger above, return to Phase 0.
+- NO: do the task normally. If the work later adds or modifies any trigger above beyond the excluded removal, return to Phase 0.
 - YES: continue to Phase 1.
 
 ## Phase 1 - Profile and run state
