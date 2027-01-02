@@ -1940,7 +1940,7 @@ function cmdRecord(args, ctx) {
 
 function cmdRule(args, ctx) {
   if (args.length !== 1 || !RULE_ID_RE.test(args[0])) {
-    fail(1, ["Usage: rule <ruleId> (expected ID like A-P01-C01-S01-R01)", ...USAGE_LINES]);
+    fail(1, ["Usage: rule <ruleId> (expected ID like A-P01-C01-S02-R01)", ...USAGE_LINES]);
   }
 
   const ruleId = args[0];

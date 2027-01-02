@@ -1095,7 +1095,7 @@ function loadAndValidateSelection({ data, maps, companions }) {
 
       if (!isValidParent && !isValidCategory && !isValidSub) {
         errors.push(
-          `rejected[${i}].id ${JSON.stringify(id)} is not a valid parent (P01), category (A-P01-C01), or subcategory (A-P01-C01-S01) ID`
+          `rejected[${i}].id ${JSON.stringify(id)} is not a valid parent (P01), category (A-P01-C01), or subcategory (A-P01-C01-S02) ID`
         );
       } else if (rejectedSet.has(id)) {
         errors.push(`rejected[${i}].id "${id}" is a duplicate rejection`);

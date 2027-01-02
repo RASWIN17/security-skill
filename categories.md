@@ -14,7 +14,7 @@ Parent IDs (`P05`) and category IDs (`B-P05-C46`) are used only in `rejected`.
 ### A-P01-C04 · Infrastructure-as-Code Security
 - `A-P01-C04-S01` IaC Governance & Automated Policy-as-Code Gates — Select when: Adds or changes IaC, Kubernetes, container, or serverless definitions; gates with Checkov, tfsec, OPA/Conftest, KICS
 ### A-P01-C05 · AI Coding Assistant Security (IDE)
-- `A-P01-C05-S01` Prompt Secret Hygiene & PR Code Validation — Select when: Configures IDE AI assistant hooks, pre-prompt secret redaction, AI session log scans, or PR SAST/SCA merge gates
+- `A-P01-C05-S01` Prompt Secret Hygiene & PR Code Validation — Select when: Configures IDE/pre-commit/CI AI prompt-secret bans, PR SAST/IAST/DAST/SCA/secret/IaC merge gates, or blocks direct agent-to-prod deploys
 ### A-P01-C06 · AI PR Review Bot Security
 - `A-P01-C06-S01` PR Code-Review & Assistant Bot Hardening — Select when: Builds or configures PR/issue AI bots reading diffs/comments; needs prompt hash-pins, JSON schemas, shadow-mode sandbox
 ### A-P01-C07 · Fork-PR CI/CD and Adversarial AI Detection
@@ -25,7 +25,7 @@ Parent IDs (`P05`) and category IDs (`B-P05-C46`) are used only in `rejected`.
 ### A-P01-C09 · Autonomous CI Coding Agent Security
 - `A-P01-C09-S01` Autonomous CI Agents & Rapid Secret/Identity Revocation — Select when: Runs autonomous CI coding agents; touches branch protection, scoped OIDC/service accounts, secret rotation, revocation
 ### A-P01-C10 · AI-SDLC Governance, Provenance and Drills
-- `A-P01-C10-S01` AI-SDLC Workflow & Qualification — Select when: Onboards or governs internal AI dev tools; covers NIST AI RMF/ISO 42001 evals, prompt encryption, red-team regression
+- `A-P01-C10-S01` AI-SDLC Workflow & Qualification — Select when: Onboards or governs internal AI dev tools; covers adversarial robustness tests, prompt/response encryption, flagging, eval regression
 - `A-P01-C10-S02` WORM Provenance & SLSA Attestations — Select when: Emits or verifies SLSA/in-toto attestations, AI BOM metadata, prompt-to-commit correlation logs, or WORM audit storage
 
 ## P02 · Code and Content Handling — Pillar B · Application
@@ -197,7 +197,7 @@ Parent IDs (`P05`) and category IDs (`B-P05-C46`) are used only in `rejected`.
 - `D-P09-C65-S02` Tamper-Evident Audit Log Storage — Select when: Configures log storage permissions or encrypted log shipping to an isolated SIEM/log sink to prevent log alteration
 - `D-P09-C65-S03` AI, RAG, Agent & Content-Moderation Audit Logging — Select when: Logs LLM/AI inference, RAG retrieval, proactive agent approvals, AI kill-switches, or content-moderation policy decisions
 ### D-P09-C66 · Security Alerting and Monitoring
-- `D-P09-C66-S01` Real-Time Security Alerting & Incident Response — Select when: Adds authz/suspicious-activity alerts, honeytokens, SOC alert pipelines, alert correlation, or NIST IR playbooks
+- `D-P09-C66-S01` Real-Time Security Alerting & Incident Response — Select when: Adds access-control failure alerts, suspicious-activity alerting, or decoy honeytokens
 - `D-P09-C66-S02` AI, LLM & Prompt-Attack Anomaly Alerting — Select when: Monitors LLM/AI apps for jailbreaks, prompt injection, automated AI probing, prompt/model extraction, or LLM covert channels
 ### D-P09-C67 · Observability and Telemetry Privacy
 - `D-P09-C67-S01` Observability & Error-Tracker PII Scrubbing — Select when: Integrates Sentry, Datadog, Rollbar, or Bugsnag; configures beforeSend PII scrubbers and first-party tracePropagation
