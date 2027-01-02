@@ -33,7 +33,8 @@ node .agents/skills/security-skill/scripts/engine.mjs init
 2. **Select:** Walk `categories.md` with a threat sketch and companion checks to build `.security/selection.json`.
 3. **Batches:** Run the deterministic engine to filter by tier and CI/IaC profile and write `.security/BATCH_1..N.md`.
 4. **Evidence:** Implement one batch at a time, record `DONE`, `ALREADY_MET`, or `NOT_APPLICABLE` with file/search proofs, and validate via `engine.mjs record`.
-5. **Cleanup:** Report outcomes and manual rules, automatically remove run files via `engine.mjs clean --keep-manual` (keeping `.security/profile.json`), and ask only whether to keep `.security/MANUAL_RULES.md`.
+5. **Test:** Run `TestEngine.mjs` to create `TEST_1..M.md` and `TEST_STATUS.md`, execute each test (up to 3 attempts), and record `VERIFIED`, `FAILED`, or `BLOCKED` via `TestEngine.mjs record`.
+6. **Cleanup:** Report outcomes and manual rules, automatically remove run files via `engine.mjs clean --keep-manual --keep-test-status` (keeping `.security/profile.json`), and ask which of `.security/MANUAL_RULES.md` and `.security/TEST_STATUS.md` to keep.
 
 ## Files it creates
 
@@ -49,6 +50,9 @@ Nothing is committed automatically by the agent.
 | `.security/BATCH_STATUS.md` | engine only | no |
 | `.security/BATCH_1.md … BATCH_N.md` | engine; agent fills Status/Evidence/Note | no |
 | `.security/MANUAL_RULES.md` | engine | no, unless `--keep-manual` |
+| `.security/test-manifest.json` | `TestEngine` | no |
+| `.security/TEST_STATUS.md` | `TestEngine` only | no, unless `--keep-test-status` |
+| `.security/TEST_1.md … TEST_M.md` | `TestEngine`; agent fills Status/Attempts/Evidence/Note | no |
 
 ## Maintainers
 
