@@ -72,4 +72,15 @@ node scripts/engine.mjs index --strict
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+This repository uses **split licensing**:
+
+- **Code & tooling** (`scripts/`, `SKILL.md`, and other original repository files): **MIT** — see [LICENSE](LICENSE).
+- **Security rules & category index** (`SECURITY_RULES.txt`, `SECURITY_RULES_JSON.json`, `categories.md`): **CC BY-SA 4.0** — see [LICENSE-RULES](LICENSE-RULES) and [NOTICE.md](NOTICE.md).
+
+Using `security-skill` on your own project does **not** place your application code under CC BY-SA 4.0; ShareAlike applies only if you redistribute or adapt the rule files themselves.
+
+### Attribution & Non-Endorsement
+
+The rule dataset is adapted from five OWASP Foundation open-source works (OWASP Top 10 for LLM Applications 2026, OWASP Top 10 for Agentic Applications 2026, OWASP Top 10:2025, OWASP ASVS 5.0.0, and OWASP AISVS) — full copyright notices, source links, licenses, and a summary of modifications are listed in [NOTICE.md](NOTICE.md).
+
+**Independent project:** `security-skill` is not affiliated with, sponsored by, or endorsed by the OWASP Foundation, Inc. `OWASP` is a registered trademark of the OWASP Foundation, Inc.
