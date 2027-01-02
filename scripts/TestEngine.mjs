@@ -867,7 +867,7 @@ function renderTestBatchMd(
     "2. Valid statuses: `VERIFIED` (test passed; Attempts `1`–`3`), `FAILED` (code still fails; Attempts must be `3`), `BLOCKED` (external blocker or false `DONE`/`ALREADY_MET` from Phase 6; Attempts `1`–`3`).",
     `3. If an attempt fails, look up the original rule before fixing code and retrying: \`${ruleLookupCmd}\``,
     "4. External blockers: mark `BLOCKED` immediately without wasting retries when genuinely unavailable locally (missing API key, provider limit/quota, missing CI scanner binary like `zizmor`/`actionlint`/`pinact`, or missing local runtime/environment such as Playwright/headless browser, Docker, database/queue, or live HTTP/GraphQL/gRPC server).",
-    "5. False `DONE`/`ALREADY_MET` from Phase 6 (`TEST_k.md` has no `NOT_APPLICABLE` status): never fake `VERIFIED` or burn 3 retries to mark `FAILED`. Mark `BLOCKED` with proof + explanation, or ask the user before re-recording the earlier `BATCH_k.md` and running `create --discard`.",
+    "5. False `DONE`/`ALREADY_MET` from Phase 6 (`TEST_k.md` has no `NOT_APPLICABLE` status): never fake `VERIFIED` or burn 3 retries to mark `FAILED`. Mark `BLOCKED` with concrete proof + explanation starting with `\"False DONE/ALREADY_MET from Phase 6 — ...\"`. Never go back to edit or re-record `BATCH_*.md` (locked once test files exist).",
     "6. Evidence items, separated by `; `:",
     "   - `path/to/file.ext:LINE` or `path/to/file.ext:START-END` (project-relative, forward slashes)",
     "   - `search:\"REGEX\" in path/ -> N matches` (case-insensitive; N = number of matching lines)",

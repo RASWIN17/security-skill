@@ -455,6 +455,22 @@ function isRunOutputName(name) {
   );
 }
 
+function hasAnyTestFile() {
+  if (!fs.existsSync(SECURITY_DIR)) return false;
+  let secEntries;
+  try {
+    secEntries = fs.readdirSync(SECURITY_DIR);
+  } catch (err) {
+    fail(1, [`Cannot read .security/: ${err.message}`]);
+  }
+  const testManifestNorm = normalizeForCompare("test-manifest.json");
+  const testStatusNorm = normalizeForCompare("TEST_STATUS.md");
+  return secEntries.some((name) => {
+    const norm = normalizeForCompare(name);
+    return norm === testManifestNorm || norm === testStatusNorm || TEST_FILE_RE.test(name);
+  });
+}
+
 function isCleanableRunFileName(name, { keepManual = false, keepTestStatus = false } = {}) {
   if (normalizeForCompare(name) === "profile.json") return false;
   if (BATCH_FILE_RE.test(name) || TEST_FILE_RE.test(name)) return true;
@@ -2180,22 +2196,10 @@ function cmdRun(args, ctx) {
     ]);
   }
 
-  if (append) {
-    let secEntries;
-    try {
-      secEntries = fs.readdirSync(SECURITY_DIR);
-    } catch (err) {
-      fail(1, [`Cannot read .security/: ${err.message}`]);
-    }
-    const testManifestNorm = normalizeForCompare("test-manifest.json");
-    const hasTestFiles = secEntries.some(
-      (name) => normalizeForCompare(name) === testManifestNorm || TEST_FILE_RE.test(name)
-    );
-    if (hasTestFiles) {
-      fail(1, [
-        "Cannot use --append after test files have been created (.security/test-manifest.json or TEST_*.md exists). Scope is locked once Phase 7 testing starts — do not add categories or subcategories.",
-      ]);
-    }
+  if (append && hasAnyTestFile()) {
+    fail(1, [
+      "Cannot use --append after test files have been created (.security/test-manifest.json, TEST_STATUS.md, or TEST_*.md exists). Scope is locked once Phase 7 testing starts — do not add categories or subcategories.",
+    ]);
   }
 
   const companions = loadAndVerifyCompanions(ctx);
@@ -2923,6 +2927,12 @@ function cmdRecord(args, ctx) {
   const manifestPath = path.join(SECURITY_DIR, "manifest.json");
   if (!fs.existsSync(manifestPath)) {
     fail(1, ["Missing .security/manifest.json — run `run` first."]);
+  }
+
+  if (hasAnyTestFile()) {
+    fail(1, [
+      "Cannot re-record BATCH_*.md after test files have been created (.security/test-manifest.json, TEST_STATUS.md, or TEST_*.md exists). Phase 6 batches are locked once Phase 7 testing starts — mark a false DONE/ALREADY_MET as BLOCKED in TEST_k.md instead (or start a fresh run with `run --discard`).",
+    ]);
   }
 
   const loaded = loadExistingManifest(manifestPath, ctx.maps);
