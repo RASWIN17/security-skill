@@ -12,7 +12,7 @@ description: Mandatory security gate for every code change. Classifies the reque
 2. Never read `SECURITY_RULES_JSON.json` or `SECURITY_RULES.txt`. Only `engine.mjs` and `TestEngine.mjs` read them.
 3. Never write or edit `BATCH_STATUS.md`, `MANUAL_RULES.md`, `manifest.json`, `TEST_STATUS.md`, or `test-manifest.json`. `BATCH_STATUS.md`, `MANUAL_RULES.md`, and `manifest.json` are written only by `engine.mjs`; `TEST_STATUS.md` and `test-manifest.json` are written only by `TestEngine.mjs`.
 4. Never imitate `engine.mjs` or `TestEngine.mjs`. If `node` is missing or older than v18, stop and ask the user to install Node.js 18+.
-5. `engine.mjs` or `TestEngine.mjs` exit 1: fix every listed error, then rerun. Exit 2: stop and show the output to the user.
+5. `engine.mjs` or `TestEngine.mjs` exit 1: if the message asks for user approval/input (tier question, resume vs. discard, corrupted manifest, stale/upgraded rules) or reports a lockout, stop and follow that instruction — otherwise fix every listed error and rerun. Exit 2: stop and show the output to the user.
 6. Never `git add`, commit, or push anything in `.security/`. Never commit code unless the user asks.
 7. Keep only one batch or test file in context at a time.
 8. If unsure whether something is security-relevant, treat it as security-relevant.
